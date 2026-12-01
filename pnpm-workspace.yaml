@@ -26,3 +26,4 @@ overrides:
   picomatch@>=2.0.0 <2.3.2: 2.3.2
   tar@>=7.0.0 <7.5.21: 7.5.21
   "@tailwindcss/typography>postcss-selector-parser": 6.1.5
+  ws: 8.23.0
