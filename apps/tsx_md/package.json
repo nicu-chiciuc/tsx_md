@@ -31,7 +31,7 @@
   "devDependencies": {
     "@alchemy.run/cloudflare": "2.0.0-beta.87",
     "@effect/platform-node": "4.1.4",
-    "@samebase/alchemy-kit": "0.8.0",
+    "@samebase/alchemy-kit": "0.9.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "4.3.0",
     "@tanstack/router-plugin": "1.168.42",
@@ -48,7 +48,7 @@
     "node-gyp": "13.1.0",
     "tailwindcss": "4.3.0",
     "typescript": "5.9.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vite-plus": "1.4.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1",
+    "vite-plus": "1.5.1"
   }
 }
