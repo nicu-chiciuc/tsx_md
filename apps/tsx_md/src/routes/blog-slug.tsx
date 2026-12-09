@@ -2,6 +2,7 @@ import Giscus from "@giscus/react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { MAIN_REPO } from "@/constants";
 import { MarkdownView } from "@/components/MarkdownView";
+import { NotFoundPage } from "@/components/NotFoundPage";
 import { getPublishedArticle } from "@/lib/articles";
 import { GithubCorner } from "@/my_components/githubCorner/githubForkIcon";
 import { MainNavigationMenu } from "@/my_components/mainNavMenu";
@@ -54,4 +55,5 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     return article;
   },
+  notFoundComponent: NotFoundPage,
 });

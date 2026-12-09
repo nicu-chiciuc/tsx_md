@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from "./routes/root";
 import { Route as indexRouteImport } from "./routes/index";
+import { Route as notFoundRouteImport } from "./routes/not-found";
 import { Route as blogIndexRouteImport } from "./routes/blog-index";
 import { Route as githubIndexRouteImport } from "./routes/github-index";
 import { Route as blogSlugRouteImport } from "./routes/blog-slug";
@@ -18,6 +19,11 @@ import { Route as githubFileRouteImport } from "./routes/github-file";
 const indexRoute = indexRouteImport.update({
   id: "/",
   path: "/",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const notFoundRoute = notFoundRouteImport.update({
+  id: "/$",
+  path: "/$",
   getParentRoute: () => rootRouteImport,
 } as any);
 const blogIndexRoute = blogIndexRouteImport.update({
@@ -43,6 +49,7 @@ const githubFileRoute = githubFileRouteImport.update({
 
 export interface FileRoutesByFullPath {
   "/": typeof indexRoute;
+  "/$": typeof notFoundRoute;
   "/blog": typeof blogIndexRoute;
   "/github.com": typeof githubIndexRoute;
   "/blog/$slug": typeof blogSlugRoute;
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   "/": typeof indexRoute;
+  "/$": typeof notFoundRoute;
   "/blog": typeof blogIndexRoute;
   "/github.com": typeof githubIndexRoute;
   "/blog/$slug": typeof blogSlugRoute;
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof indexRoute;
+  "/$": typeof notFoundRoute;
   "/blog": typeof blogIndexRoute;
   "/github.com": typeof githubIndexRoute;
   "/blog/$slug": typeof blogSlugRoute;
@@ -67,6 +76,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/"
+    | "/$"
     | "/blog"
     | "/github.com"
     | "/blog/$slug"
@@ -74,6 +84,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
+    | "/$"
     | "/blog"
     | "/github.com"
     | "/blog/$slug"
@@ -81,6 +92,7 @@ export interface FileRouteTypes {
   id:
     | "__root__"
     | "/"
+    | "/$"
     | "/blog"
     | "/github.com"
     | "/blog/$slug"
@@ -89,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   indexRoute: typeof indexRoute;
+  notFoundRoute: typeof notFoundRoute;
   blogIndexRoute: typeof blogIndexRoute;
   githubIndexRoute: typeof githubIndexRoute;
   blogSlugRoute: typeof blogSlugRoute;
@@ -102,6 +115,13 @@ declare module "@tanstack/react-router" {
       path: "/";
       fullPath: "/";
       preLoaderRoute: typeof indexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/$": {
+      id: "/$";
+      path: "/$";
+      fullPath: "/$";
+      preLoaderRoute: typeof notFoundRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/blog": {
@@ -137,6 +157,7 @@ declare module "@tanstack/react-router" {
 
 const rootRouteChildren: RootRouteChildren = {
   indexRoute: indexRoute,
+  notFoundRoute: notFoundRoute,
   blogIndexRoute: blogIndexRoute,
   githubIndexRoute: githubIndexRoute,
   blogSlugRoute: blogSlugRoute,

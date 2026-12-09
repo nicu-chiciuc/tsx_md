@@ -16,11 +16,15 @@ export default defineConfig({
         semicolons: true,
         virtualRouteConfig: "./src/routes.ts",
       },
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+      },
+      // The shell for paths without a prerendered page (src/worker.ts). Its own mask path keeps
+      // "/" free for the home page.
       spa: {
         enabled: true,
-        prerender: {
-          outputPath: "/index.html",
-        },
+        maskPath: "/?shell",
       },
     }),
     react(),

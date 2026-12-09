@@ -6,4 +6,5 @@ export const routes = rootRoute("root.tsx", [
   route("/blog/$slug", "blog-slug.tsx"),
   route("/github[.]com", "github-index.tsx"),
   route("/github[.]com/$owner/$repo/blob/$branch/$", "github-file.tsx"),
+  route("/$", "not-found.tsx"),
 ]);
