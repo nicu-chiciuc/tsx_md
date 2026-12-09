@@ -13,9 +13,12 @@ export default Alchemy.Stack(
     const { stage } = yield* Alchemy.Stack;
     const site = yield* Cloudflare.Worker("Site", {
       name: stage === "prod" ? "tsx-tsx-md" : `tsx-tsx-md-${stage}`,
+      // Prerendered pages and files first; the Worker only answers paths without a file.
+      main: "./src/worker.ts",
       assets: {
         directory: "./dist/client",
-        notFoundHandling: "single-page-application",
+        htmlHandling: "drop-trailing-slash",
+        notFoundHandling: "none",
       },
       compatibility: { date: "2026-05-14" },
       workersDev: { enabled: true, previewsEnabled: true },

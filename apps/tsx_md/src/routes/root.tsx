@@ -1,28 +1,8 @@
-import {
-  ClientOnly,
-  HeadContent,
-  Outlet,
-  Scripts,
-  createRootRoute,
-} from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import "@/styles.css";
+import { NotFoundPage } from "@/components/NotFoundPage";
 import { SamebaseAttribution } from "@/components/SamebaseAttribution";
-
-function RootComponent() {
-  return (
-    <RootDocument>
-      <div className="flex min-h-screen flex-col">
-        <ClientOnly>
-          <Outlet />
-        </ClientOnly>
-        <footer className="mx-auto w-full max-w-3xl px-5 py-3 text-right text-gray-500">
-          <SamebaseAttribution />
-        </footer>
-      </div>
-    </RootDocument>
-  );
-}
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -31,27 +11,20 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div className="flex min-h-screen flex-col">
+          {children}
+          <footer className="mx-auto w-full max-w-3xl px-5 py-3 text-right text-gray-500">
+            <SamebaseAttribution />
+          </footer>
+        </div>
         <Scripts />
       </body>
     </html>
   );
 }
 
-function NotFoundPage() {
-  return (
-    <main className="flex flex-1 items-center justify-center bg-white px-6">
-      <div className="max-w-prose">
-        <p className="text-sm uppercase tracking-wide text-gray-500">404</p>
-        <h1 className="mt-2 text-2xl font-semibold text-gray-900">Not found</h1>
-        <p className="mt-3 text-gray-600">That page is not part of tsx.md.</p>
-      </div>
-    </main>
-  );
-}
-
 export const Route = createRootRoute({
-  component: RootComponent,
+  shellComponent: RootDocument,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
