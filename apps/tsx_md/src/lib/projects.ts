@@ -83,13 +83,6 @@ export const TRINKETS: readonly TrinketProject[] = [
     url: "https://insightful-crow-151.eu-west-1.convex.site",
     year: 2026,
   },
-  {
-    description: "4×4×4 3D tic-tac-toe with a friend",
-    icon: "https://majestic-cormorant-166.eu-west-1.convex.site/favicon.svg",
-    name: "Fourfold",
-    url: "https://majestic-cormorant-166.eu-west-1.convex.site",
-    year: 2026,
-  },
 ];
 
 export const PRE_AI_TRINKETS: readonly TrinketProject[] = [
