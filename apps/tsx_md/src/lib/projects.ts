@@ -3,7 +3,6 @@ export type ProjectGlyph =
   | "circles"
   | "gears"
   | "impossible"
-  | "iterseg"
   | "planable"
   | "spiro"
   | "triangles";
@@ -74,6 +73,14 @@ export const APPS: readonly AppProject[] = [
     name: "Push 3 Twin",
     url: "https://push.tsx.md",
   },
+  {
+    description:
+      "Draw a shape, repeat it along each line to make a fractal, and share it with a link.",
+    host: "iterseg.tsx.md",
+    icon: "https://iterseg.tsx.md/favicon.svg",
+    name: "Iterseg",
+    url: "https://iterseg.tsx.md",
+  },
 ];
 
 export const TRINKETS: readonly TrinketProject[] = [
@@ -135,12 +142,5 @@ export const PRE_AI_TRINKETS: readonly TrinketProject[] = [
     name: "Spiro",
     url: "https://spiro.pfp.workers.dev",
     year: 2015,
-  },
-  {
-    description: "interactive line-segment fractals",
-    glyph: "iterseg",
-    name: "Iterseg",
-    url: "https://iterseg.pfp.workers.dev",
-    year: 2014,
   },
 ];

@@ -120,22 +120,6 @@ function GlyphMark({ glyph, size }: { glyph?: ProjectGlyph; size: number }) {
           <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(120 8 8)" />
         </svg>
       );
-    case "iterseg":
-      return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M2 11l3-5 3 3 3-5 3 4" />
-        </svg>
-      );
     default:
       return (
         <svg
