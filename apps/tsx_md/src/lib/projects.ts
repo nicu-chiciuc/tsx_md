@@ -2,6 +2,7 @@ export type ProjectGlyph =
   | "apl"
   | "circles"
   | "gears"
+  | "hurt"
   | "impossible"
   | "planable"
   | "spiro"
@@ -84,6 +85,13 @@ export const APPS: readonly AppProject[] = [
 ];
 
 export const TRINKETS: readonly TrinketProject[] = [
+  {
+    description: "interactive 3D cover sung by a simulated vocal tract",
+    glyph: "hurt",
+    name: "Hurt",
+    url: "https://hurt.tsx.md/",
+    year: 2026,
+  },
   {
     description: "shared Game of Life in APL on a Durable Object",
     glyph: "apl",

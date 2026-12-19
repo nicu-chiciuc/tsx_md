@@ -9,6 +9,22 @@ interface ProjectIconProps {
 
 function GlyphMark({ glyph, size }: { glyph?: ProjectGlyph; size: number }) {
   switch (glyph) {
+    case "hurt":
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 16h4l3-7 4 17 4-21 4 14 2-3h4" />
+        </svg>
+      );
     case "apl":
       return (
         <svg
