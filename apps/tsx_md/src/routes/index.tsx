@@ -106,6 +106,36 @@ function IndexPage() {
             </a>
             .
           </p>
+          <p className="m-0">
+            I post videos on{" "}
+            <a
+              href="https://www.youtube.com/@Nicu-Chiciuc"
+              rel="noopener noreferrer"
+              target="_blank"
+              className={inlineLinkClassName}
+            >
+              YouTube
+            </a>
+            ,{" "}
+            <a
+              href="https://www.instagram.com/nicu.chiciuc/"
+              rel="noopener noreferrer"
+              target="_blank"
+              className={inlineLinkClassName}
+            >
+              Instagram
+            </a>
+            , and{" "}
+            <a
+              href="https://www.tiktok.com/@nicu_tsx"
+              rel="noopener noreferrer"
+              target="_blank"
+              className={inlineLinkClassName}
+            >
+              TikTok
+            </a>
+            .
+          </p>
         </section>
 
         <section className="mt-10">
