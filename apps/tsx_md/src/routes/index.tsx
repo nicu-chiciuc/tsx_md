@@ -79,12 +79,12 @@ function IndexPage() {
           <p className="m-0">
             You can find me on{" "}
             <a
-              href="https://x.com/nicu_tsx"
+              href="https://x.com/NicuChiciuc"
               rel="noopener noreferrer"
               target="_blank"
               className={inlineLinkClassName}
             >
-              x.com/nicu_tsx
+              x.com/NicuChiciuc
             </a>
             ,{" "}
             <a
