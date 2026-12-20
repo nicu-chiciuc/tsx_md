@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>62 Mac file managers compared</title>
+  <meta
+    name="description"
+    content="Compare Finder alternatives by folder tree, file previews, editable paths, price, license and recent development. Filter the list or compare apps side by side."
+  />
+  <link rel="canonical" href="https://tsx.md/share/mac-file-managers" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="62 Mac file managers compared" />
+  <meta property="og:url" content="https://tsx.md/share/mac-file-managers" />
+  <meta
+    property="og:description"
+    content="Compare Finder alternatives by folder tree, file previews, editable paths, price, license and recent development. Filter the list or compare apps side by side."
+  />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172943;
+      --sub: #506482;
+      --rule: #d7e0eb;
+      --blue: #1758be;
+      --wash: #e4efff;
+      --snow: #f4f7fb;
+      --sea: #087463;
+      font:
+        14px -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+      color: var(--ink);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header,
+    nav,
+    footer,
+    .actions,
+    .find,
+    .badge {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      padding: 22px 24px 16px;
+      gap: 14px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        600 26px/1.14 "Avenir Next",
+        Helvetica,
+        sans-serif;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font:
+        600 23px/1.15 "Avenir Next",
+        Helvetica,
+        sans-serif;
+      letter-spacing: -0.7px;
+    }
+    header p,
+    small,
+    footer,
+    aside .owner {
+      color: var(--sub);
+      font-size: 12px;
+    }
+    header p {
+      margin-top: 4px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button,
+    select,
+    .find {
+      border-radius: 7px;
+      background: white;
+      border: 1px solid var(--rule);
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    button:hover,
+    select:hover {
+      background: var(--snow);
+      border-color: var(--sub);
+    }
+    button[aria-pressed="true"] {
+      color: white;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+    .actions {
+      gap: 8px;
+      margin-left: auto;
+    }
+    nav {
+      padding: 0 24px 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .find {
+      min-width: 170px;
+      max-width: 340px;
+      flex: 1;
+      gap: 7px;
+      background: var(--snow);
+    }
+    .find input {
+      outline: 0;
+      border: 0;
+      min-width: 0;
+      width: 100%;
+      background: none;
+      padding: 0;
+    }
+    .find:focus-within,
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
+    svg {
+      flex-shrink: 0;
+    }
+    #count {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      display: flex;
+      border-block: 1px solid var(--rule);
+      min-height: 0;
+      flex: 1;
+    }
+    .scroll {
+      overflow: auto;
+      flex: 1;
+      min-width: 0;
+    }
+    table {
+      width: 100%;
+      border-spacing: 0;
+      white-space: nowrap;
+      text-align: left;
+      line-height: 1.2;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e9eef5;
+      height: 44px;
+    }
+    th {
+      background: var(--snow);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-color: var(--rule);
+      height: 38px;
+      padding-block: 0;
+    }
+    th button {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+      background: none;
+      border: 0;
+      padding: 7px 0;
+    }
+    th button:hover,
+    th[aria-sort] button {
+      color: var(--blue);
+    }
+    th button span {
+      font-size: 11px;
+      color: #8999b0;
+    }
+    td:nth-child(1),
+    th:nth-child(1) {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      box-shadow: 1px 0 var(--rule);
+      padding-left: 19px;
+    }
+    th:nth-child(1) {
+      z-index: 3;
+    }
+    td {
+      background: white;
+    }
+    td:nth-child(1) {
+      font-weight: 600;
+    }
+    td input {
+      accent-color: var(--blue);
+      margin: 0 10px 0 0;
+      vertical-align: -2px;
+      cursor: pointer;
+    }
+    td button {
+      padding: 0;
+      border: 0;
+      font: inherit;
+      background: none;
+    }
+    td button:hover {
+      color: var(--blue);
+      background: none;
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tbody tr:hover td {
+      background: var(--snow);
+    }
+    tr.focus td {
+      background: var(--wash);
+      border-color: #d2e4ff;
+    }
+    tr.focus td:first-child {
+      box-shadow:
+        inset 3px 0 var(--blue),
+        1px 0 var(--rule);
+      color: var(--blue);
+    }
+    .dim {
+      color: #74839a;
+    }
+    .pos {
+      color: var(--sea);
+      font-weight: 600;
+    }
+    .num {
+      text-align: right;
+    }
+    aside {
+      width: clamp(305px, 26vw, 420px);
+      background: #fafbfd;
+      overflow: auto;
+      border-left: 1px solid var(--rule);
+      padding: 22px;
+    }
+    aside p {
+      line-height: 1.55;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    aside .owner {
+      margin: 5px 0 14px;
+    }
+    aside .badge {
+      gap: 8px;
+      font:
+        600 11px/1.3 ui-monospace,
+        monospace;
+      letter-spacing: 0.7px;
+      color: var(--blue);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+    aside section {
+      border-top: 1px solid var(--rule);
+      margin-top: 17px;
+      padding-top: 14px;
+    }
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 8px 14px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    dt {
+      color: var(--sub);
+    }
+    dd {
+      margin: 0;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    aside h3 {
+      font-size: 13px;
+      margin: 0 0 10px;
+    }
+    aside small {
+      line-height: 1.4;
+      display: block;
+    }
+    a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-decoration-color: #98b7e4;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+    a:hover {
+      text-decoration-color: currentColor;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 13px;
+      font-size: 12px;
+    }
+    .track {
+      margin: 9px 0;
+      height: 7px;
+      background: #d6e4f8;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+    }
+    .key {
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer {
+      gap: 20px;
+      padding: 10px 22px;
+    }
+    footer button {
+      border: none;
+      background: none;
+      color: var(--blue);
+      padding: 2px 0;
+    }
+    footer span {
+      margin-left: auto;
+    }
+    dialog {
+      width: min(92%, 670px);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 24px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #17294366;
+    }
+    dialog p {
+      margin: 15px 0;
+      line-height: 1.5;
+    }
+    dialog button {
+      float: right;
+    }
+    .close {
+      float: right;
+      display: none;
+    }
+    #empty {
+      padding: 20px;
+      line-height: 1.6;
+    }
+    #empty button {
+      margin-top: 12px;
+    }
+    #mini {
+      display: none;
+    }
+    body.hide aside {
+      display: none;
+    }
+    @media (max-width: 1000px) {
+      aside {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: min(100%, 420px);
+        z-index: 5;
+        box-shadow: -8px 0 24px #203a5a22;
+        background: white;
+      }
+      .close {
+        display: block;
+      }
+      header {
+        padding: 15px 14px;
+      }
+      nav {
+        padding: 0 14px 12px;
+        gap: 6px;
+      }
+      footer {
+        padding: 8px 14px;
+      }
+      footer span {
+        display: none;
+      }
+      .actions {
+        gap: 5px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+    @media (max-width: 660px) {
+      header svg {
+        width: 30px;
+      }
+      header {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      header p {
+        font-size: 11px;
+      }
+      .actions {
+        width: 100%;
+        margin: 4px 0 0;
+      }
+      .find {
+        min-width: 135px;
+      }
+      nav select {
+        max-width: 42vw;
+      }
+      td:first-child,
+      th:first-child {
+        padding-left: 9px;
+        max-width: 44vw;
+        white-space: normal;
+        min-width: 140px;
+      }
+      td:first-child button {
+        max-width: calc(100% - 24px);
+        text-align: left;
+        vertical-align: middle;
+      }
+      button,
+      select,
+      .find {
+        font-size: 12px;
+        padding: 7px;
+      }
+      td,
+      th {
+        padding-inline: 9px;
+      }
+      #count {
+        font-size: 11px;
+      }
+      footer {
+        gap: 12px;
+        font-size: 11px;
+      }
+    }
+  </style>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="folder" viewBox="0 0 48 40">
+        <path fill="#1758be" d="M2 7Q2 3 6 3H17L22 8H42Q46 8 46 12V34H2Z" />
+        <path fill="#99c6fc" d="M2 11H46V33Q46 37 42 37H6Q2 37 2 33Z" />
+        <path
+          d="M10 16V30M10 20H17M10 29H17M21 20H36M21 29H31"
+          stroke="#164e9a"
+          stroke-width="2.5"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <svg width="46" height="40" aria-hidden="true">
+        <use href="#folder" />
+      </svg>
+      <div>
+        <h1>Mac file managers</h1>
+        <p id="sub"></p>
+      </div>
+      <div class="actions">
+        <button id="pin" disabled>Compare (0)</button
+        ><button id="info">Reading guide</button
+        ><button id="toggle">Inspector</button>
+      </div>
+    </header>
+    <nav>
+      <label class="find"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="#506482"
+          stroke-width="1.8"
+        >
+          <circle cx="8" cy="8" r="6" />
+          <path d="M12 12l6 6" /></svg
+        ><input
+          id="q"
+          type="search"
+          aria-label="Search the guide"
+          placeholder="Search apps, Rust, Markdown…"
+      /></label>
+      <button id="fit" aria-pressed="false">Tree + pane</button
+      ><select
+        id="pathEdit"
+        aria-label="Path editing"
+        title="How to type a path"
+      ></select
+      ><select id="group" aria-label="Category"></select
+      ><select id="type" aria-label="Source"></select
+      ><select id="model" aria-label="Cost"></select
+      ><select id="layout" aria-label="Columns">
+        <option>Overview</option>
+        <option>Navigation</option>
+        <option>Maintenance</option>
+        <option>Features</option>
+        <option>All columns</option></select
+      ><button id="reset">Reset</button
+      ><small id="count" aria-live="polite"></small>
+    </nav>
+    <main>
+      <div class="scroll" id="grid">
+        <table aria-label="Mac file manager comparison">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty" hidden>
+          No matches. Try a broader search.<br /><button onclick="resetAll()">
+            Clear filters
+          </button>
+        </div>
+      </div>
+      <aside aria-label="Selected app" id="ins"></aside>
+    </main>
+    <footer>
+      <button id="save">Export visible CSV</button
+      ><small>Check rows to compare</small
+      ><span>Click a name for evidence · Click a heading to sort</span>
+    </footer>
+    <dialog id="help">
+      <button onclick="this.parentNode.close()">Close</button>
+      <h2>Reading guide</h2>
+      <div></div>
+    </dialog>
+    <script type="text/plain" id="catalog">
+      {"today":"2026-12-20","review":"2026-12-20","methods":["One click means clicking in the path bar itself lets you type in place. Click targets vary. Edit button requires a separate icon. Inline means typing in the bar is documented but the exact mouse gesture remains unverified. Dialog, Menu and Command describe other documented routes. Unclear means I couldn’t establish how to edit the path. These findings come from source and documentation, without hands-on tests.","Coverage spans Mac desktop browsers, experiments, inactive projects and selected adjacent tools. Each repository or vendor family has one row. Forks have separate rows and share history. This is a curated sample. It excludes Windows-only products and general code editors.","Sidebar means a separate expandable folder navigator. Inline expands the main list. View changes the current layout. Panel can replace one side. Ancestors shows the current path. Unclear means insufficient evidence. The exact filter requires Desktop, Sidebar and Pane.","Pane indicates an in-window preview or inspector. It can require enabling once. Opposite uses another file panel. Reader opens content within the app. On demand requires an action such as Space. Viewer, Preview or Specialist leave the exact interaction or format breadth uncertain. Documented features may depend on settings or version. This review did not launch every app or test simultaneous layouts.","The source check above is specific to the linked releases. Platform requirements and project notes refer to the feature review date. The release or development branch can change afterward.","Start is the date at the oldest end of the GitHub default-branch history, or fork creation for a fork. History may be imported, rewritten or shared. Repo created is the GitHub hosting date. Vendor starts are public milestones, sometimes a Store listing or predecessor. Missing dates are unverified.","Last commit uses the committer date at the default-branch tip in UTC. Release uses the most recently published GitHub release among the latest 50, including nightlies and prereleases. The other release column excludes GitHub prerelease flags. Neither guarantees a stable Mac artifact. For vendors the dated release is a separate public signal, never a substitute commit.","Contributors are distinct GitHub-linked accounts returned by the paginated contributors endpoint, excluding API bots, bot suffixes, Claude, Dependabot and Renovate-bot. GitHub may cache or omit identities. Zero means no eligible linked account. No private emails were collected. Vendor engineering headcounts are unknown.","Recent counts distinct eligible linked authors in up to 100 default-branch commits, including merges. Lead share uses eligible linked commits as the denominator. Coverage shows linked commits over all sampled commits. This window can span hours or years. Counts do not establish who reviews changes, controls releases or works full time.","Fork differences use the GitHub comparison between recorded parent and fork heads. Diverged branches can serve different operating systems. A large parent-only count is not a backlog of missing fixes.","Pricing uses public US or displayed offers checked on 2026-12-20. Taxes, store region, editions, extensions and promotions vary. Free refers to the software or basic tier. Restricted marks noncommercial source terms. Vendor means the product was evaluated from public vendor materials without a verified public core repo.","AI entries describe documented integrations or explicitly labeled development practices. A dash is unverified. Language labels identify major components. Stars are a snapshot of interest. Neither language nor popularity establishes reliability. Signing notes are based on project disclosures. No new software was installed for this comparison."],"data":[{"name":"Strata Files","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L","pathNote":"Click empty space in the bar. The current path is selected, with the home folder shortened to ~. Type or paste a path and press Return. Folder suggestions appear as you type.","pathSource":"https://github.com/cristipufu/strata-files/blob/v0.9.1/Sources/Strata/Toolbar/PathBar.swift#L3-L6","follows":"https://github.com/cristipufu/strata-files/blob/v0.9.1/Sources/Strata/Inspector/InspectorViewController.swift#L5-L42","owner":"cristipufu","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift","mac":"26+ Apple silicon · DMG","ai":"Local summaries","start":"2026-10-11","startBasis":"Git history","first":"2026-10-11","created":"2026-10-11","last":"2026-12-20","contributors":14,"active":4,"lead":"cristipufu","share":87,"linked":100,"total":100,"since":"2026-12-12","stars":664,"commits":1061,"branch":"main","release":"v0.9.1","date":"2026-12-19","stable":"v0.9.1","stableDate":"2026-12-19","fork":"","note":"Start here for project folders. Switch the sidebar to the folder tree. The inspector reads code, Markdown, JSON, CSV, SQLite, archives, video and audio. Git badges and project tools make this particularly useful across repos. Young, with most recent commits by one account.","site":"https://github.com/cristipufu/strata-files","sources":[{"label":"Repository","url":"https://github.com/cristipufu/strata-files"},{"label":"Snapshot","url":"https://github.com/cristipufu/strata-files/tree/3c210dbf51e5ff9f3583eee3a76505d429c36365"},{"label":"Project site","url":"https://stratafiles.app/"},{"label":"Commit","url":"https://github.com/cristipufu/strata-files/commit/3c210dbf51e5ff9f3583eee3a76505d429c36365"},{"label":"History","url":"https://github.com/cristipufu/strata-files/commit/afe394c4d260864f82581cccb229bb5b1aa00813"},{"label":"Contributors","url":"https://github.com/cristipufu/strata-files/graphs/contributors"},{"label":"Releases","url":"https://github.com/cristipufu/strata-files/releases"},{"label":"Release v0.9.1","url":"https://github.com/cristipufu/strata-files/releases/tag/v0.9.1"},{"label":"InspectorViewController.swift","url":"https://github.com/cristipufu/strata-files/blob/v0.9.1/Sources/Strata/Inspector/InspectorViewController.swift#L5-L42"},{"label":"RichPreview.swift","url":"https://github.com/cristipufu/strata-files/blob/v0.9.1/Sources/Strata/Previews/RichPreview.swift#L15-L42"},{"label":"FolderTreeController.swift","url":"https://github.com/cristipufu/strata-files/blob/v0.9.1/Sources/Strata/Sidebar/FolderTreeController.swift"},{"label":"Path controls","url":"https://github.com/cristipufu/strata-files/blob/v0.9.1/Sources/Strata/Toolbar/PathBar.swift#L3-L6"}],"repo":"cristipufu/strata-files","sha":"3c210dbf51e5ff9f3583eee3a76505d429c36365","asof":"2026-12-20T16:05:28.114Z"},{"name":"NotFinder","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L or ⇧⌘G","pathNote":"Click the blank area after the last folder to edit. The current folder name opens actions. The title strip copies the full path.","pathSource":"https://github.com/PendelinP/NotFinder/blob/v0.1.14/crates/notfinder/src/pane/path_bar.rs#L180-L191","follows":"https://github.com/PendelinP/NotFinder/blob/v0.1.14/crates/notfinder/src/preview/pane.rs","owner":"PendelinP","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · GPUI","mac":"12+ universal · DMG / ZIP","ai":"—","start":"2026-12-07","startBasis":"Git history","first":"2026-12-07","created":"2026-12-08","last":"2026-12-20","contributors":3,"active":3,"lead":"PendelinP","share":74,"linked":100,"total":100,"since":"2026-12-08","stars":11,"commits":211,"branch":"main","release":"v0.1.14","date":"2026-12-17","stable":"v0.1.14","stableDate":"2026-12-17","fork":"","note":"Enable Explorer folder tree in Settings → General → Sidebar. Space toggles the persistent pane, then selection drives it. Code, Markdown, PDF, CSV, media and archives. Credits Shuffle as inspiration and for reused material. The project is weeks old.","site":"https://github.com/PendelinP/NotFinder","sources":[{"label":"Repository","url":"https://github.com/PendelinP/NotFinder"},{"label":"Snapshot","url":"https://github.com/PendelinP/NotFinder/tree/2ae266dee1442362eb58bf5fd486bd4c448a5150"},{"label":"Project site","url":"https://notfinder.app"},{"label":"Commit","url":"https://github.com/PendelinP/NotFinder/commit/2ae266dee1442362eb58bf5fd486bd4c448a5150"},{"label":"History","url":"https://github.com/PendelinP/NotFinder/commit/85ad1da7fd0d45d0b87c83a0a90839cd7abf62a3"},{"label":"Contributors","url":"https://github.com/PendelinP/NotFinder/graphs/contributors"},{"label":"Releases","url":"https://github.com/PendelinP/NotFinder/releases"},{"label":"Release v0.1.14","url":"https://github.com/PendelinP/NotFinder/releases/tag/v0.1.14"},{"label":"40-extended-features.md","url":"https://github.com/PendelinP/NotFinder/blob/v0.1.14/docs/specs/40-extended-features.md"},{"label":"pane.rs","url":"https://github.com/PendelinP/NotFinder/blob/v0.1.14/crates/notfinder/src/preview/pane.rs"},{"label":"Path controls","url":"https://github.com/PendelinP/NotFinder/blob/v0.1.14/crates/notfinder/src/pane/path_bar.rs#L180-L191"}],"repo":"PendelinP/NotFinder","sha":"2ae266dee1442362eb58bf5fd486bd4c448a5150","asof":"2026-12-20T16:05:10.215Z"},{"name":"Arbor","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L or ⇧⌘G","pathNote":"Click blank space in the address box to select the path. The Windows shortcut preset also lists ⌥D and F4. Chevrons open subfolder menus.","pathSource":"https://github.com/iebb/arbor/blob/v1.0.2/Arbor/UI/AddressBar/AddressBarView.swift#L108-L117","follows":"https://github.com/iebb/arbor/blob/v1.0.2/Arbor/UI/Browser/BrowserViewController.swift#L702-L722","owner":"iebb","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift · AppKit","mac":"14+ · ZIP / App Store","ai":"—","start":"2026-11-27","startBasis":"Git history","first":"2026-11-27","created":"2026-11-27","last":"2026-12-20","contributors":1,"active":1,"lead":"iebb","share":100,"linked":54,"total":66,"since":"2026-11-27","stars":60,"commits":66,"branch":"master","release":"v1.0.2","date":"2026-12-20","stable":"v1.0.2","stableDate":"2026-12-20","fork":"","note":"Windows-style navigation tree, address bar, cut and paste. ⌥P opens the Quick Look preview pane. ⌥⇧P opens Details. A particularly close Explorer match, with one linked contributor. The README advertises notarized builds.","site":"https://github.com/iebb/arbor","sources":[{"label":"Repository","url":"https://github.com/iebb/arbor"},{"label":"Snapshot","url":"https://github.com/iebb/arbor/tree/e9a6ad788e9c2f543e0f86f699c47ee01d6499cf"},{"label":"Project site","url":"https://arbor.ieb.app"},{"label":"Commit","url":"https://github.com/iebb/arbor/commit/e9a6ad788e9c2f543e0f86f699c47ee01d6499cf"},{"label":"History","url":"https://github.com/iebb/arbor/commit/ec4c5181d20bb1a1ef1bc2fa7c5f6fe5cdd704c9"},{"label":"Contributors","url":"https://github.com/iebb/arbor/graphs/contributors"},{"label":"Releases","url":"https://github.com/iebb/arbor/releases"},{"label":"Release v1.0.2","url":"https://github.com/iebb/arbor/releases/tag/v1.0.2"},{"label":"arbor.ieb.app","url":"https://arbor.ieb.app/"},{"label":"BrowserViewController.swift","url":"https://github.com/iebb/arbor/blob/v1.0.2/Arbor/UI/Browser/BrowserViewController.swift#L702-L722"},{"label":"Path controls","url":"https://github.com/iebb/arbor/blob/v1.0.2/Arbor/UI/AddressBar/AddressBarView.swift#L108-L117"}],"repo":"iebb/arbor","sha":"e9a6ad788e9c2f543e0f86f699c47ee01d6499cf","asof":"2026-12-20T16:05:28.818Z"},{"name":"Folders File Manager","pathView":"Configurable","pathEdit":"One click","pathKey":"","pathNote":"Click the last path component to edit with autocomplete. Settings let you show a plain path and put the bar at the top or bottom.","pathSource":"https://www.foldersapp.dev/versionhistory/","owner":"Andriy Konstantynov","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Paid","price":"$11.99 US Store unlock · 14 days · Pro separate","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"13+ universal · Store / Pro","ai":"—","start":"2023-02-21","startBasis":"Public milestone","share":null,"release":"2.14.3","date":"2026-12-17","fork":"","note":"Persistent tree for disks and shares. ⌘I opens the Info Panel with a large preview. Text under 100 KB is editable there. A useful paid benchmark. Dates follow the developer’s version history.","site":"https://www.foldersapp.dev/","sources":[{"label":"foldersapp.dev","url":"https://www.foldersapp.dev/"},{"label":"foldersapp.dev · guide","url":"https://www.foldersapp.dev/guide/"},{"label":"foldersapp.dev · versionhistory","url":"https://www.foldersapp.dev/versionhistory/"},{"label":"apps.apple.com · id1593644229","url":"https://apps.apple.com/us/app/folders-file-manager/id1593644229"},{"label":"foldersapp.dev · terms","url":"https://www.foldersapp.dev/terms/"}],"asof":"2026-12-20"},{"name":"rustyfiles","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L","pathNote":"Click empty space in the Mac address bar or the Go to a path button. It selects the current path for editing.","pathSource":"https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/macos/Sources/RustyFiles/NavBar.swift#L228-L240","follows":"https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/macos/Sources/RustyFiles/PreviewPane.swift","owner":"gelenmedya","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · Swift/AppKit","mac":"26+ universal · Mac beta","ai":"AI-assisted development","start":"2026-11-07","startBasis":"Git history","first":"2026-11-07","created":"2026-11-07","last":"2026-12-20","contributors":161,"active":8,"lead":"gelenmedya","share":75,"linked":100,"total":100,"since":"2026-12-19","stars":16460,"commits":4405,"branch":"main","release":"v1.3.1","date":"2026-12-19","stable":"v1.3.1","stableDate":"2026-12-19","fork":"","note":"Separate sidebar and selection preview in the Mac source. High activity covers Windows too. The author describes one developer deciding what ships. A macOS 1.3.0 report documents silent failures on some file operations. Check its resolution before bulk moves.","site":"https://github.com/gelenmedya/rustyfiles","sources":[{"label":"Repository","url":"https://github.com/gelenmedya/rustyfiles"},{"label":"Snapshot","url":"https://github.com/gelenmedya/rustyfiles/tree/36fd12f401c47d00a315b42d76017ca28bd21371"},{"label":"Project site","url":"https://rustyfiles.com"},{"label":"Commit","url":"https://github.com/gelenmedya/rustyfiles/commit/36fd12f401c47d00a315b42d76017ca28bd21371"},{"label":"History","url":"https://github.com/gelenmedya/rustyfiles/commit/47bb36509796a591610b47140772185737f4e389"},{"label":"Contributors","url":"https://github.com/gelenmedya/rustyfiles/graphs/contributors"},{"label":"Releases","url":"https://github.com/gelenmedya/rustyfiles/releases"},{"label":"Release v1.3.1","url":"https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.1"},{"label":"Sidebar.swift","url":"https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/macos/Sources/RustyFiles/Sidebar.swift"},{"label":"PreviewPane.swift","url":"https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/macos/Sources/RustyFiles/PreviewPane.swift"},{"label":"4021","url":"https://github.com/gelenmedya/rustyfiles/issues/4021"},{"label":"Path controls","url":"https://github.com/gelenmedya/rustyfiles/blob/v1.3.1/macos/Sources/RustyFiles/NavBar.swift#L228-L240"}],"repo":"gelenmedya/rustyfiles","sha":"36fd12f401c47d00a315b42d76017ca28bd21371","asof":"2026-12-20T16:05:11.247Z"},{"name":"Filesteer","pathView":"Address bar","pathEdit":"Unclear","pathKey":"","pathNote":"The docs mention an address bar and breadcrumbs. I could not verify what a single click does. Folders outside the added locations may need to be added first.","pathSource":"https://filesteer.com/docs/search","owner":"Jun Zhang · Filesteer","group":"Desktop","tree":"Sidebar","preview":"Reader","match":false,"model":"Paid","price":"$19 launch, normally $29 · 1.x, 3 Macs · 14 days","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"14+ Apple silicon","ai":"MCP · Claude Code · Codex","start":"2026-11-21","startBasis":"Public milestone","share":null,"release":"1.0.8","date":"2026-12-19","fork":"","note":"Enable Show Files in Folder Tree and click between files in its reader. Opens Markdown with outline, highlighted code, JSON, video and spreadsheets. Directly opening a file in full view takes a double-click. Agent actions use reviewable plans.","site":"https://filesteer.com/","sources":[{"label":"filesteer.com","url":"https://filesteer.com/"},{"label":"filesteer.com · changelog","url":"https://filesteer.com/changelog"},{"label":"filesteer.com · pricing","url":"https://filesteer.com/pricing"},{"label":"filesteer.com · terms","url":"https://filesteer.com/terms"},{"label":"Path controls","url":"https://filesteer.com/docs/search"}],"asof":"2026-12-20"},{"name":"Treewise","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L","pathNote":"The address bar stays visible across the window, even when narrow. Click its empty part to type a path. Supports relative paths, ~ and completion.","pathSource":"https://github.com/mag243/treewise/blob/v1.5.1/Apps/TreewiseMac/Window/AddressBar.swift#L5-L10","follows":"https://github.com/mag243/treewise/blob/v1.5.1/Apps/TreewiseMac/Window/DetailsPane.swift#L95-L111","owner":"mag243","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MPL-2.0","stack":"Swift","mac":"15+ · DMG / Homebrew","ai":"—","start":"2026-11-05","startBasis":"Git history","first":"2026-11-05","created":"2026-11-05","last":"2026-12-19","contributors":1,"active":1,"lead":"mag243","share":100,"linked":100,"total":100,"since":"2026-12-15","stars":12,"commits":858,"branch":"main","release":"v1.5.1","date":"2026-12-18","stable":"v1.5.1","stableDate":"2026-12-18","fork":"","note":"Simple Explorer layout with separate folder tree, tabs and a ⇧⌘P details pane containing a preview. Check your Markdown files, since the format coverage is less explicit than Strata’s.","site":"https://github.com/mag243/treewise","sources":[{"label":"Repository","url":"https://github.com/mag243/treewise"},{"label":"Snapshot","url":"https://github.com/mag243/treewise/tree/67f9d38acb93c76c1751ccc67fd26d226e576db9"},{"label":"Project site","url":"https://treewise.m-domain.me"},{"label":"Commit","url":"https://github.com/mag243/treewise/commit/67f9d38acb93c76c1751ccc67fd26d226e576db9"},{"label":"History","url":"https://github.com/mag243/treewise/commit/043d76bf6ba589ca2f5f979028751644a979b4da"},{"label":"Contributors","url":"https://github.com/mag243/treewise/graphs/contributors"},{"label":"Releases","url":"https://github.com/mag243/treewise/releases"},{"label":"Release v1.5.1","url":"https://github.com/mag243/treewise/releases/tag/v1.5.1"},{"label":"treewise.m-domain.me","url":"https://treewise.m-domain.me/"},{"label":"DetailsPane.swift","url":"https://github.com/mag243/treewise/blob/v1.5.1/Apps/TreewiseMac/Window/DetailsPane.swift#L95-L111"},{"label":"Path controls","url":"https://github.com/mag243/treewise/blob/v1.5.1/Apps/TreewiseMac/Window/AddressBar.swift#L5-L10"}],"repo":"mag243/treewise","sha":"67f9d38acb93c76c1751ccc67fd26d226e576db9","asof":"2026-12-20T16:05:29.965Z"},{"name":"Inode","pathView":"Breadcrumbs","pathEdit":"Inline","pathKey":"⌘L","pathNote":"The path bar completes folders as you type. Use Tab to step into a suggestion. Mouse activation unverified.","pathSource":"https://inode.pro/changelog/","owner":"Wolfgang Kerschbaumer · river42","group":"Desktop","tree":"Unclear","preview":"Opposite","match":false,"model":"Paid","price":"$39 or €39 once · 3 Macs, 1 year updates · 14 days","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"26+ Apple silicon · AppKit","ai":"Running agent folders · Apple Intelligence","start":"2026-07-05","startBasis":"Public milestone","share":null,"release":"0.15.2","date":"2026-10-31","fork":"","note":"Jump to working directories of running Claude, Codex and editor processes. ⌘⌥P turns the other pane into a live preview and text editor. Strong fit if finding the active project is harder than viewing it.","site":"https://inode.pro/","sources":[{"label":"inode.pro","url":"https://inode.pro/"},{"label":"inode.pro · changelog","url":"https://inode.pro/changelog/"},{"label":"inode.pro · press","url":"https://inode.pro/press/"}],"asof":"2026-12-20"},{"name":"MQ Dir","pathView":"Folder name","pathEdit":"Unclear","pathKey":"","pathNote":"The pane header shows the folder name and exposes its path on hover. I could not confirm direct editing.","pathSource":"https://github.com/h5nam/mq-dir/blob/399999d7b388b76a11e0e6a66135685677403ce2/Sources/mq-dir/BrowserPaneView.swift#L523-L546","owner":"h5nam","group":"Desktop","tree":"Inline","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift · AppKit","mac":"14+ · DMG","ai":"—","start":"2026-05-01","startBasis":"Git history","first":"2026-05-01","created":"2026-05-01","last":"2026-09-29","contributors":1,"active":1,"lead":"h5nam","share":100,"linked":89,"total":100,"since":"2026-05-06","stars":108,"commits":177,"branch":"main","release":"v0.3.0","date":"2026-09-09","stable":"v0.3.0","stableDate":"2026-09-09","fork":"","note":"Up to four panes. Enable the tree per tab and toggle ⇧⌘P for Markdown, code, PDF and media. Saved tab sets suit project work. The tree occupies the file list itself.","site":"https://github.com/h5nam/mq-dir","sources":[{"label":"Repository","url":"https://github.com/h5nam/mq-dir"},{"label":"Snapshot","url":"https://github.com/h5nam/mq-dir/tree/399999d7b388b76a11e0e6a66135685677403ce2"},{"label":"Commit","url":"https://github.com/h5nam/mq-dir/commit/399999d7b388b76a11e0e6a66135685677403ce2"},{"label":"History","url":"https://github.com/h5nam/mq-dir/commit/91974556d1d995fe34166c15e5032ff369fd172b"},{"label":"Contributors","url":"https://github.com/h5nam/mq-dir/graphs/contributors"},{"label":"Releases","url":"https://github.com/h5nam/mq-dir/releases"},{"label":"Release v0.3.0","url":"https://github.com/h5nam/mq-dir/releases/tag/v0.3.0"},{"label":"mqdir.com","url":"https://mqdir.com/"},{"label":"Path controls","url":"https://github.com/h5nam/mq-dir/blob/399999d7b388b76a11e0e6a66135685677403ce2/Sources/mq-dir/BrowserPaneView.swift#L523-L546"}],"repo":"h5nam/mq-dir","sha":"399999d7b388b76a11e0e6a66135685677403ce2","asof":"2026-12-20T16:05:10.501Z"},{"name":"Folia Files","pathView":"Breadcrumbs","pathEdit":"Double-click","pathKey":"⇧⌘G","pathNote":"Double-click the path bar to turn it into a text field. A single click on a name navigates.","pathSource":"https://foliafiles.com/en/docs/window/path-bar/","owner":"Wonderlink SL","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Freemium","price":"Free Store tier · $49.99 once for 3 Macs direct · 7 days","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"14+ · direct / Store","ai":"MCP access controls","start":"2026-10-03","startBasis":"Public milestone","share":null,"release":"1.1 Store","date":"2026-12-02","fork":"","note":"The Tree module navigates a chosen pane. Preview shows the selection in the right sidebar. Rich code and Markdown via Space. Verify simultaneous module layout. Start is the direct edition. The Store launched 23 November. Direct 1.7 shipped 26 November and adds remote protocols.","site":"https://foliafiles.com/","sources":[{"label":"foliafiles.com","url":"https://foliafiles.com/"},{"label":"foliafiles.com · buy","url":"https://foliafiles.com/en/buy/"},{"label":"foliafiles.com · download","url":"https://foliafiles.com/en/download/"},{"label":"foliafiles.com · whats-new","url":"https://foliafiles.com/en/whats-new/"},{"label":"apps.apple.com · id6816392139","url":"https://apps.apple.com/us/app/id6816392139"},{"label":"itunes.apple.com · lookup","url":"https://itunes.apple.com/lookup?id=6816392139"},{"label":"Path controls","url":"https://foliafiles.com/en/docs/window/path-bar/"}],"asof":"2026-12-20"},{"name":"MacExplorer","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"Click a parent name to jump there. I found no typing control in the breadcrumb row. The text field beside it searches.","pathSource":"https://github.com/ronhash10/MacExplorer/blob/v1.4.0/MacExplorer/Views/Components/BreadcrumbBar.swift#L36-L63","follows":"https://github.com/ronhash10/MacExplorer/blob/v1.4.0/MacExplorer/Views/Components/PreviewPane.swift#L6-L23","owner":"ronhash10","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"SwiftUI","mac":"14+ · DMG","ai":"—","start":"2026-05-03","startBasis":"Git history","first":"2026-05-03","created":"2026-05-03","last":"2026-05-31","contributors":1,"active":1,"lead":"ronhash10","share":100,"linked":64,"total":64,"since":"2026-05-03","stars":5,"commits":64,"branch":"main","release":"v1.4.0","date":"2026-05-31","stable":"v1.4.0","stableDate":"2026-05-31","fork":"","note":"Lazy expandable tree on the left and ⇧⌘P for a Quick Look panel on the right. Documents, images, PDFs and video. Limited recent maintenance evidence.","site":"https://github.com/ronhash10/MacExplorer","sources":[{"label":"Repository","url":"https://github.com/ronhash10/MacExplorer"},{"label":"Snapshot","url":"https://github.com/ronhash10/MacExplorer/tree/e28dd0fd78b2fcbb1f376f57adf6e192af53c005"},{"label":"Commit","url":"https://github.com/ronhash10/MacExplorer/commit/e28dd0fd78b2fcbb1f376f57adf6e192af53c005"},{"label":"History","url":"https://github.com/ronhash10/MacExplorer/commit/e0e3575806ab0255330f7ee6d5dd7103ce3600a5"},{"label":"Contributors","url":"https://github.com/ronhash10/MacExplorer/graphs/contributors"},{"label":"Releases","url":"https://github.com/ronhash10/MacExplorer/releases"},{"label":"Release v1.4.0","url":"https://github.com/ronhash10/MacExplorer/releases/tag/v1.4.0"},{"label":"PreviewPane.swift","url":"https://github.com/ronhash10/MacExplorer/blob/v1.4.0/MacExplorer/Views/Components/PreviewPane.swift#L6-L23"},{"label":"Path controls","url":"https://github.com/ronhash10/MacExplorer/blob/v1.4.0/MacExplorer/Views/Components/BreadcrumbBar.swift#L36-L63"}],"repo":"ronhash10/MacExplorer","sha":"e28dd0fd78b2fcbb1f376f57adf6e192af53c005","asof":"2026-12-20T16:05:18.123Z"},{"name":"Origin Ex","pathView":"Full path","pathEdit":"One click","pathKey":"⌥D","pathNote":"Click the address bar showing the full path to type another one.","pathSource":"https://thewonderjoy.com/products/origin","owner":"WonderJoy","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Paid","price":"$19.99 seasonal, normally $29 once · 7 days","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"14+ · direct","ai":"—","start":"","startBasis":"Public milestone","share":null,"release":"Direct","date":"","fork":"","note":"Formerly Origin Explorer. Windows layout with a folder tree, file list and a Details pane for previews. Space gives a larger Quick Look view. Test the specific text formats you need.","site":"https://www.thewonderjoy.com/products/origin","sources":[{"label":"thewonderjoy.com · origin","url":"https://www.thewonderjoy.com/products/origin"},{"label":"Path controls","url":"https://thewonderjoy.com/products/origin"}],"asof":"2026-12-20"},{"name":"Sublime Explorer","pathView":"Breadcrumbs","pathEdit":"Double-click","pathKey":"⌘L","pathNote":"Double-click the breadcrumbs to show the address field. Tab completes paths. The separate path-copy gesture does something different.","pathSource":"https://github.com/Malaiac/sublime-explorer/blob/v0.3.0/renderer.js#L535-L543","follows":"https://github.com/Malaiac/sublime-explorer/blob/v0.3.0/renderer.js#L396-L425","owner":"Malaiac","group":"Desktop","tree":"Sidebar","preview":"Pane","match":true,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Electron · JavaScript","mac":"Apple silicon · ZIP","ai":"—","start":"2026-03-22","startBasis":"Git history","first":"2026-03-22","created":"2026-03-22","last":"2026-03-25","contributors":0,"active":0,"share":null,"linked":0,"total":8,"since":"2026-03-22","stars":0,"commits":8,"branch":"main","release":"v0.3.0","date":"2026-03-24","stable":"v0.3.0","stableDate":"2026-03-24","fork":"","note":"Tree, contents and a preview panel with rendered Markdown, text and image thumbnails. Very short history. Unlinked commits prevent meaningful author counts.","site":"https://github.com/Malaiac/sublime-explorer","sources":[{"label":"Repository","url":"https://github.com/Malaiac/sublime-explorer"},{"label":"Snapshot","url":"https://github.com/Malaiac/sublime-explorer/tree/f73eacdffeeb20afc110a7d97a8b93b455cb92b5"},{"label":"Commit","url":"https://github.com/Malaiac/sublime-explorer/commit/f73eacdffeeb20afc110a7d97a8b93b455cb92b5"},{"label":"History","url":"https://github.com/Malaiac/sublime-explorer/commit/a0db03111270a48a2d873ff59ceb00f168f27b61"},{"label":"Contributors","url":"https://github.com/Malaiac/sublime-explorer/graphs/contributors"},{"label":"Releases","url":"https://github.com/Malaiac/sublime-explorer/releases"},{"label":"Release v0.3.0","url":"https://github.com/Malaiac/sublime-explorer/releases/tag/v0.3.0"},{"label":"renderer.js","url":"https://github.com/Malaiac/sublime-explorer/blob/v0.3.0/renderer.js#L396-L425"},{"label":"Path controls","url":"https://github.com/Malaiac/sublime-explorer/blob/v0.3.0/renderer.js#L535-L543"}],"repo":"Malaiac/sublime-explorer","sha":"f73eacdffeeb20afc110a7d97a8b93b455cb92b5","asof":"2026-12-20T16:05:19.002Z"},{"name":"Bamboo Files","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"","pathNote":"Click the path strip outside the folder buttons to edit or copy the path. Long paths can fold into a menu.","pathSource":"https://github.com/TursiThePanda/bamboo-files/blob/1545d894cb3cb17675c30be6b01f798f58e336ac/app/Sources/PathBar.swift#L44-L60","owner":"TursiThePanda","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"Swift","mac":"26+ Apple silicon · DMG","ai":"—","start":"2026-12-05","startBasis":"Git history","first":"2026-12-05","created":"2026-12-05","last":"2026-12-16","contributors":1,"active":1,"lead":"TursiThePanda","share":100,"linked":41,"total":100,"since":"2026-12-06","stars":19,"commits":236,"branch":"main","release":"v0.8.0","date":"2026-12-16","stable":"v0.8.0","stableDate":"2026-12-16","fork":"","note":"Persistent server shortcuts and remounting, plus a preview and ⌘I inspector with checksums and editable permissions. A server list alone does not establish a folder tree.","site":"https://github.com/TursiThePanda/bamboo-files","sources":[{"label":"Repository","url":"https://github.com/TursiThePanda/bamboo-files"},{"label":"Snapshot","url":"https://github.com/TursiThePanda/bamboo-files/tree/1545d894cb3cb17675c30be6b01f798f58e336ac"},{"label":"Project site","url":"https://red-panda.cz/bamboo/"},{"label":"Commit","url":"https://github.com/TursiThePanda/bamboo-files/commit/1545d894cb3cb17675c30be6b01f798f58e336ac"},{"label":"History","url":"https://github.com/TursiThePanda/bamboo-files/commit/fc648fb90d9b948b1c58fce0ea463a1c4d0aaa66"},{"label":"Contributors","url":"https://github.com/TursiThePanda/bamboo-files/graphs/contributors"},{"label":"Releases","url":"https://github.com/TursiThePanda/bamboo-files/releases"},{"label":"Release v0.8.0","url":"https://github.com/TursiThePanda/bamboo-files/releases/tag/v0.8.0"},{"label":"Path controls","url":"https://github.com/TursiThePanda/bamboo-files/blob/1545d894cb3cb17675c30be6b01f798f58e336ac/app/Sources/PathBar.swift#L44-L60"}],"repo":"TursiThePanda/bamboo-files","sha":"1545d894cb3cb17675c30be6b01f798f58e336ac","asof":"2026-12-20T16:05:56.777Z"},{"name":"Browsey","pathView":"Breadcrumbs","pathEdit":"Double-click","pathKey":"","pathNote":"Double-click a path segment or the bar background to edit.","pathSource":"https://github.com/mdemirhan/browsey/blob/400234f24c9a89134ee03a8fd40aa28150bc8cce/Sources/BrowseyAppKit/PathBar/PathBarView.swift#L382-L398","owner":"mdemirhan","group":"Desktop","tree":"Sidebar","preview":"On demand","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift · AppKit","mac":"26+ Apple silicon · DMG","ai":"—","start":"2026-10-31","startBasis":"Git history","first":"2026-10-31","created":"2026-12-06","last":"2026-12-20","contributors":1,"active":1,"lead":"mdemirhan","share":100,"linked":100,"total":100,"since":"2026-12-17","stars":11,"commits":2082,"branch":"main","release":"v3.4.0","date":"2026-12-19","stable":"v3.4.0","stableDate":"2026-12-19","fork":"","note":"Separate tree with two panes and large photographic previews. Space opens an in-pane viewer, ⌘Y uses Quick Look. Stronger fit for media than reading project notes. Repo creation postdates part of its history.","site":"https://github.com/mdemirhan/browsey","sources":[{"label":"Repository","url":"https://github.com/mdemirhan/browsey"},{"label":"Snapshot","url":"https://github.com/mdemirhan/browsey/tree/400234f24c9a89134ee03a8fd40aa28150bc8cce"},{"label":"Project site","url":"https://browsey.app"},{"label":"Commit","url":"https://github.com/mdemirhan/browsey/commit/400234f24c9a89134ee03a8fd40aa28150bc8cce"},{"label":"History","url":"https://github.com/mdemirhan/browsey/commit/a2763b693c49a8ea96f459f88dd4172de57fb283"},{"label":"Contributors","url":"https://github.com/mdemirhan/browsey/graphs/contributors"},{"label":"Releases","url":"https://github.com/mdemirhan/browsey/releases"},{"label":"Release v3.4.0","url":"https://github.com/mdemirhan/browsey/releases/tag/v3.4.0"},{"label":"browsey.app · views","url":"https://browsey.app/views.html"},{"label":"Path controls","url":"https://github.com/mdemirhan/browsey/blob/400234f24c9a89134ee03a8fd40aa28150bc8cce/Sources/BrowseyAppKit/PathBar/PathBarView.swift#L382-L398"}],"repo":"mdemirhan/browsey","sha":"400234f24c9a89134ee03a8fd40aa28150bc8cce","asof":"2026-12-20T16:05:31.162Z"},{"name":"Brysk","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"","pathNote":"Click the address background while outside search mode. An address input replaces the trail.","pathSource":"https://github.com/rexmont/brysk/blob/d73a6ec161998b7ef9322b60a29234b25af3ad36/crates/rf-app/src/workspace.rs#L2906-L2911","owner":"rexmont","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · GPUI","mac":"13+ universal · DMG","ai":"—","start":"2026-11-17","startBasis":"Fork created","first":"2026-11-07","created":"2026-11-17","last":"2026-11-28","contributors":4,"active":2,"lead":"rexmont","share":80,"linked":100,"total":100,"since":"2026-11-17","stars":20,"commits":610,"branch":"macos","release":"v0.1.2","date":"2026-11-18","stable":"v0.1.2","stableDate":"2026-11-18","fork":"Fork of gelenmedya/rustyfiles · 117 commits unique to fork, 3912 unique to parent.","note":"Split panes, a preview pane, Git status and Space for DirectLook with code, video, PDF and archives. Shares history with rustyfiles. The Mac interface has substantial independent changes.","site":"https://github.com/rexmont/brysk","sources":[{"label":"Repository","url":"https://github.com/rexmont/brysk"},{"label":"Snapshot","url":"https://github.com/rexmont/brysk/tree/d73a6ec161998b7ef9322b60a29234b25af3ad36"},{"label":"Commit","url":"https://github.com/rexmont/brysk/commit/d73a6ec161998b7ef9322b60a29234b25af3ad36"},{"label":"History","url":"https://github.com/rexmont/brysk/commit/47bb36509796a591610b47140772185737f4e389"},{"label":"Contributors","url":"https://github.com/rexmont/brysk/graphs/contributors"},{"label":"Releases","url":"https://github.com/rexmont/brysk/releases"},{"label":"Release v0.1.2","url":"https://github.com/rexmont/brysk/releases/tag/v0.1.2"},{"label":"Compare parent","url":"https://github.com/gelenmedya/rustyfiles/compare/36fd12f401c47d00a315b42d76017ca28bd21371...d73a6ec161998b7ef9322b60a29234b25af3ad36"},{"label":"brysk.app","url":"https://brysk.app/"},{"label":"upstream.md","url":"https://github.com/rexmont/brysk/blob/macos/docs/upstream.md"},{"label":"Path controls","url":"https://github.com/rexmont/brysk/blob/d73a6ec161998b7ef9322b60a29234b25af3ad36/crates/rf-app/src/workspace.rs#L2906-L2911"}],"repo":"rexmont/brysk","sha":"d73a6ec161998b7ef9322b60a29234b25af3ad36","asof":"2026-12-20T16:05:12.113Z"},{"name":"Cmdr","pathView":"Breadcrumbs","pathEdit":"Dialog","pathKey":"⌘G or ⇧⌘G","pathNote":"Go to Folder opens a separate prompt for a typed, pasted or recent path.","pathSource":"https://github.com/getcmdr/cmdr/blob/2f981674f36812417b3c33f1a5f34b3b35fc7115/apps/desktop/src/lib/go-to-path/CLAUDE.md","owner":"getcmdr","group":"Desktop","tree":"Unclear","preview":"Viewer","match":false,"model":"Personal","price":"Free personal · $59 once for commercial work","type":"Restricted","license":"BSL 1.1","stack":"Rust · Tauri","mac":"12+ universal · DMG","ai":"Optional LLM","start":"2025-12-25","startBasis":"Git history","first":"2025-12-25","created":"2025-12-26","last":"2026-12-20","contributors":9,"active":1,"lead":"vdavid","share":100,"linked":100,"total":100,"since":"2026-12-19","stars":291,"commits":17610,"branch":"main","release":"v0.65.0","date":"2026-12-18","stable":"v0.65.0","stableDate":"2026-12-18","fork":"","note":"Two panels, large-file text, hex and media viewer. Optional natural-language search and renaming. Commercial work needs a license. Each release switches to AGPL after three years.","site":"https://github.com/getcmdr/cmdr","sources":[{"label":"Repository","url":"https://github.com/getcmdr/cmdr"},{"label":"Snapshot","url":"https://github.com/getcmdr/cmdr/tree/2f981674f36812417b3c33f1a5f34b3b35fc7115"},{"label":"Project site","url":"https://getcmdr.com"},{"label":"Commit","url":"https://github.com/getcmdr/cmdr/commit/2f981674f36812417b3c33f1a5f34b3b35fc7115"},{"label":"History","url":"https://github.com/getcmdr/cmdr/commit/182455c472df9710143c04f61efa01c61782d69f"},{"label":"Contributors","url":"https://github.com/getcmdr/cmdr/graphs/contributors"},{"label":"Releases","url":"https://github.com/getcmdr/cmdr/releases"},{"label":"Release v0.65.0","url":"https://github.com/getcmdr/cmdr/releases/tag/v0.65.0"},{"label":"getcmdr.com","url":"https://getcmdr.com/"},{"label":"Path controls","url":"https://github.com/getcmdr/cmdr/blob/2f981674f36812417b3c33f1a5f34b3b35fc7115/apps/desktop/src/lib/go-to-path/CLAUDE.md"}],"repo":"getcmdr/cmdr","sha":"2f981674f36812417b3c33f1a5f34b3b35fc7115","asof":"2026-12-20T16:05:17.871Z"},{"name":"Commander One","pathView":"Full path","pathEdit":"Dialog","pathKey":"","pathNote":"The path bar shows the current folder. Use Go → Go to Folder for a typed local path.","pathSource":"https://commander-one.com/manual/","owner":"Electronic Team","group":"Desktop","tree":"Unclear","preview":"Preview","match":false,"model":"Freemium","price":"Free basic · $29.99 personal Pro once","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"10.13+ · Intel + Apple silicon","ai":"—","start":"2015-10-12","startBasis":"Public milestone","share":null,"release":"3.18","date":"2026-09-25","fork":"","note":"Dual panels and quick preview. Pro adds cloud and server features. Listing date and latest update from the US Store. Verify edition differences for your protocols.","site":"https://commander-one.com/","sources":[{"label":"commander-one.com","url":"https://commander-one.com/"},{"label":"commander-one.com · alternative","url":"https://commander-one.com/alternative/"},{"label":"itunes.apple.com · lookup","url":"https://itunes.apple.com/lookup?id=1035236694"},{"label":"Path controls","url":"https://commander-one.com/manual/"}],"asof":"2026-12-20"},{"name":"Das Commander","pathView":"Path bar","pathEdit":"Dialog","pathKey":"⇧⌘G","pathNote":"The header path bar offers folder actions. Go to Folder lets you type a destination.","pathSource":"https://github.com/e-kotov/das-commander/blob/9bbecd49f94218270e76c36f21f84afe325cfcc4/Docs/Help.md","owner":"e-kotov","group":"Desktop","tree":"Unclear","preview":"Opposite","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"C++ · Objective-C++","mac":"13+ Apple silicon","ai":"—","start":"2026-12-01","startBasis":"Fork created","first":"2013-02-12","created":"2026-12-01","last":"2026-12-19","contributors":10,"active":2,"lead":"e-kotov","share":91,"linked":96,"total":100,"since":"2026-12-13","stars":1,"commits":5004,"branch":"main","release":"v2.9.0","date":"2026-12-16","stable":"v2.9.0","stableDate":"2026-12-16","fork":"Fork of cfanmaoli/nimble-commander · 373 commits unique to fork, 154 unique to parent.","note":"Descends from NC Fork. Opposite-panel viewer for files and folders, Quick Look, CSV, hex and an integrated Ghostty terminal. Particularly relevant for fans of Nimble.","site":"https://github.com/e-kotov/das-commander","sources":[{"label":"Repository","url":"https://github.com/e-kotov/das-commander"},{"label":"Snapshot","url":"https://github.com/e-kotov/das-commander/tree/9bbecd49f94218270e76c36f21f84afe325cfcc4"},{"label":"Commit","url":"https://github.com/e-kotov/das-commander/commit/9bbecd49f94218270e76c36f21f84afe325cfcc4"},{"label":"History","url":"https://github.com/e-kotov/das-commander/commit/0f9f34a80ec99d5fcf42cef42216870ce876a1de"},{"label":"Contributors","url":"https://github.com/e-kotov/das-commander/graphs/contributors"},{"label":"Releases","url":"https://github.com/e-kotov/das-commander/releases"},{"label":"Release v2.9.0","url":"https://github.com/e-kotov/das-commander/releases/tag/v2.9.0"},{"label":"Compare parent","url":"https://github.com/cfanmaoli/nimble-commander/compare/a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0...9bbecd49f94218270e76c36f21f84afe325cfcc4"},{"label":"ekotov.pro · das-commander","url":"https://www.ekotov.pro/das-commander/"},{"label":"Path controls","url":"https://github.com/e-kotov/das-commander/blob/9bbecd49f94218270e76c36f21f84afe325cfcc4/Docs/Help.md"}],"repo":"e-kotov/das-commander","sha":"9bbecd49f94218270e76c36f21f84afe325cfcc4","asof":"2026-12-20T16:06:43.430Z"},{"name":"Double Commander","pathView":"Path bar","pathEdit":"Menu","pathKey":"","pathNote":"Right-click the directory bar to enter a path. The DoubleClickEditPath option can remap a double-click to editing.","pathSource":"https://doublecmd.github.io/doc/en/help.html","owner":"doublecmd","group":"Desktop","tree":"Panel","preview":"Opposite","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-2.0","stack":"Pascal · Lazarus","mac":"Apple silicon / Intel · DMG","ai":"—","start":"2007-02-08","startBasis":"Git history","first":"2007-02-08","created":"2018-02-21","last":"2026-12-20","contributors":71,"active":5,"lead":"rich2014","share":66,"linked":100,"total":100,"since":"2026-12-01","stars":4953,"commits":13869,"branch":"master","release":"v1.2.12","date":"2026-12-12","stable":"v1.2.12","stableDate":"2026-12-12","fork":"","note":"Directory tree panel and Quick View using the opposite pane. Long history and multiple active authors. Check macOS plugin support and signing on your intended build. A panel may displace the second directory.","site":"https://github.com/doublecmd/doublecmd","sources":[{"label":"Repository","url":"https://github.com/doublecmd/doublecmd"},{"label":"Snapshot","url":"https://github.com/doublecmd/doublecmd/tree/c8da70d6ae8210d3161a754122c50e754a16f21f"},{"label":"Project site","url":"https://doublecmd.sourceforge.io"},{"label":"Commit","url":"https://github.com/doublecmd/doublecmd/commit/c8da70d6ae8210d3161a754122c50e754a16f21f"},{"label":"History","url":"https://github.com/doublecmd/doublecmd/commit/ab667f7accdc755a338d97e21217e250c7a77a45"},{"label":"Contributors","url":"https://github.com/doublecmd/doublecmd/graphs/contributors"},{"label":"Releases","url":"https://github.com/doublecmd/doublecmd/releases"},{"label":"Release v1.2.12","url":"https://github.com/doublecmd/doublecmd/releases/tag/v1.2.12"},{"label":"doublecmd.github.io · help","url":"https://doublecmd.github.io/doc/en/help.html"},{"label":"doublecmd.github.io · plugins","url":"https://doublecmd.github.io/doc/en/plugins.html"}],"repo":"doublecmd/doublecmd","sha":"c8da70d6ae8210d3161a754122c50e754a16f21f","asof":"2026-12-20T16:05:12.781Z"},{"name":"Explorer for Mac","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L, ⌥D or F4","pathNote":"Click the background of the address bar to edit. Individual segments and chevrons navigate.","pathSource":"https://github.com/vp-k/explorer-for-mac/blob/75ee182b1910410f36e9a5338d1aa7bdaea56bb0/Sources/Explorer/AddressBar.swift#L213-L231","owner":"vp-k","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift","mac":"14+ universal · ZIP","ai":"—","start":"2026-12-01","startBasis":"Git history","first":"2026-12-01","created":"2026-12-01","last":"2026-12-15","contributors":1,"active":1,"lead":"vp-k","share":100,"linked":14,"total":14,"since":"2026-12-01","stars":13,"commits":14,"branch":"main","release":"v1.3.1","date":"2026-12-15","stable":"v1.3.1","stableDate":"2026-12-15","fork":"","note":"Windows 11 shortcuts and navigation pane. ⌥P shows text, images and Quick Look formats. Home and drives are documented, recursive navigation remains uncertain.","site":"https://github.com/vp-k/explorer-for-mac","sources":[{"label":"Repository","url":"https://github.com/vp-k/explorer-for-mac"},{"label":"Snapshot","url":"https://github.com/vp-k/explorer-for-mac/tree/75ee182b1910410f36e9a5338d1aa7bdaea56bb0"},{"label":"Project site","url":"https://github.com/vp-k/explorer-for-mac/releases/latest"},{"label":"Commit","url":"https://github.com/vp-k/explorer-for-mac/commit/75ee182b1910410f36e9a5338d1aa7bdaea56bb0"},{"label":"History","url":"https://github.com/vp-k/explorer-for-mac/commit/2ad7b4ddbac4cdda118241837f582044caa0eaf3"},{"label":"Contributors","url":"https://github.com/vp-k/explorer-for-mac/graphs/contributors"},{"label":"Releases","url":"https://github.com/vp-k/explorer-for-mac/releases"},{"label":"Release v1.3.1","url":"https://github.com/vp-k/explorer-for-mac/releases/tag/v1.3.1"},{"label":"Path controls","url":"https://github.com/vp-k/explorer-for-mac/blob/75ee182b1910410f36e9a5338d1aa7bdaea56bb0/Sources/Explorer/AddressBar.swift#L213-L231"}],"repo":"vp-k/explorer-for-mac","sha":"75ee182b1910410f36e9a5338d1aa7bdaea56bb0","asof":"2026-12-20T16:05:29.881Z"},{"name":"Ferry","pathView":"Path bar","pathEdit":"Double-click","pathKey":"⌘L","pathNote":"Double-click next to the path above a panel to type a destination.","pathSource":"https://indus3.org/ferry/tips.html","owner":"Superverse Industries · Arnold Csisztai","group":"Desktop","tree":"Inline","preview":"Opposite","match":false,"model":"Freemium","price":"Usable with reminders after 7 days · $11.99 lifetime","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"14+ universal","ai":"—","start":"2026-10","startBasis":"Public milestone","share":null,"release":"1.32","date":"","fork":"","note":"Folder disclosure in lists, plus column view. Quick View follows the selection in the other panel. The separate Folder Tree command exports text. It does not establish sidebar navigation.","site":"https://indus3.org/ferry/index.html","sources":[{"label":"indus3.org · index","url":"https://indus3.org/ferry/index.html"},{"label":"indus3.org · features","url":"https://indus3.org/ferry/features.html"},{"label":"indus3.org · changelog","url":"https://indus3.org/ferry/changelog.html"},{"label":"indus3.org · about","url":"https://indus3.org/ferry/about.html"},{"label":"indus3.org · press","url":"https://indus3.org/ferry/press.html"},{"label":"Path controls","url":"https://indus3.org/ferry/tips.html"}],"asof":"2026-12-20"},{"name":"File Explorer for Mac","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"","pathNote":"Click the breadcrumb background away from the folder buttons to edit. The Home screen has no current path.","pathSource":"https://github.com/file-explorer-mac/file-explorer-mac/blob/dcc3f54ea5250c01f99751712a1528fb109c0278/src/renderer/src/components/AddressBar.tsx#L110-L117","owner":"file-explorer-mac","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"Apache-2.0","stack":"Electron · React/TS","mac":"Universal · ZIP","ai":"—","start":"2026-06-26","startBasis":"Git history","first":"2026-06-26","created":"2026-06-26","last":"2026-08-11","contributors":1,"active":1,"lead":"asaf050","share":100,"linked":19,"total":29,"since":"2026-06-26","stars":26,"commits":29,"branch":"main","release":"v1.2.0","date":"2026-08-11","stable":"v1.2.0","stableDate":"2026-08-11","fork":"","note":"Live preview panel, tabs and breadcrumb navigation. Separate from the similarly named Swift project by vp-k. The project advertises signed and notarized releases.","site":"https://github.com/file-explorer-mac/file-explorer-mac","sources":[{"label":"Repository","url":"https://github.com/file-explorer-mac/file-explorer-mac"},{"label":"Snapshot","url":"https://github.com/file-explorer-mac/file-explorer-mac/tree/dcc3f54ea5250c01f99751712a1528fb109c0278"},{"label":"Commit","url":"https://github.com/file-explorer-mac/file-explorer-mac/commit/dcc3f54ea5250c01f99751712a1528fb109c0278"},{"label":"History","url":"https://github.com/file-explorer-mac/file-explorer-mac/commit/6dceed558539919ae6383203f35f7bbe374c9c39"},{"label":"Contributors","url":"https://github.com/file-explorer-mac/file-explorer-mac/graphs/contributors"},{"label":"Releases","url":"https://github.com/file-explorer-mac/file-explorer-mac/releases"},{"label":"Release v1.2.0","url":"https://github.com/file-explorer-mac/file-explorer-mac/releases/tag/v1.2.0"},{"label":"Path controls","url":"https://github.com/file-explorer-mac/file-explorer-mac/blob/dcc3f54ea5250c01f99751712a1528fb109c0278/src/renderer/src/components/AddressBar.tsx#L110-L117"}],"repo":"file-explorer-mac/file-explorer-mac","sha":"dcc3f54ea5250c01f99751712a1528fb109c0278","asof":"2026-12-20T16:05:31.178Z"},{"name":"Fileside","pathView":"Path field","pathEdit":"Inline","pathKey":"","pathNote":"Type or paste into the pane’s path field. It supports relative paths and completion. Exact mouse gesture unverified.","pathSource":"https://www.fileside.app/manual/","owner":"Erik Jälevik","group":"Desktop","tree":"Unclear","preview":"On demand","match":false,"model":"Paid","price":"Paid Duo or Futuro · 30 days · price at checkout","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"12+ · Intel + Apple silicon","ai":"—","start":"2019-02-16","startBasis":"Public milestone","share":null,"release":"2.1.2","date":"2026-12-16","fork":"","note":"Arrange many folders side by side and save layouts. Space shows files in the pane or full-screen. Duo includes 2.x and Futuro includes future versions. Launch date is the public introduction.","site":"https://www.fileside.app/","sources":[{"label":"fileside.app","url":"https://www.fileside.app/"},{"label":"fileside.app · buy","url":"https://www.fileside.app/buy/"},{"label":"fileside.app · download","url":"https://www.fileside.app/download/"},{"label":"fileside.app","url":"https://www.fileside.app/blog/2019-02-16_fileside-meet-world/"},{"label":"Path controls","url":"https://www.fileside.app/manual/"}],"asof":"2026-12-20"},{"name":"Filetor","pathView":"Breadcrumbs","pathEdit":"Dialog","pathKey":"⇧⌘G","pathNote":"Click names to navigate. Go to Folder opens a popup for local paths and server addresses.","pathSource":"https://github.com/davidpraznik/Filetor/blob/c95c63adf18d3ede12fecc7e47ecf8130667b029/README.md","owner":"davidpraznik","group":"Desktop","tree":"Inline","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"SwiftUI","mac":"14+ · ZIP","ai":"—","start":"2026-11-07","startBasis":"Git history","first":"2026-11-07","created":"2026-11-07","last":"2026-12-02","contributors":1,"active":1,"lead":"davidpraznik","share":100,"linked":100,"total":100,"since":"2026-11-07","stars":38,"commits":173,"branch":"main","release":"v1.3.0","date":"2026-12-02","stable":"v1.3.0","stableDate":"2026-12-02","fork":"","note":"Disclosure arrows expand folders in list view. Dual panes, columns and an info panel with a preview. The author reports no notarization.","site":"https://github.com/davidpraznik/Filetor","sources":[{"label":"Repository","url":"https://github.com/davidpraznik/Filetor"},{"label":"Snapshot","url":"https://github.com/davidpraznik/Filetor/tree/c95c63adf18d3ede12fecc7e47ecf8130667b029"},{"label":"Project site","url":"https://davidpraznik.com/filetor/"},{"label":"Commit","url":"https://github.com/davidpraznik/Filetor/commit/c95c63adf18d3ede12fecc7e47ecf8130667b029"},{"label":"History","url":"https://github.com/davidpraznik/Filetor/commit/49fedf88e39459e5b966b00bf3346c570028b23e"},{"label":"Contributors","url":"https://github.com/davidpraznik/Filetor/graphs/contributors"},{"label":"Releases","url":"https://github.com/davidpraznik/Filetor/releases"},{"label":"Release v1.3.0","url":"https://github.com/davidpraznik/Filetor/releases/tag/v1.3.0"},{"label":"Path controls","url":"https://github.com/davidpraznik/Filetor/blob/c95c63adf18d3ede12fecc7e47ecf8130667b029/README.md"}],"repo":"davidpraznik/Filetor","sha":"c95c63adf18d3ede12fecc7e47ecf8130667b029","asof":"2026-12-20T16:05:20.218Z"},{"name":"Finder","pathView":"Optional bar","pathEdit":"Dialog","pathKey":"⇧⌘G","pathNote":"⌥⌘P toggles the path bar. Use Go to Folder to enter a path.","pathSource":"https://support.apple.com/en-eg/guide/mac-help/mchlp1236/mac","owner":"Apple","group":"Desktop","tree":"Inline","preview":"Pane","match":false,"model":"Bundled","price":"Included in macOS","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"Bundled with macOS","ai":"—","start":"2000","startBasis":"Public milestone","share":null,"release":"System","date":"","fork":"","note":"Baseline. ⌘2 for List, expand with disclosure arrows, then ⇧⌘P for the preview pane. The sidebar is for locations and favorites. Quick Look support determines how useful code previews are. Date refers to the Mac OS X Finder unveiling.","site":"https://support.apple.com/en-us/102650","sources":[{"label":"support.apple.com · 102650","url":"https://support.apple.com/en-us/102650"},{"label":"support.apple.com · 27","url":"https://support.apple.com/en-gb/guide/mac-help/mchl1e4644c2/27/mac/27"},{"label":"apple.com","url":"https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/"},{"label":"Path controls","url":"https://support.apple.com/en-eg/guide/mac-help/mchlp1236/mac"}],"asof":"2026-12-20"},{"name":"FinderFlow","pathView":"Breadcrumbs","pathEdit":"Double-click","pathKey":"","pathNote":"Double-click the path bar to type. A dedicated button copies the folder path.","pathSource":"https://github.com/Gtarafdar/FinderFlow/blob/ef48982df908cbcca1ad2b612285713db2680b68/FinderFlow/PathBarView.swift#L57-L72","owner":"Gtarafdar","group":"Desktop","tree":"Ancestors","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift · WebKit","mac":"14+ universal · DMG","ai":"—","start":"2026-06-27","startBasis":"Git history","first":"2026-06-27","created":"2026-06-27","last":"2026-10-11","contributors":2,"active":2,"lead":"Gtarafdar","share":95,"linked":19,"total":19,"since":"2026-06-27","stars":20,"commits":19,"branch":"main","release":"v1.5.4","date":"2026-10-10","stable":"v1.5.4","stableDate":"2026-10-10","fork":"","note":"Live column preview, built-in code editor and rendered Markdown. The optional tree follows ancestors. It is more limited than a freely expandable sidebar. The project reports no paid Developer ID signature.","site":"https://github.com/Gtarafdar/FinderFlow","sources":[{"label":"Repository","url":"https://github.com/Gtarafdar/FinderFlow"},{"label":"Snapshot","url":"https://github.com/Gtarafdar/FinderFlow/tree/ef48982df908cbcca1ad2b612285713db2680b68"},{"label":"Project site","url":"https://gtarafdar.github.io/FinderFlow/"},{"label":"Commit","url":"https://github.com/Gtarafdar/FinderFlow/commit/ef48982df908cbcca1ad2b612285713db2680b68"},{"label":"History","url":"https://github.com/Gtarafdar/FinderFlow/commit/16e9fdf5d42dc1768f2262dd71bb4bd2791742fd"},{"label":"Contributors","url":"https://github.com/Gtarafdar/FinderFlow/graphs/contributors"},{"label":"Releases","url":"https://github.com/Gtarafdar/FinderFlow/releases"},{"label":"Release v1.5.4","url":"https://github.com/Gtarafdar/FinderFlow/releases/tag/v1.5.4"},{"label":"Path controls","url":"https://github.com/Gtarafdar/FinderFlow/blob/ef48982df908cbcca1ad2b612285713db2680b68/FinderFlow/PathBarView.swift#L57-L72"}],"repo":"Gtarafdar/FinderFlow","sha":"ef48982df908cbcca1ad2b612285713db2680b68","asof":"2026-12-20T16:05:17.429Z"},{"name":"FolderDeck","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"The bar can sit at the top or bottom. Folder buttons navigate and long paths collapse. Direct text editing unverified.","pathSource":"https://www.folderdeck.com/en/manual/manual.html","owner":"AlphaMatch Inc.","group":"Desktop","tree":"Sidebar","preview":"On demand","match":false,"model":"Freemium","price":"Free tree · $14.99 Pro once · 14 days Pro","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"14+ universal · Store","ai":"Apple Intelligence Pro","start":"2026-08-08","startBasis":"Public milestone","share":null,"release":"1.4.3 Store","date":"2026-12-16","fork":"","note":"Sidebar tree and file info panel in the free edition. Space triggers the preview. Apple Intelligence requires macOS 26 and compatible hardware. Dates follow the US Store.","site":"https://www.folderdeck.com/","sources":[{"label":"folderdeck.com","url":"https://www.folderdeck.com/"},{"label":"folderdeck.com · manual","url":"https://www.folderdeck.com/en/manual/manual.html"},{"label":"itunes.apple.com · lookup","url":"https://itunes.apple.com/lookup?id=6794838068"}],"asof":"2026-12-20"},{"name":"ForkLift","pathView":"Path bar","pathEdit":"Dialog","pathKey":"","pathNote":"Click path sections to navigate. Go to Folder opens a popup. Direct editing in the bar is unverified.","pathSource":"https://www.binarynights.com/manual","owner":"BinaryNights","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Paid","price":"$19.95 personal once · 1 year updates · trial","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"14.6+ · direct","ai":"—","start":"2007","startBasis":"Public milestone","share":null,"release":"4.7.9","date":"2026-12-16","fork":"","note":"Local and remote dual panes. Preview panel supports audio, video, images, PDFs and editing text in place. Strong for SFTP. A separate recursive tree remains unconfirmed.","site":"https://binarynights.com/","sources":[{"label":"binarynights.com","url":"https://binarynights.com/"},{"label":"binarynights.com · store","url":"https://binarynights.com/store"},{"label":"binarynights.com · downloads","url":"https://www.binarynights.com/downloads"},{"label":"blog.binarynights.com","url":"https://blog.binarynights.com/2018/08/17/best-ftp-clients-compared-speed-test/"},{"label":"Path controls","url":"https://www.binarynights.com/manual"}],"asof":"2026-12-20"},{"name":"Freeloader","pathView":"Path field","pathEdit":"One click","pathKey":"","pathNote":"The address row has a text field with suggestions. Click in it and press Return to navigate. Breadcrumbs appear separately.","pathSource":"https://github.com/KopitarFan/Freeloader/blob/cd296cce1c92fdc21a2db1bf5b7aee4e111fdb0b/Sources/NuFinder/Views/AddressBarView.swift#L9-L27","owner":"KopitarFan","group":"Desktop","tree":"Sidebar","preview":"On demand","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift","mac":"15+ · DMG","ai":"—","start":"2026-07-27","startBasis":"Git history","first":"2026-07-27","created":"2026-07-27","last":"2026-10-15","contributors":1,"active":1,"lead":"KopitarFan","share":100,"linked":34,"total":34,"since":"2026-07-27","stars":15,"commits":34,"branch":"main","release":"v0.3.2","date":"2026-10-15","stable":"v0.3.2","stableDate":"2026-10-15","fork":"","note":"Optional expandable folder tree, drag and drop between tree and favorites, checksums and file permissions. Space opens Quick Look.","site":"https://github.com/KopitarFan/Freeloader","sources":[{"label":"Repository","url":"https://github.com/KopitarFan/Freeloader"},{"label":"Snapshot","url":"https://github.com/KopitarFan/Freeloader/tree/cd296cce1c92fdc21a2db1bf5b7aee4e111fdb0b"},{"label":"Project site","url":"https://kopitarfan.github.io/Freeloader/"},{"label":"Commit","url":"https://github.com/KopitarFan/Freeloader/commit/cd296cce1c92fdc21a2db1bf5b7aee4e111fdb0b"},{"label":"History","url":"https://github.com/KopitarFan/Freeloader/commit/d9a1457ceec60ca2a25227943ce5ef1e37116e36"},{"label":"Contributors","url":"https://github.com/KopitarFan/Freeloader/graphs/contributors"},{"label":"Releases","url":"https://github.com/KopitarFan/Freeloader/releases"},{"label":"Release v0.3.2","url":"https://github.com/KopitarFan/Freeloader/releases/tag/v0.3.2"},{"label":"Path controls","url":"https://github.com/KopitarFan/Freeloader/blob/cd296cce1c92fdc21a2db1bf5b7aee4e111fdb0b/Sources/NuFinder/Views/AddressBarView.swift#L9-L27"}],"repo":"KopitarFan/Freeloader","sha":"cd296cce1c92fdc21a2db1bf5b7aee4e111fdb0b","asof":"2026-12-20T16:05:28.984Z"},{"name":"Furman","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"Segment buttons navigate. I could not confirm direct path editing in this component.","pathSource":"https://github.com/fenio/furman/blob/abbcfb3cd8484952fd33196421aeca36b5255090/src/lib/components/BreadcrumbBar.svelte#L117-L140","owner":"fenio","group":"Desktop","tree":"Unclear","preview":"Specialist","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"Rust · Tauri/Svelte","mac":"Intel + Apple silicon · DMG","ai":"MCP for S3 and SFTP","start":"2026-02-24","startBasis":"Git history","first":"2026-02-24","created":"2026-02-24","last":"2026-12-20","contributors":1,"active":1,"lead":"fenio","share":100,"linked":63,"total":100,"since":"2026-12-07","stars":24,"commits":1392,"branch":"main","release":"v0.4.2","date":"2026-12-13","stable":"v0.4.2","stableDate":"2026-12-13","fork":"","note":"Dual panes, cloud tools and metadata inspection for model files. Ordinary content pane unclear. The author reports no Apple Developer signing.","site":"https://github.com/fenio/furman","sources":[{"label":"Repository","url":"https://github.com/fenio/furman"},{"label":"Snapshot","url":"https://github.com/fenio/furman/tree/abbcfb3cd8484952fd33196421aeca36b5255090"},{"label":"Commit","url":"https://github.com/fenio/furman/commit/abbcfb3cd8484952fd33196421aeca36b5255090"},{"label":"History","url":"https://github.com/fenio/furman/commit/105c97c4e963b37854cc52ca3a4bfa0347be43ad"},{"label":"Contributors","url":"https://github.com/fenio/furman/graphs/contributors"},{"label":"Releases","url":"https://github.com/fenio/furman/releases"},{"label":"Release v0.4.2","url":"https://github.com/fenio/furman/releases/tag/v0.4.2"},{"label":"Path controls","url":"https://github.com/fenio/furman/blob/abbcfb3cd8484952fd33196421aeca36b5255090/src/lib/components/BreadcrumbBar.svelte#L117-L140"}],"repo":"fenio/furman","sha":"abbcfb3cd8484952fd33196421aeca36b5255090","asof":"2026-12-20T16:05:19.876Z"},{"name":"Kiorg","pathView":"Breadcrumbs","pathEdit":"Edit button","pathKey":"","pathNote":"Click the pencil beside the path to invoke Go to Path.","pathSource":"https://github.com/houqp/kiorg/blob/3ab21349ee07a83054219019f10e2e5c90449661/crates/kiorg/src/ui/path_nav.rs#L114-L122","owner":"houqp","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · egui","mac":"Mac ZIP","ai":"—","start":"2025-03-26","startBasis":"Git history","first":"2025-03-26","created":"2025-03-30","last":"2026-12-20","contributors":11,"active":9,"lead":"houqp","share":80,"linked":100,"total":100,"since":"2025-11-17","stars":466,"commits":422,"branch":"main","release":"v1.7.1","date":"2026-12-04","stable":"v1.7.1","stableDate":"2026-12-04","fork":"","note":"Vim-oriented navigation. Code highlighting, PDF, EPUB, image and video previews. Good recent contributor breadth for a smaller Rust project. Exact selection behavior needs testing.","site":"https://github.com/houqp/kiorg","sources":[{"label":"Repository","url":"https://github.com/houqp/kiorg"},{"label":"Snapshot","url":"https://github.com/houqp/kiorg/tree/3ab21349ee07a83054219019f10e2e5c90449661"},{"label":"Commit","url":"https://github.com/houqp/kiorg/commit/3ab21349ee07a83054219019f10e2e5c90449661"},{"label":"History","url":"https://github.com/houqp/kiorg/commit/8def128bacccf68687be9901a9d65584ca2c254e"},{"label":"Contributors","url":"https://github.com/houqp/kiorg/graphs/contributors"},{"label":"Releases","url":"https://github.com/houqp/kiorg/releases"},{"label":"Release v1.7.1","url":"https://github.com/houqp/kiorg/releases/tag/v1.7.1"},{"label":"Path controls","url":"https://github.com/houqp/kiorg/blob/3ab21349ee07a83054219019f10e2e5c90449661/crates/kiorg/src/ui/path_nav.rs#L114-L122"}],"repo":"houqp/kiorg","sha":"3ab21349ee07a83054219019f10e2e5c90449661","asof":"2026-12-20T16:05:15.349Z"},{"name":"Marta","pathView":"Unclear","pathEdit":"Dialog","pathKey":"⌘G","pathNote":"Go to Path opens its own window. Tab shows completion choices.","pathSource":"https://marta.sh/docs/actions/goto/","owner":"Yan Zhulanow","group":"Desktop","tree":"Unclear","preview":"On demand","match":false,"model":"Free","price":"Free download · optional patron support","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"Mac DMG","ai":"—","start":"2017-03-23","startBasis":"Public milestone","share":null,"release":"0.8.2","date":"2024-07-25","fork":"","note":"Keyboard-driven dual panels with Space preview. The public changelog stops in 2024. No inference about private development or formal abandonment.","site":"https://marta.sh/","sources":[{"label":"marta.sh","url":"https://marta.sh/"},{"label":"marta.sh · changelog","url":"https://marta.sh/changelog/"},{"label":"marta.sh · download","url":"https://marta.sh/download/"},{"label":"Path controls","url":"https://marta.sh/docs/actions/goto/"}],"asof":"2026-12-20"},{"name":"MiMiNavigator","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"Click a segment to navigate. Direct text activation unverified.","pathSource":"https://github.com/senatov/MiMiNavigator/blob/5299d4622e9bdea1d0cbcae23b7c97bf28cfbf79/GUI/Sources/BreadCrumbNav/BreadCrumbView.swift#L220-L266","owner":"senatov","group":"Desktop","tree":"View","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"AGPL-3.0","stack":"SwiftUI","mac":"27+ latest · 26 via older DMG","ai":"—","start":"2024-08-06","startBasis":"Git history","first":"2024-08-06","created":"2024-08-06","last":"2026-12-19","contributors":1,"active":1,"lead":"senatov","share":100,"linked":100,"total":100,"since":"2026-12-02","stars":15,"commits":2321,"branch":"master","release":"v0.9.3.0","date":"2026-12-16","stable":"v0.9.3.0","stableDate":"2026-12-16","fork":"","note":"Tabs remember tree, list or preview views. Video frame support can use FFmpeg. On macOS 26 the last compatible release is 0.9.1.2. Do not pick the newest build for that OS.","site":"https://github.com/senatov/MiMiNavigator","sources":[{"label":"Repository","url":"https://github.com/senatov/MiMiNavigator"},{"label":"Snapshot","url":"https://github.com/senatov/MiMiNavigator/tree/5299d4622e9bdea1d0cbcae23b7c97bf28cfbf79"},{"label":"Commit","url":"https://github.com/senatov/MiMiNavigator/commit/5299d4622e9bdea1d0cbcae23b7c97bf28cfbf79"},{"label":"History","url":"https://github.com/senatov/MiMiNavigator/commit/f76838117fa21e1f1a59f2ce4b9fe72fc989b880"},{"label":"Contributors","url":"https://github.com/senatov/MiMiNavigator/graphs/contributors"},{"label":"Releases","url":"https://github.com/senatov/MiMiNavigator/releases"},{"label":"Release v0.9.3.0","url":"https://github.com/senatov/MiMiNavigator/releases/tag/v0.9.3.0"},{"label":"v0.9.1.2","url":"https://github.com/senatov/MiMiNavigator/releases/tag/v0.9.1.2"},{"label":"Path controls","url":"https://github.com/senatov/MiMiNavigator/blob/5299d4622e9bdea1d0cbcae23b7c97bf28cfbf79/GUI/Sources/BreadCrumbNav/BreadCrumbView.swift#L220-L266"}],"repo":"senatov/MiMiNavigator","sha":"5299d4622e9bdea1d0cbcae23b7c97bf28cfbf79","asof":"2026-12-20T16:05:20.068Z"},{"name":"muCommander","pathView":"Path field","pathEdit":"One click","pathKey":"","pathNote":"The default control is a text field. A modifier can temporarily display clickable breadcrumbs while the field is unfocused.","pathSource":"https://github.com/mucommander/mucommander/blob/b930d936a91ba3076524b7f369c9a1931f7e4e9a/mucommander-core/src/main/java/com/mucommander/ui/main/LocationBar.java#L43-L56","owner":"mucommander","group":"Desktop","tree":"Unclear","preview":"Viewer","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"Java","mac":"Mac DMG · stable 1.6.2","ai":"—","start":"2002-10-21","startBasis":"Git history","first":"2002-10-21","created":"2014-02-02","last":"2026-12-06","contributors":48,"active":10,"lead":"ahadas","share":64,"linked":100,"total":100,"since":"2026-03-05","stars":1298,"commits":6524,"branch":"master","release":"nightly · pre","date":"2026-12-19","stable":"1.6.2-1","stableDate":"2026-05-14","fork":"","note":"Long-lived, cross-platform dual panes, archives, remote protocols and a file viewer. A moving nightly may be newer than the official Mac release.","site":"https://github.com/mucommander/mucommander","sources":[{"label":"Repository","url":"https://github.com/mucommander/mucommander"},{"label":"Snapshot","url":"https://github.com/mucommander/mucommander/tree/b930d936a91ba3076524b7f369c9a1931f7e4e9a"},{"label":"Project site","url":"https://www.mucommander.com"},{"label":"Commit","url":"https://github.com/mucommander/mucommander/commit/b930d936a91ba3076524b7f369c9a1931f7e4e9a"},{"label":"History","url":"https://github.com/mucommander/mucommander/commit/e2618ff8edaa33179141367b99d41eed9936b1ec"},{"label":"Contributors","url":"https://github.com/mucommander/mucommander/graphs/contributors"},{"label":"Releases","url":"https://github.com/mucommander/mucommander/releases"},{"label":"Release nightly","url":"https://github.com/mucommander/mucommander/releases/tag/nightly"},{"label":"Release 1.6.2-1","url":"https://github.com/mucommander/mucommander/releases/tag/1.6.2-1"},{"label":"mucommander.com","url":"https://www.mucommander.com/"},{"label":"Path controls","url":"https://github.com/mucommander/mucommander/blob/b930d936a91ba3076524b7f369c9a1931f7e4e9a/mucommander-core/src/main/java/com/mucommander/ui/main/LocationBar.java#L43-L56"}],"repo":"mucommander/mucommander","sha":"b930d936a91ba3076524b7f369c9a1931f7e4e9a","asof":"2026-12-20T16:05:21.335Z"},{"name":"NC Fork","pathView":"Path bar","pathEdit":"Dialog","pathKey":"⇧⌘G","pathNote":"Go to Folder opens a dialog. Selecting path text alone does not confirm editing.","pathSource":"https://github.com/cfanmaoli/nimble-commander/blob/a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0/Docs/Help.md","owner":"cfanmaoli","group":"Desktop","tree":"Unclear","preview":"Opposite","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"C++ · Objective-C++","mac":"Community fork · nightly","ai":"—","start":"2026-10-06","startBasis":"Fork created","first":"2013-02-12","created":"2026-10-06","last":"2026-12-20","contributors":9,"active":1,"lead":"cfanmaoli","share":100,"linked":100,"total":100,"since":"2026-12-08","stars":13,"commits":4785,"branch":"main","release":"nightly · pre","date":"2026-12-19","stable":"v2.1.0","stableDate":"2026-12-16","fork":"Fork of mikekazakov/nimble-commander · 456 commits unique to fork, 1 unique to parent.","note":"Direct Nimble continuation. A large number of changes beyond upstream, concentrated under one recent account. The non-prerelease channel also has a DMG. Verify channel and signing before relying on it.","site":"https://github.com/cfanmaoli/nimble-commander","sources":[{"label":"Repository","url":"https://github.com/cfanmaoli/nimble-commander"},{"label":"Snapshot","url":"https://github.com/cfanmaoli/nimble-commander/tree/a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0"},{"label":"Commit","url":"https://github.com/cfanmaoli/nimble-commander/commit/a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0"},{"label":"History","url":"https://github.com/cfanmaoli/nimble-commander/commit/0f9f34a80ec99d5fcf42cef42216870ce876a1de"},{"label":"Contributors","url":"https://github.com/cfanmaoli/nimble-commander/graphs/contributors"},{"label":"Releases","url":"https://github.com/cfanmaoli/nimble-commander/releases"},{"label":"Release nightly","url":"https://github.com/cfanmaoli/nimble-commander/releases/tag/nightly"},{"label":"Release v2.1.0","url":"https://github.com/cfanmaoli/nimble-commander/releases/tag/v2.1.0"},{"label":"Compare parent","url":"https://github.com/mikekazakov/nimble-commander/compare/16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7...a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0"},{"label":"756","url":"https://github.com/mikekazakov/nimble-commander/discussions/756"},{"label":"Help.md","url":"https://github.com/cfanmaoli/nimble-commander/blob/main/Docs/Help.md"},{"label":"Path controls","url":"https://github.com/cfanmaoli/nimble-commander/blob/a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0/Docs/Help.md"}],"repo":"cfanmaoli/nimble-commander","sha":"a07eb0cb171c0ffcf38e2f8c93ec93b56ffc6eb0","asof":"2026-12-20T16:06:43.097Z"},{"name":"Path Finder","pathView":"Path bar","pathEdit":"Inline","pathKey":"","pathNote":"Cocoatech describes a clickable, editable Path Navigator. I couldn’t confirm the precise gesture in the current version.","pathSource":"https://cocoatech.io/post/introducing-path-finder-8/","owner":"Cocoatech","group":"Desktop","tree":"Inline","preview":"Pane","match":false,"model":"Paid","price":"$32.95 once with 1 year updates or $29.95/year · 30 days","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"13+ · direct","ai":"—","start":"2001","startBasis":"Public milestone","share":null,"release":"26.1.10","date":"2026-10-20","fork":"","note":"Flexible modules with previews and a terminal. List rows expand. The starting year includes the original SNAX product. Version date follows the vendor footer.","site":"https://cocoatech.com/","sources":[{"label":"cocoatech.com","url":"https://cocoatech.com/"},{"label":"cocoatech.io · pricing","url":"https://cocoatech.io/pricing/"},{"label":"cocoatech.io","url":"https://cocoatech.io/post/introducing-path-finder-8/"},{"label":"cocoatech.io · path-finder-26-1-10","url":"https://cocoatech.io/post/path-finder-26-1-10/"}],"asof":"2026-12-20"},{"name":"Patina","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"The header has clickable folder segments. An editable path field there is unverified.","pathSource":"https://github.com/DistinctZA/patina/blob/2c29ca27b61aa4967c11571ef88a5c67203221e0/src/lib/Pane.svelte#L124-L145","owner":"DistinctZA","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · Tauri/Svelte","mac":"13+ · Homebrew compiles locally","ai":"—","start":"2026-10-26","startBasis":"Git history","first":"2026-10-26","created":"2026-10-26","last":"2026-12-14","contributors":1,"active":1,"lead":"DistinctZA","share":100,"linked":40,"total":40,"since":"2026-10-26","stars":19,"commits":40,"branch":"main","release":"v0.11.0","date":"2026-12-14","stable":"v0.11.0","stableDate":"2026-12-14","fork":"","note":"Dual-pane browsing with a preview panel for code, text and media. Homebrew builds from source. Allow for the toolchain.","site":"https://github.com/DistinctZA/patina","sources":[{"label":"Repository","url":"https://github.com/DistinctZA/patina"},{"label":"Snapshot","url":"https://github.com/DistinctZA/patina/tree/2c29ca27b61aa4967c11571ef88a5c67203221e0"},{"label":"Commit","url":"https://github.com/DistinctZA/patina/commit/2c29ca27b61aa4967c11571ef88a5c67203221e0"},{"label":"History","url":"https://github.com/DistinctZA/patina/commit/fb70d4af00fed26db01027769c5f6579b3535a27"},{"label":"Contributors","url":"https://github.com/DistinctZA/patina/graphs/contributors"},{"label":"Releases","url":"https://github.com/DistinctZA/patina/releases"},{"label":"Release v0.11.0","url":"https://github.com/DistinctZA/patina/releases/tag/v0.11.0"},{"label":"Path controls","url":"https://github.com/DistinctZA/patina/blob/2c29ca27b61aa4967c11571ef88a5c67203221e0/src/lib/Pane.svelte#L124-L145"}],"repo":"DistinctZA/patina","sha":"2c29ca27b61aa4967c11571ef88a5c67203221e0","asof":"2026-12-20T16:05:31.948Z"},{"name":"QSpace","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L","pathNote":"Click blank space to the right of the address to enter edit mode.","pathSource":"https://qspace.awehunt.com/en-us/guide/address-bar.html","owner":"Tian Wenda","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Paid","price":"Sale $12.99 Store or $13.99 Pro · extras · 30 days Pro","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"Direct Pro / Store","ai":"—","start":"2019-07-16","startBasis":"Public milestone","share":null,"release":"7.1.2 direct","date":"2026-12-07","fork":"","note":"Twelve layouts with shared or per-pane previews. Extra modules bought separately. Start is the Store listing, update is the non-beta vendor release. The 16 December build was marked beta.","site":"https://qspace.awehunt.com/en-us/index.html","sources":[{"label":"qspace.awehunt.com · index","url":"https://qspace.awehunt.com/en-us/index.html"},{"label":"qspace.awehunt.com · pricing","url":"https://qspace.awehunt.com/en-us/pricing.html"},{"label":"qspace.awehunt.com · multi-pane","url":"https://qspace.awehunt.com/en-us/guide/multi-pane.html"},{"label":"qspace.awehunt.com · changelog","url":"https://qspace.awehunt.com/en-us/changelog.html"},{"label":"itunes.apple.com · lookup","url":"https://itunes.apple.com/lookup?id=1469774098"},{"label":"Path controls","url":"https://qspace.awehunt.com/en-us/guide/address-bar.html"}],"asof":"2026-12-20"},{"name":"Shark","pathView":"Breadcrumbs","pathEdit":"Edit button","pathKey":"⌘L","pathNote":"Click the pencil or double-click the breadcrumb strip. The bottom bar has an Edit Path context menu.","pathSource":"https://github.com/andronasef/shark/blob/eb8a98d878f14538e69386779a88746e03d759f6/Sources/Shark/Views/Navigation/BreadcrumbBarView.swift#L120-L134","owner":"andronasef","group":"Desktop","tree":"Unclear","preview":"Hover","match":false,"model":"Free","price":"Free","type":"Open source","license":"Apache-2.0","stack":"SwiftUI","mac":"14+ universal · DMG","ai":"—","start":"2026-10-13","startBasis":"Git history","first":"2026-10-13","created":"2026-10-20","last":"2026-12-19","contributors":0,"active":0,"share":null,"linked":0,"total":100,"since":"2026-12-04","stars":46,"commits":551,"branch":"main","release":"v1.1.0","date":"2026-12-04","stable":"v1.1.0","stableDate":"2026-12-04","fork":"","note":"Hover to inspect code, media and documents, or use Space. An inspector is documented, persistent file content there is unconfirmed. Author attribution is especially incomplete.","site":"https://github.com/andronasef/shark","sources":[{"label":"Repository","url":"https://github.com/andronasef/shark"},{"label":"Snapshot","url":"https://github.com/andronasef/shark/tree/eb8a98d878f14538e69386779a88746e03d759f6"},{"label":"Project site","url":"https://shark.andronasef.com"},{"label":"Commit","url":"https://github.com/andronasef/shark/commit/eb8a98d878f14538e69386779a88746e03d759f6"},{"label":"History","url":"https://github.com/andronasef/shark/commit/5676ed128c526158c77e9c73c7537c195eac104f"},{"label":"Contributors","url":"https://github.com/andronasef/shark/graphs/contributors"},{"label":"Releases","url":"https://github.com/andronasef/shark/releases"},{"label":"Release v1.1.0","url":"https://github.com/andronasef/shark/releases/tag/v1.1.0"},{"label":"Path controls","url":"https://github.com/andronasef/shark/blob/eb8a98d878f14538e69386779a88746e03d759f6/Sources/Shark/Views/Navigation/BreadcrumbBarView.swift#L120-L134"}],"repo":"andronasef/shark","sha":"eb8a98d878f14538e69386779a88746e03d759f6","asof":"2026-12-20T16:05:56.775Z"},{"name":"Shuffle","pathView":"Unclear","pathEdit":"Command","pathKey":"⌘P","pathNote":"The command palette browses paths. Optional terminal mode accepts cd and Tab completion. I couldn’t verify a directly editable address bar.","pathSource":"https://github.com/WizenPainter/shuffle/blob/9a478152ae8e1049f03dafc60c204dccd3c15f40/README.md","owner":"WizenPainter","group":"Desktop","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · GPUI","mac":"12+ · Apple silicon DMG, Intel source","ai":"—","start":"2026-06-27","startBasis":"Git history","first":"2026-06-27","created":"2026-06-27","last":"2026-12-15","contributors":6,"active":4,"lead":"WizenPainter","share":57,"linked":98,"total":100,"since":"2026-10-24","stars":250,"commits":202,"branch":"master","release":"v0.5.8","date":"2026-12-15","stable":"v0.5.8","stableDate":"2026-12-15","fork":"","note":"Enable the side inspector for single-click Quick Look on documents, images and PDFs. Split panes and tabs. A persistent directory tree could not be confirmed.","site":"https://github.com/WizenPainter/shuffle","sources":[{"label":"Repository","url":"https://github.com/WizenPainter/shuffle"},{"label":"Snapshot","url":"https://github.com/WizenPainter/shuffle/tree/9a478152ae8e1049f03dafc60c204dccd3c15f40"},{"label":"Project site","url":"https://shuffleapp.co"},{"label":"Commit","url":"https://github.com/WizenPainter/shuffle/commit/9a478152ae8e1049f03dafc60c204dccd3c15f40"},{"label":"History","url":"https://github.com/WizenPainter/shuffle/commit/8f2f79a8a8f0879c3d5bbbd61c9e00bacbc5ba78"},{"label":"Contributors","url":"https://github.com/WizenPainter/shuffle/graphs/contributors"},{"label":"Releases","url":"https://github.com/WizenPainter/shuffle/releases"},{"label":"Release v0.5.8","url":"https://github.com/WizenPainter/shuffle/releases/tag/v0.5.8"},{"label":"Path controls","url":"https://github.com/WizenPainter/shuffle/blob/9a478152ae8e1049f03dafc60c204dccd3c15f40/README.md"}],"repo":"WizenPainter/shuffle","sha":"9a478152ae8e1049f03dafc60c204dccd3c15f40","asof":"2026-12-20T16:05:10.192Z"},{"name":"Sigma File Manager","pathView":"Breadcrumbs","pathEdit":"Dialog","pathKey":"","pathNote":"Click the address bar background to open its address editor. It uses a separate editor dialog.","pathSource":"https://github.com/aleksey-hoffman/sigma-file-manager/blob/8681434940df46b3ec95d376fcaf8a618fc222c4/src/modules/navigator/components/file-browser/address-bar.vue#L222-L256","owner":"aleksey-hoffman","group":"Desktop","tree":"Sidebar","preview":"On demand","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0+","stack":"Rust · Tauri/Vue","mac":"Intel + Apple silicon · DMG","ai":"—","start":"2020-02-17","startBasis":"Git history","first":"2020-02-17","created":"2021-05-25","last":"2026-12-19","contributors":19,"active":1,"lead":"aleksey-hoffman","share":100,"linked":100,"total":100,"since":"2026-10-17","stars":7201,"commits":1497,"branch":"main","release":"v2.3.0","date":"2026-11-25","stable":"v2.3.0","stableDate":"2026-11-25","fork":"","note":"Switch the navigation panel to the folder tree. Space opens Quick View for RAW images, video, text and PDF. The project warns Mac builds lack notarization.","site":"https://github.com/aleksey-hoffman/sigma-file-manager","sources":[{"label":"Repository","url":"https://github.com/aleksey-hoffman/sigma-file-manager"},{"label":"Snapshot","url":"https://github.com/aleksey-hoffman/sigma-file-manager/tree/8681434940df46b3ec95d376fcaf8a618fc222c4"},{"label":"Commit","url":"https://github.com/aleksey-hoffman/sigma-file-manager/commit/8681434940df46b3ec95d376fcaf8a618fc222c4"},{"label":"History","url":"https://github.com/aleksey-hoffman/sigma-file-manager/commit/a53510729382ea0e6ea236030d510fd6557bcfea"},{"label":"Contributors","url":"https://github.com/aleksey-hoffman/sigma-file-manager/graphs/contributors"},{"label":"Releases","url":"https://github.com/aleksey-hoffman/sigma-file-manager/releases"},{"label":"Release v2.3.0","url":"https://github.com/aleksey-hoffman/sigma-file-manager/releases/tag/v2.3.0"},{"label":"LICENSE.md","url":"https://github.com/aleksey-hoffman/sigma-file-manager/blob/main/LICENSE.md"},{"label":"Path controls","url":"https://github.com/aleksey-hoffman/sigma-file-manager/blob/8681434940df46b3ec95d376fcaf8a618fc222c4/src/modules/navigator/components/file-browser/address-bar.vue#L222-L256"}],"repo":"aleksey-hoffman/sigma-file-manager","sha":"8681434940df46b3ec95d376fcaf8a618fc222c4","asof":"2026-12-20T16:05:26.871Z"},{"name":"Tursora","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"⌘L","pathNote":"Click empty space in the bar to edit with completion.","pathSource":"https://github.com/zerolfx/Tursora/blob/349e636d29ebcc2497f0dc83df7dbd288bf69a6e/app/Sources/Tursora/UI/BreadcrumbBar.swift#L330-L336","owner":"zerolfx","group":"Desktop","tree":"Sidebar","preview":"On demand","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Swift · AppKit","mac":"14+ Apple silicon · DMG","ai":"—","start":"2026-09-11","startBasis":"Git history","first":"2026-09-11","created":"2026-09-11","last":"2026-12-16","contributors":1,"active":1,"lead":"zerolfx","share":100,"linked":70,"total":70,"since":"2026-09-11","stars":10,"commits":70,"branch":"main","release":"v0.6.0","date":"2026-12-16","stable":"v0.6.0","stableDate":"2026-12-16","fork":"","note":"F7 adds a folder tree below favorites. Quick Look, an integrated terminal, expandable lists and split panes. Verify that the release you install includes the tree.","site":"https://github.com/zerolfx/Tursora","sources":[{"label":"Repository","url":"https://github.com/zerolfx/Tursora"},{"label":"Snapshot","url":"https://github.com/zerolfx/Tursora/tree/349e636d29ebcc2497f0dc83df7dbd288bf69a6e"},{"label":"Project site","url":"https://zerolfx.github.io/Tursora/"},{"label":"Commit","url":"https://github.com/zerolfx/Tursora/commit/349e636d29ebcc2497f0dc83df7dbd288bf69a6e"},{"label":"History","url":"https://github.com/zerolfx/Tursora/commit/41c15cdad555ac669efb84316cb53a002dfbf022"},{"label":"Contributors","url":"https://github.com/zerolfx/Tursora/graphs/contributors"},{"label":"Releases","url":"https://github.com/zerolfx/Tursora/releases"},{"label":"Release v0.6.0","url":"https://github.com/zerolfx/Tursora/releases/tag/v0.6.0"},{"label":"Path controls","url":"https://github.com/zerolfx/Tursora/blob/349e636d29ebcc2497f0dc83df7dbd288bf69a6e/app/Sources/Tursora/UI/BreadcrumbBar.swift#L330-L336"}],"repo":"zerolfx/Tursora","sha":"349e636d29ebcc2497f0dc83df7dbd288bf69a6e","asof":"2026-12-20T16:05:33.286Z"},{"name":"hyperExplorer","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"","pathNote":"Click the address bar background to edit. Clicking a segment navigates. Source only.","pathSource":"https://github.com/callback-io/hyperExplorer/blob/f5ec9f910c75774293712c88efd076681a9e8907/src/components/TopBar/index.tsx#L272-L306","owner":"callback-io","group":"Experimental","tree":"Sidebar","preview":"On demand","match":false,"model":"Personal","price":"Free noncommercial · check business terms","type":"Restricted","license":"BSL 1.1","stack":"Rust · Tauri/React","mac":"Source · no GitHub release seen","ai":"—","start":"2026-03-24","startBasis":"Git history","first":"2026-03-24","created":"2026-03-23","last":"2026-03-24","contributors":0,"active":0,"share":null,"linked":0,"total":9,"since":"2026-03-24","stars":5,"commits":9,"branch":"main","release":"","fork":"","note":"Collapsible sidebar tree, indexed search and Space preview. Noncommercial source terms, short public history and no linked accounts in the sample.","site":"https://github.com/callback-io/hyperExplorer","sources":[{"label":"Repository","url":"https://github.com/callback-io/hyperExplorer"},{"label":"Snapshot","url":"https://github.com/callback-io/hyperExplorer/tree/f5ec9f910c75774293712c88efd076681a9e8907"},{"label":"Commit","url":"https://github.com/callback-io/hyperExplorer/commit/f5ec9f910c75774293712c88efd076681a9e8907"},{"label":"History","url":"https://github.com/callback-io/hyperExplorer/commit/a9dca65e4f55cb99ebca95f80b47905cfd8457b1"},{"label":"Contributors","url":"https://github.com/callback-io/hyperExplorer/graphs/contributors"},{"label":"Releases","url":"https://github.com/callback-io/hyperExplorer/releases"},{"label":"Path controls","url":"https://github.com/callback-io/hyperExplorer/blob/f5ec9f910c75774293712c88efd076681a9e8907/src/components/TopBar/index.tsx#L272-L306"}],"repo":"callback-io/hyperExplorer","sha":"f5ec9f910c75774293712c88efd076681a9e8907","asof":"2026-12-20T16:05:17.168Z"},{"name":"Keel","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"The lower path strip supports opening folders and copying paths. Direct editing there is unverified.","pathSource":"https://github.com/Runitupshawty/keel/blob/fc866a731521fed7bfc5f7b6999cb968886a1d80/crates/keel-app/src/path_bar.rs#L1-L10","owner":"Runitupshawty","group":"Experimental","tree":"Unclear","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"Apache-2.0","stack":"Rust · egui","mac":"Apple silicon archive","ai":"MCP and CLI","start":"2026-10-09","startBasis":"Git history","first":"2026-10-09","created":"2026-10-09","last":"2026-10-25","contributors":1,"active":1,"lead":"Runitupshawty","share":100,"linked":100,"total":100,"since":"2026-10-18","stars":4,"commits":1237,"branch":"main","release":"v0.22.1","date":"2026-10-12","stable":"v0.22.1","stableDate":"2026-10-12","fork":"","note":"F3 preview for code, Markdown, documents and video frames. Optional offline index. Windows is the primary test platform. Signed releases remain on the project’s to-do list.","site":"https://github.com/Runitupshawty/keel","sources":[{"label":"Repository","url":"https://github.com/Runitupshawty/keel"},{"label":"Snapshot","url":"https://github.com/Runitupshawty/keel/tree/fc866a731521fed7bfc5f7b6999cb968886a1d80"},{"label":"Commit","url":"https://github.com/Runitupshawty/keel/commit/fc866a731521fed7bfc5f7b6999cb968886a1d80"},{"label":"History","url":"https://github.com/Runitupshawty/keel/commit/58a2a1a384635bf4c056e80d3af6a3e0f54231b4"},{"label":"Contributors","url":"https://github.com/Runitupshawty/keel/graphs/contributors"},{"label":"Releases","url":"https://github.com/Runitupshawty/keel/releases"},{"label":"Release v0.22.1","url":"https://github.com/Runitupshawty/keel/releases/tag/v0.22.1"},{"label":"Path controls","url":"https://github.com/Runitupshawty/keel/blob/fc866a731521fed7bfc5f7b6999cb968886a1d80/crates/keel-app/src/path_bar.rs#L1-L10"}],"repo":"Runitupshawty/keel","sha":"fc866a731521fed7bfc5f7b6999cb968886a1d80","asof":"2026-12-20T16:05:27.105Z"},{"name":"Leo Commander","pathView":"Path bar","pathEdit":"Inline","pathKey":"⌘L or ⇧⌘G","pathNote":"The project documents in-place keyboard editing. Mouse activation and installer availability remain unclear.","pathSource":"https://leocommander.com/blog/total-commander-shortcuts-on-mac/","owner":"LARA Media Group","group":"Experimental","tree":"Panel","preview":"On demand","match":false,"model":"Freemium","price":"Advertised free or $10 Pro lifetime","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"12+ Apple silicon · availability unclear","ai":"—","start":"","startBasis":"Public milestone","share":null,"release":"Check availability","date":"","fork":"","note":"Tree can occupy one side. ⌘Y Quick Look and F3 viewer. Download page includes conflicting availability text, so verify the installer before counting it as ready.","site":"https://leocommander.com/","sources":[{"label":"leocommander.com","url":"https://leocommander.com/"},{"label":"leocommander.com · download","url":"https://leocommander.com/download/"},{"label":"Path controls","url":"https://leocommander.com/blog/total-commander-shortcuts-on-mac/"}],"asof":"2026-12-20"},{"name":"Skwir","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"Ctrl+L","pathNote":"Click the trail background to focus the address. Mac build untested by the project.","pathSource":"https://github.com/skwir-org/skwir/blob/5906136e9be1446949d79bcd21a63d88c9ef0708/crates/ui/src/address.rs#L2279-L2295","owner":"skwir-org","group":"Experimental","tree":"View","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"Apache-2.0","stack":"Rust · GPUI","mac":"12+ Apple silicon · cross-built","ai":"MCP and CLI","start":"2026-09-17","startBasis":"Git history","first":"2026-09-17","created":"2026-10-09","last":"2026-12-20","contributors":9,"active":2,"lead":"venator","share":99,"linked":100,"total":100,"since":"2026-12-16","stars":128,"commits":3770,"branch":"main","release":"v0.10.0","date":"2026-12-19","stable":"v0.10.0","stableDate":"2026-12-19","fork":"","note":"Rich document, code and Markdown previews and a tree view. The README says the Linux-built Mac artifacts have never been run on a Mac by the project. Treat as unvalidated.","site":"https://github.com/skwir-org/skwir","sources":[{"label":"Repository","url":"https://github.com/skwir-org/skwir"},{"label":"Snapshot","url":"https://github.com/skwir-org/skwir/tree/5906136e9be1446949d79bcd21a63d88c9ef0708"},{"label":"Project site","url":"https://skwir.org"},{"label":"Commit","url":"https://github.com/skwir-org/skwir/commit/5906136e9be1446949d79bcd21a63d88c9ef0708"},{"label":"History","url":"https://github.com/skwir-org/skwir/commit/e7d06b062ab1912af9b0458d1f073d043e396956"},{"label":"Contributors","url":"https://github.com/skwir-org/skwir/graphs/contributors"},{"label":"Releases","url":"https://github.com/skwir-org/skwir/releases"},{"label":"Release v0.10.0","url":"https://github.com/skwir-org/skwir/releases/tag/v0.10.0"},{"label":"Path controls","url":"https://github.com/skwir-org/skwir/blob/5906136e9be1446949d79bcd21a63d88c9ef0708/crates/ui/src/address.rs#L2279-L2295"}],"repo":"skwir-org/skwir","sha":"5906136e9be1446949d79bcd21a63d88c9ef0708","asof":"2026-12-20T16:05:14.994Z"},{"name":"Xplorer","pathView":"Breadcrumbs","pathEdit":"One click","pathKey":"","pathNote":"The navigation bar background switches to editing. There is also an edit button. Check parity with the alpha build.","pathSource":"https://github.com/kimlimjustin/xplorer/blob/f59e6202c12e26c64c0fea06f3ee73df79aad889/apps/client/src/components/explorer/NavigationBar.tsx#L425-L440","owner":"kimlimjustin","group":"Experimental","tree":"View","preview":"Preview","match":false,"model":"Free","price":"Free","type":"Open source","license":"AGPL-3.0","stack":"Rust · Tauri/React","mac":"Apple silicon DMG · alpha","ai":"Chat and tool calls","start":"2021-04-23","startBasis":"Git history","first":"2021-04-23","created":"2021-04-23","last":"2026-04-25","contributors":31,"active":1,"lead":"kimlimjustin","share":100,"linked":100,"total":100,"since":"2026-04-04","stars":5743,"commits":1330,"branch":"next","release":"v1.0.0-alpha.1 · pre","date":"2026-04-04","fork":"","note":"README advertises tree view, code, Markdown, Office and PDF previews plus providers including Ollama. Check alpha feature parity with the evolving default branch.","site":"https://github.com/kimlimjustin/xplorer","sources":[{"label":"Repository","url":"https://github.com/kimlimjustin/xplorer"},{"label":"Snapshot","url":"https://github.com/kimlimjustin/xplorer/tree/f59e6202c12e26c64c0fea06f3ee73df79aad889"},{"label":"Project site","url":"https://xplorer.space/"},{"label":"Commit","url":"https://github.com/kimlimjustin/xplorer/commit/f59e6202c12e26c64c0fea06f3ee73df79aad889"},{"label":"History","url":"https://github.com/kimlimjustin/xplorer/commit/d3eed2155caa5abe1e4ef2dd6313c304c2afd0a2"},{"label":"Contributors","url":"https://github.com/kimlimjustin/xplorer/graphs/contributors"},{"label":"Releases","url":"https://github.com/kimlimjustin/xplorer/releases"},{"label":"Release v1.0.0-alpha.1","url":"https://github.com/kimlimjustin/xplorer/releases/tag/v1.0.0-alpha.1"},{"label":"Path controls","url":"https://github.com/kimlimjustin/xplorer/blob/f59e6202c12e26c64c0fea06f3ee73df79aad889/apps/client/src/components/explorer/NavigationBar.tsx#L425-L440"}],"repo":"kimlimjustin/xplorer","sha":"f59e6202c12e26c64c0fea06f3ee73df79aad889","asof":"2026-12-20T16:05:13.259Z"},{"name":"Nimble · Pavlov fork","pathView":"Unclear","pathEdit":"Dialog","pathKey":"⇧⌘G","pathNote":"The inherited guide describes a Go To dialog.","pathSource":"https://github.com/yuriipavlov/nimble-commander/blob/7dd59595cd645f02506848c5be798d5cd0f82d1d/Docs/Help.md","owner":"yuriipavlov","group":"Legacy","tree":"Unclear","preview":"Opposite","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"C++ · Objective-C++","mac":"Source fork · no own release seen","ai":"—","start":"2026-03-14","startBasis":"Fork created","first":"2013-02-12","created":"2026-03-14","last":"2026-11-02","contributors":8,"active":6,"lead":"mikekazakov","share":90,"linked":100,"total":100,"since":"2025-03-01","stars":10,"commits":4330,"branch":"main","release":"","fork":"Fork of mikekazakov/nimble-commander · 1 commits unique to fork, 1 unique to parent.","note":"Listed by the original maintainer. Almost all history is shared. Evidence of an independent, sustained release channel is weak.","site":"https://github.com/yuriipavlov/nimble-commander","sources":[{"label":"Repository","url":"https://github.com/yuriipavlov/nimble-commander"},{"label":"Snapshot","url":"https://github.com/yuriipavlov/nimble-commander/tree/7dd59595cd645f02506848c5be798d5cd0f82d1d"},{"label":"Commit","url":"https://github.com/yuriipavlov/nimble-commander/commit/7dd59595cd645f02506848c5be798d5cd0f82d1d"},{"label":"History","url":"https://github.com/yuriipavlov/nimble-commander/commit/0f9f34a80ec99d5fcf42cef42216870ce876a1de"},{"label":"Contributors","url":"https://github.com/yuriipavlov/nimble-commander/graphs/contributors"},{"label":"Releases","url":"https://github.com/yuriipavlov/nimble-commander/releases"},{"label":"Compare parent","url":"https://github.com/mikekazakov/nimble-commander/compare/16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7...7dd59595cd645f02506848c5be798d5cd0f82d1d"},{"label":"756","url":"https://github.com/mikekazakov/nimble-commander/discussions/756"},{"label":"Help.md","url":"https://github.com/yuriipavlov/nimble-commander/blob/main/Docs/Help.md"},{"label":"Path controls","url":"https://github.com/yuriipavlov/nimble-commander/blob/7dd59595cd645f02506848c5be798d5cd0f82d1d/Docs/Help.md"}],"repo":"yuriipavlov/nimble-commander","sha":"7dd59595cd645f02506848c5be798d5cd0f82d1d","asof":"2026-12-20T16:06:42.922Z"},{"name":"Nimble Commander","pathView":"Unclear","pathEdit":"Dialog","pathKey":"⇧⌘G","pathNote":"The Go To dialog accepts arbitrary filesystem paths.","pathSource":"https://github.com/mikekazakov/nimble-commander/blob/16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7/Docs/Help.md","owner":"mikekazakov","group":"Legacy","tree":"Unclear","preview":"Opposite","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"C++ · Objective-C++","mac":"DMG · final upstream line","ai":"—","start":"2013-02-12","startBasis":"Git history","first":"2013-02-12","created":"2016-06-15","last":"2026-11-07","contributors":7,"active":5,"lead":"mikekazakov","share":91,"linked":100,"total":100,"since":"2025-03-01","stars":790,"commits":4330,"branch":"main","release":"v1.9.0","date":"2026-11-01","stable":"v1.9.0","stableDate":"2026-11-01","fork":"","note":"The maintainer announced on 1 November 2026 that active maintenance had ended and called 1.9.0 the likely last release. Quick Look and opposite-pane viewing. Compare the forks below.","site":"https://github.com/mikekazakov/nimble-commander","sources":[{"label":"Repository","url":"https://github.com/mikekazakov/nimble-commander"},{"label":"Snapshot","url":"https://github.com/mikekazakov/nimble-commander/tree/16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7"},{"label":"Project site","url":"https://magnumbytes.com/"},{"label":"Commit","url":"https://github.com/mikekazakov/nimble-commander/commit/16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7"},{"label":"History","url":"https://github.com/mikekazakov/nimble-commander/commit/0f9f34a80ec99d5fcf42cef42216870ce876a1de"},{"label":"Contributors","url":"https://github.com/mikekazakov/nimble-commander/graphs/contributors"},{"label":"Releases","url":"https://github.com/mikekazakov/nimble-commander/releases"},{"label":"Release v1.9.0","url":"https://github.com/mikekazakov/nimble-commander/releases/tag/v1.9.0"},{"label":"756","url":"https://github.com/mikekazakov/nimble-commander/discussions/756"},{"label":"Help.md","url":"https://github.com/mikekazakov/nimble-commander/blob/main/Docs/Help.md"},{"label":"Path controls","url":"https://github.com/mikekazakov/nimble-commander/blob/16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7/Docs/Help.md"}],"repo":"mikekazakov/nimble-commander","sha":"16cbd2d8fa28ae75921a070a72d6ab8da2dedbc7","asof":"2026-12-20T16:05:12.530Z"},{"name":"Waydir","pathView":"Breadcrumbs","pathEdit":"Inline","pathKey":"","pathNote":"A quick path bar is documented alongside clickable parent folders. Exact activation unverified. Archived.","pathSource":"https://github.com/Waydir/Waydir/blob/d9c6d3f89c7dc9b9a17fc27661354cec897416c9/README.md","owner":"Waydir","group":"Legacy","tree":"Unclear","preview":"On demand","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Dart/Flutter · Rust","mac":"Mac DMG · archived","ai":"—","start":"2026-05-09","startBasis":"Git history","first":"2026-05-09","created":"2026-05-09","last":"2026-07-22","contributors":2,"active":2,"lead":"mikolajbadyl","share":97,"linked":100,"total":100,"since":"2026-06-13","stars":90,"commits":346,"branch":"main","release":"v0.23.0","date":"2026-07-18","stable":"v0.23.0","stableDate":"2026-07-18","fork":"","note":"Keyboard-oriented dual panes, tabs, Quick Look and plugins. Repository archived, so the existing release is a historical reference.","site":"https://github.com/Waydir/Waydir","sources":[{"label":"Repository","url":"https://github.com/Waydir/Waydir"},{"label":"Snapshot","url":"https://github.com/Waydir/Waydir/tree/d9c6d3f89c7dc9b9a17fc27661354cec897416c9"},{"label":"Project site","url":"https://waydir.dev"},{"label":"Commit","url":"https://github.com/Waydir/Waydir/commit/d9c6d3f89c7dc9b9a17fc27661354cec897416c9"},{"label":"History","url":"https://github.com/Waydir/Waydir/commit/b231b4d67267db6b1bca1927c0867d41fd2c34b1"},{"label":"Contributors","url":"https://github.com/Waydir/Waydir/graphs/contributors"},{"label":"Releases","url":"https://github.com/Waydir/Waydir/releases"},{"label":"Release v0.23.0","url":"https://github.com/Waydir/Waydir/releases/tag/v0.23.0"},{"label":"Path controls","url":"https://github.com/Waydir/Waydir/blob/d9c6d3f89c7dc9b9a17fc27661354cec897416c9/README.md"}],"repo":"Waydir/Waydir","sha":"d9c6d3f89c7dc9b9a17fc27661354cec897416c9","asof":"2026-12-20T16:05:15.574Z"},{"name":"Faro","pathView":"Breadcrumbs","pathEdit":"Edit button","pathKey":"","pathNote":"Use the pencil in a connected session. It starts with the current path.","pathSource":"https://github.com/jhd3197/Faro/blob/685210635f14ef1093df891c19cc4a68d7960975/packages/file-ui/src/components/FilePane.tsx#L2101-L2115","owner":"jhd3197","group":"Adjacent","tree":"Unclear","preview":"Unclear","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · TypeScript","mac":"Universal DMG · unsigned","ai":"Agent Bridge","start":"2026-05-22","startBasis":"Git history","first":"2026-05-22","created":"2026-05-22","last":"2026-12-20","contributors":3,"active":2,"lead":"jhd3197","share":99,"linked":92,"total":100,"since":"2026-11-26","stars":99,"commits":812,"branch":"main","release":"v1.4.29","date":"2026-12-20","stable":"v1.4.29","stableDate":"2026-12-20","fork":"","note":"Remote file transfers and SSH are the main purpose. A sync-plan preview does not establish a file content preview. Project warns that Mac builds are unnotarized.","site":"https://github.com/jhd3197/Faro","sources":[{"label":"Repository","url":"https://github.com/jhd3197/Faro"},{"label":"Snapshot","url":"https://github.com/jhd3197/Faro/tree/685210635f14ef1093df891c19cc4a68d7960975"},{"label":"Project site","url":"https://faroapp.dev"},{"label":"Commit","url":"https://github.com/jhd3197/Faro/commit/685210635f14ef1093df891c19cc4a68d7960975"},{"label":"History","url":"https://github.com/jhd3197/Faro/commit/4ee0196a1e2f9fb1a1fbc9800a0e1285f2239f31"},{"label":"Contributors","url":"https://github.com/jhd3197/Faro/graphs/contributors"},{"label":"Releases","url":"https://github.com/jhd3197/Faro/releases"},{"label":"Release v1.4.29","url":"https://github.com/jhd3197/Faro/releases/tag/v1.4.29"},{"label":"Path controls","url":"https://github.com/jhd3197/Faro/blob/685210635f14ef1093df891c19cc4a68d7960975/packages/file-ui/src/components/FilePane.tsx#L2101-L2115"}],"repo":"jhd3197/Faro","sha":"685210635f14ef1093df891c19cc4a68d7960975","asof":"2026-12-20T16:05:34.551Z"},{"name":"Spacedrive","pathView":"Unclear","pathEdit":"Unclear","pathKey":"","pathNote":"Old interface code contains a path editor. The current rewrite has no confirmed shipping desktop interface to compare.","pathSource":"https://github.com/spacedriveapp/spacedrive/blob/538dc3b19de06f5bab890bc521591a7e71e9ddcc/README.md","owner":"spacedriveapp","group":"Adjacent","tree":"Unclear","preview":"Unclear","match":false,"model":"Free","price":"Free","type":"Open source","license":"Apache-2.0","stack":"Rust · TypeScript","mac":"Current rewrite · CLI / daemon","ai":"Agent access","start":"2021-09-22","startBasis":"Git history","first":"2021-09-22","created":"2021-09-27","last":"2026-12-19","contributors":115,"active":1,"lead":"jamiepine","share":100,"linked":100,"total":100,"since":"2026-11-28","stars":39887,"commits":5424,"branch":"main","release":"native-latest · pre","date":"2026-12-04","stable":"0.4.3","stableDate":"2025-03-24","fork":"","note":"A distributed file index and storage system. Current default-branch documentation explicitly says the rewrite has no desktop app. Older desktop downloads describe a different generation.","site":"https://github.com/spacedriveapp/spacedrive","sources":[{"label":"Repository","url":"https://github.com/spacedriveapp/spacedrive"},{"label":"Snapshot","url":"https://github.com/spacedriveapp/spacedrive/tree/538dc3b19de06f5bab890bc521591a7e71e9ddcc"},{"label":"Project site","url":"https://spacedrive.com"},{"label":"Commit","url":"https://github.com/spacedriveapp/spacedrive/commit/538dc3b19de06f5bab890bc521591a7e71e9ddcc"},{"label":"History","url":"https://github.com/spacedriveapp/spacedrive/commit/dd5a38821d98ae1956e0425ae7b8f09bded7f8fa"},{"label":"Contributors","url":"https://github.com/spacedriveapp/spacedrive/graphs/contributors"},{"label":"Releases","url":"https://github.com/spacedriveapp/spacedrive/releases"},{"label":"Release native-latest","url":"https://github.com/spacedriveapp/spacedrive/releases/tag/native-latest"},{"label":"Release 0.4.3","url":"https://github.com/spacedriveapp/spacedrive/releases/tag/0.4.3"},{"label":"spacedrive.com","url":"https://spacedrive.com/"},{"label":"Path controls","url":"https://github.com/spacedriveapp/spacedrive/blob/538dc3b19de06f5bab890bc521591a7e71e9ddcc/README.md"}],"repo":"spacedriveapp/spacedrive","sha":"538dc3b19de06f5bab890bc521591a7e71e9ddcc","asof":"2026-12-20T16:05:16.142Z"},{"name":"TagSpaces","pathView":"Breadcrumbs","pathEdit":"Unclear","pathKey":"","pathNote":"Click individual path parts to open a directory. Direct typing in that row is unverified.","pathSource":"https://github.com/tagspaces/tagspaces/blob/c82f0d5e99aa73ebaa6ae25145ac12e2166a0c98/src/renderer/components/PathBreadcrumbs.tsx#L179-L209","owner":"tagspaces","group":"Adjacent","tree":"View","preview":"Viewer","match":false,"model":"Freemium","price":"Free Lite · paid Pro and add-ons","type":"Open source","license":"AGPL-3.0 Lite","stack":"TypeScript · Electron","mac":"Mac DMG","ai":"Optional AI","start":"2012-11-23","startBasis":"Git history","first":"2012-11-23","created":"2012-11-23","last":"2026-12-19","contributors":22,"active":1,"lead":"uggrock","share":100,"linked":100,"total":100,"since":"2026-07-06","stars":5431,"commits":10474,"branch":"develop","release":"v6.15.1","date":"2026-11-16","stable":"v6.15.1","stableDate":"2026-11-16","fork":"","note":"Document library and tagging system. FolderViz offers a tree perspective. Check required editions, since advanced perspectives and capabilities differ between Lite and Pro.","site":"https://github.com/tagspaces/tagspaces","sources":[{"label":"Repository","url":"https://github.com/tagspaces/tagspaces"},{"label":"Snapshot","url":"https://github.com/tagspaces/tagspaces/tree/c82f0d5e99aa73ebaa6ae25145ac12e2166a0c98"},{"label":"Project site","url":"https://www.tagspaces.org"},{"label":"Commit","url":"https://github.com/tagspaces/tagspaces/commit/c82f0d5e99aa73ebaa6ae25145ac12e2166a0c98"},{"label":"History","url":"https://github.com/tagspaces/tagspaces/commit/f337c95c1716a01f340a17541c3a0528b0e5066a"},{"label":"Contributors","url":"https://github.com/tagspaces/tagspaces/graphs/contributors"},{"label":"Releases","url":"https://github.com/tagspaces/tagspaces/releases"},{"label":"Release v6.15.1","url":"https://github.com/tagspaces/tagspaces/releases/tag/v6.15.1"},{"label":"tagspaces.org · products","url":"https://www.tagspaces.org/products/"},{"label":"docs.tagspaces.org · folderviz","url":"https://docs.tagspaces.org/perspectives/folderviz/"},{"label":"docs.tagspaces.org · ai","url":"https://docs.tagspaces.org/ai/"},{"label":"Path controls","url":"https://github.com/tagspaces/tagspaces/blob/c82f0d5e99aa73ebaa6ae25145ac12e2166a0c98/src/renderer/components/PathBreadcrumbs.tsx#L179-L209"}],"repo":"tagspaces/tagspaces","sha":"c82f0d5e99aa73ebaa6ae25145ac12e2166a0c98","asof":"2026-12-20T16:05:25.654Z"},{"name":"Transmit","pathView":"Breadcrumbs","pathEdit":"Dialog","pathKey":"","pathNote":"Clicking the current folder opens a parent menu. Type destinations via Go → Go to Folder.","pathSource":"https://help.panic.com/transmit/transmit5/navigation/","owner":"Panic","group":"Adjacent","tree":"Unclear","preview":"On demand","match":false,"model":"Paid","price":"$45 once direct","type":"Vendor","license":"Proprietary","stack":"Undisclosed","mac":"13+ · direct","ai":"—","start":"1998","startBasis":"Public milestone","share":null,"release":"5.11.7","date":"2026-10-01","fork":"","note":"Primarily remote transfers and sync. Quick Look documented. Origins date to the Transit era described by Panic. Only worth prioritizing if server browsing matters.","site":"https://panic.com/transmit/","sources":[{"label":"panic.com · transmit","url":"https://panic.com/transmit/"},{"label":"help.panic.com · transmit5","url":"https://help.panic.com/releasenotes/transmit5/"},{"label":"podcast.panic.com · transcript","url":"https://podcast.panic.com/episodes/s02e01/transcript/"},{"label":"Path controls","url":"https://help.panic.com/transmit/transmit5/navigation/"}],"asof":"2026-12-20"},{"name":"elio","pathView":"Terminal","pathEdit":"Command","pathKey":"g","pathNote":"Opens the Go To menu for configured places. Freeform path entry unverified.","pathSource":"https://github.com/elio-fm/elio/blob/547b68284d02af68ced0ea55d9a883ef8524d251/README.md","owner":"elio-fm","group":"Terminal","tree":"Places","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust","mac":"Apple silicon archive","ai":"—","start":"2026-03-09","startBasis":"Git history","first":"2026-03-09","created":"2026-03-09","last":"2026-12-19","contributors":8,"active":5,"lead":"MiguelRegueiro","share":86,"linked":100,"total":100,"since":"2026-10-08","stars":938,"commits":795,"branch":"main","release":"v1.16.0","date":"2026-12-12","stable":"v1.16.0","stableDate":"2026-12-12","fork":"","note":"Three areas for places, files and preview. Built-in support for many formats including archives. Check terminal graphics support.","site":"https://github.com/elio-fm/elio","sources":[{"label":"Repository","url":"https://github.com/elio-fm/elio"},{"label":"Snapshot","url":"https://github.com/elio-fm/elio/tree/547b68284d02af68ced0ea55d9a883ef8524d251"},{"label":"Project site","url":"https://elio-fm.github.io/"},{"label":"Commit","url":"https://github.com/elio-fm/elio/commit/547b68284d02af68ced0ea55d9a883ef8524d251"},{"label":"History","url":"https://github.com/elio-fm/elio/commit/b204cb83cc703ee0a47f7f88ba3a003aa5f08d8a"},{"label":"Contributors","url":"https://github.com/elio-fm/elio/graphs/contributors"},{"label":"Releases","url":"https://github.com/elio-fm/elio/releases"},{"label":"Release v1.16.0","url":"https://github.com/elio-fm/elio/releases/tag/v1.16.0"},{"label":"elio-fm.github.io · previews","url":"https://elio-fm.github.io/docs/previews/"},{"label":"Path controls","url":"https://github.com/elio-fm/elio/blob/547b68284d02af68ced0ea55d9a883ef8524d251/README.md"}],"repo":"elio-fm/elio","sha":"547b68284d02af68ced0ea55d9a883ef8524d251","asof":"2026-12-20T16:05:33.684Z"},{"name":"far2l","pathView":"Terminal","pathEdit":"Command","pathKey":"","pathNote":"Command-line navigation in a console-style interface. Explorer-style editing unverified.","pathSource":"https://github.com/elfmz/far2l/blob/17c70216e32a8fef2147c53f6676d7ab54b35d26/README.md","owner":"elfmz","group":"Terminal","tree":"Panel","preview":"Opposite","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-2.0","stack":"C++","mac":"Mac DMG · console-style UI","ai":"—","start":"2016-08-10","startBasis":"Git history","first":"2016-08-10","created":"2016-08-10","last":"2026-12-14","contributors":108,"active":12,"lead":"elfmz","share":52,"linked":100,"total":100,"since":"2026-09-27","stars":2253,"commits":8107,"branch":"master","release":"v_2.9.1","date":"2026-10-07","stable":"v_2.9.1","stableDate":"2026-10-07","fork":"","note":"FAR workflow with tree and quick-view panel modes. Can run with a graphical backend as well. Check CPU-specific packages.","site":"https://github.com/elfmz/far2l","sources":[{"label":"Repository","url":"https://github.com/elfmz/far2l"},{"label":"Snapshot","url":"https://github.com/elfmz/far2l/tree/17c70216e32a8fef2147c53f6676d7ab54b35d26"},{"label":"Commit","url":"https://github.com/elfmz/far2l/commit/17c70216e32a8fef2147c53f6676d7ab54b35d26"},{"label":"History","url":"https://github.com/elfmz/far2l/commit/ecd7924a51f4da89e606ac635f97b0caee3d0550"},{"label":"Contributors","url":"https://github.com/elfmz/far2l/graphs/contributors"},{"label":"Releases","url":"https://github.com/elfmz/far2l/releases"},{"label":"Release v_2.9.1","url":"https://github.com/elfmz/far2l/releases/tag/v_2.9.1"},{"label":"FarEng.hlf.m4","url":"https://github.com/elfmz/far2l/blob/master/far2l/bootstrap/scripts/FarEng.hlf.m4"},{"label":"Path controls","url":"https://github.com/elfmz/far2l/blob/17c70216e32a8fef2147c53f6676d7ab54b35d26/README.md"}],"repo":"elfmz/far2l","sha":"17c70216e32a8fef2147c53f6676d7ab54b35d26","asof":"2026-12-20T16:05:22.450Z"},{"name":"Joshuto","pathView":"Terminal","pathEdit":"Command","pathKey":"c then d","pathNote":"The default key sequence pre-fills a cd command.","pathSource":"https://github.com/kamiyaa/joshuto/blob/7de543e4dfb84dbdeccd7b66bd563022f87d3f39/config/keymap.toml","owner":"kamiyaa","group":"Terminal","tree":"Columns","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"LGPL-3.0","stack":"Rust","mac":"Homebrew / MacPorts","ai":"—","start":"2018-07-13","startBasis":"Git history","first":"2018-07-13","created":"2018-07-13","last":"2026-10-26","contributors":76,"active":13,"lead":"kamiyaa","share":79,"linked":94,"total":100,"since":"2024-08-13","stars":3750,"commits":1470,"branch":"main","release":"v0.9.9 · pre","date":"2025-05-20","fork":"","note":"Ranger-like interface. Preview support includes configurable image handling. Check release age separately from recent source changes.","site":"https://github.com/kamiyaa/joshuto","sources":[{"label":"Repository","url":"https://github.com/kamiyaa/joshuto"},{"label":"Snapshot","url":"https://github.com/kamiyaa/joshuto/tree/7de543e4dfb84dbdeccd7b66bd563022f87d3f39"},{"label":"Commit","url":"https://github.com/kamiyaa/joshuto/commit/7de543e4dfb84dbdeccd7b66bd563022f87d3f39"},{"label":"History","url":"https://github.com/kamiyaa/joshuto/commit/f0a1ae76daeb59efa7c9f39a4ca0a4e8bb78a2ac"},{"label":"Contributors","url":"https://github.com/kamiyaa/joshuto/graphs/contributors"},{"label":"Releases","url":"https://github.com/kamiyaa/joshuto/releases"},{"label":"Release v0.9.9","url":"https://github.com/kamiyaa/joshuto/releases/tag/v0.9.9"},{"label":"Path controls","url":"https://github.com/kamiyaa/joshuto/blob/7de543e4dfb84dbdeccd7b66bd563022f87d3f39/config/keymap.toml"}],"repo":"kamiyaa/joshuto","sha":"7de543e4dfb84dbdeccd7b66bd563022f87d3f39","asof":"2026-12-20T16:05:24.787Z"},{"name":"lf","pathView":"Terminal","pathEdit":"Command","pathKey":"","pathNote":"Use the cd command at the prompt.","pathSource":"https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/doc.md","owner":"gokcehan","group":"Terminal","tree":"Columns","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Go","mac":"Darwin binary","ai":"—","start":"2016-08-13","startBasis":"Git history","first":"2016-08-13","created":"2016-08-13","last":"2026-11-19","contributors":105,"active":5,"lead":"valoq","share":41,"linked":82,"total":100,"since":"2026-04-25","stars":9639,"commits":1612,"branch":"master","release":"r42","date":"2026-07-31","stable":"r42","stableDate":"2026-07-31","fork":"","note":"Compact keyboard-driven browser. Configure a previewer for richer content. Shell integration suits frequent terminal use.","site":"https://github.com/gokcehan/lf","sources":[{"label":"Repository","url":"https://github.com/gokcehan/lf"},{"label":"Snapshot","url":"https://github.com/gokcehan/lf/tree/8b8780299a834a589c4bcfdc54e59164bef89c8b"},{"label":"Commit","url":"https://github.com/gokcehan/lf/commit/8b8780299a834a589c4bcfdc54e59164bef89c8b"},{"label":"History","url":"https://github.com/gokcehan/lf/commit/4b266c97e94c4fa04b6be18bbace0ef7e941bf72"},{"label":"Contributors","url":"https://github.com/gokcehan/lf/graphs/contributors"},{"label":"Releases","url":"https://github.com/gokcehan/lf/releases"},{"label":"Release r42","url":"https://github.com/gokcehan/lf/releases/tag/r42"},{"label":"Path controls","url":"https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/doc.md"}],"repo":"gokcehan/lf","sha":"8b8780299a834a589c4bcfdc54e59164bef89c8b","asof":"2026-12-20T16:05:24.617Z"},{"name":"nnn","pathView":"Terminal","pathEdit":"Command","pathKey":"","pathNote":"Keyboard navigation and command prompt, with shortcuts for home and recent directories.","pathSource":"https://github.com/jarun/nnn/blob/ffc8612f1837844346632cf3552c79b58ae36347/nnn.1","owner":"jarun","group":"Terminal","tree":"Unclear","preview":"Plugin","match":false,"model":"Free","price":"Free","type":"Open source","license":"BSD-2-Clause","stack":"C","mac":"Package manager","ai":"—","start":"2014-10-07","startBasis":"Git history","first":"2014-10-07","created":"2016-08-20","last":"2026-12-12","contributors":196,"active":12,"lead":"jarun","share":84,"linked":100,"total":100,"since":"2026-07-17","stars":22203,"commits":4714,"branch":"master","release":"v5.3","date":"2026-08-15","stable":"v5.3","stableDate":"2026-08-15","fork":"","note":"Built-in directory and text previews. Live rich previews use plugins and additional tooling. Minimal default footprint.","site":"https://github.com/jarun/nnn","sources":[{"label":"Repository","url":"https://github.com/jarun/nnn"},{"label":"Snapshot","url":"https://github.com/jarun/nnn/tree/ffc8612f1837844346632cf3552c79b58ae36347"},{"label":"Commit","url":"https://github.com/jarun/nnn/commit/ffc8612f1837844346632cf3552c79b58ae36347"},{"label":"History","url":"https://github.com/jarun/nnn/commit/561caf46dbd76221d98b8c3e55b96148794fad3c"},{"label":"Contributors","url":"https://github.com/jarun/nnn/graphs/contributors"},{"label":"Releases","url":"https://github.com/jarun/nnn/releases"},{"label":"Release v5.3","url":"https://github.com/jarun/nnn/releases/tag/v5.3"},{"label":"Live-previews","url":"https://github.com/jarun/nnn/wiki/Live-previews"},{"label":"Path controls","url":"https://github.com/jarun/nnn/blob/ffc8612f1837844346632cf3552c79b58ae36347/nnn.1"}],"repo":"jarun/nnn","sha":"ffc8612f1837844346632cf3552c79b58ae36347","asof":"2026-12-20T16:05:25.906Z"},{"name":"ranger","pathView":"Terminal","pathEdit":"Command","pathKey":"c then d","pathNote":"The default mapping starts a cd command in the console.","pathSource":"https://github.com/ranger/ranger/blob/4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8/ranger/config/rc.conf#L413","owner":"ranger","group":"Terminal","tree":"Columns","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"GPL-3.0","stack":"Python","mac":"Package manager","ai":"—","start":"2009-11-16","startBasis":"Git history","first":"2009-11-16","created":"2009-06-04","last":"2026-11-26","contributors":225,"active":18,"lead":"hut","share":36,"linked":98,"total":100,"since":"2026-02-25","stars":17483,"commits":5322,"branch":"master","release":"","fork":"","note":"Classic parent, current and preview columns with Vim controls. External helpers extend preview support. Check tags or packages for updates outside GitHub Releases.","site":"https://github.com/ranger/ranger","sources":[{"label":"Repository","url":"https://github.com/ranger/ranger"},{"label":"Snapshot","url":"https://github.com/ranger/ranger/tree/4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8"},{"label":"Project site","url":"https://ranger.fm"},{"label":"Commit","url":"https://github.com/ranger/ranger/commit/4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8"},{"label":"History","url":"https://github.com/ranger/ranger/commit/712aa449042e5f9cc66277eeb68fa18b5a0c7d57"},{"label":"Contributors","url":"https://github.com/ranger/ranger/graphs/contributors"},{"label":"Releases","url":"https://github.com/ranger/ranger/releases"},{"label":"ranger.fm","url":"https://ranger.fm/"},{"label":"Path controls","url":"https://github.com/ranger/ranger/blob/4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8/ranger/config/rc.conf#L413"}],"repo":"ranger/ranger","sha":"4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8","asof":"2026-12-20T16:05:23.268Z"},{"name":"Yazi","pathView":"Terminal","pathEdit":"Command","pathKey":"g then Space","pathNote":"The default keymap invokes interactive directory entry.","pathSource":"https://github.com/sxyazi/yazi/blob/cc02615c7cfba9371273e16b911bfa0776f55a16/yazi-config/preset/keymap-default.toml#L138","owner":"sxyazi","group":"Terminal","tree":"Columns","preview":"Pane","match":false,"model":"Free","price":"Free","type":"Open source","license":"MIT","stack":"Rust · Lua","mac":"Mac binary / package manager","ai":"—","start":"2023-07-08","startBasis":"Git history","first":"2023-07-08","created":"2023-07-08","last":"2026-12-20","contributors":186,"active":8,"lead":"sxyazi","share":92,"linked":100,"total":100,"since":"2026-08-15","stars":44208,"commits":1597,"branch":"main","release":"v26.9.1","date":"2026-09-01","stable":"v26.9.1","stableDate":"2026-09-01","fork":"","note":"Fast terminal browser with selection preview, extensible via plugins. Media and document previews depend on terminal and helpers. Parent column replaces a sidebar tree.","site":"https://github.com/sxyazi/yazi","sources":[{"label":"Repository","url":"https://github.com/sxyazi/yazi"},{"label":"Snapshot","url":"https://github.com/sxyazi/yazi/tree/cc02615c7cfba9371273e16b911bfa0776f55a16"},{"label":"Project site","url":"https://yazi-rs.github.io"},{"label":"Commit","url":"https://github.com/sxyazi/yazi/commit/cc02615c7cfba9371273e16b911bfa0776f55a16"},{"label":"History","url":"https://github.com/sxyazi/yazi/commit/52aa00ed23bf458e82f92bf92310ec860bd3de9c"},{"label":"Contributors","url":"https://github.com/sxyazi/yazi/graphs/contributors"},{"label":"Releases","url":"https://github.com/sxyazi/yazi/releases"},{"label":"Release v26.9.1","url":"https://github.com/sxyazi/yazi/releases/tag/v26.9.1"},{"label":"yazi-rs.github.io · installation","url":"https://yazi-rs.github.io/docs/installation/"},{"label":"Path controls","url":"https://github.com/sxyazi/yazi/blob/cc02615c7cfba9371273e16b911bfa0776f55a16/yazi-config/preset/keymap-default.toml#L138"}],"repo":"sxyazi/yazi","sha":"cc02615c7cfba9371273e16b911bfa0776f55a16","asof":"2026-12-20T16:05:22.886Z"}]}
+    </script>
+    <script>
+      const { today, review, data, methods } = JSON.parse(
+        document.querySelector("#catalog").textContent,
+      );
+      const $ = (s) => document.querySelector(s),
+        esc = (x) =>
+          String(x ?? "—")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+      const narrow = matchMedia("(max-width:1000px)"),
+        checked = new Set();
+      let selected = data[0],
+        compare = false,
+        fit = false,
+        sort = "",
+        direction = 1,
+        visible = [];
+      const fields = {
+        name: "App",
+        tree: "Tree",
+        preview: "Preview",
+        pathEdit: "Edit path",
+        pathView: "Path shown",
+        pathKey: "Path shortcut",
+        pathNote: "How to navigate",
+        model: "Cost",
+        start: "Start",
+        last: "Last commit",
+        contributors: "Contributors",
+        active: "Recent authors",
+        share: "Lead share",
+        date: "Release date",
+        release: "Release",
+        owner: "Owner",
+        stack: "Stack",
+        license: "License",
+        stars: "Stars",
+        created: "Repo created",
+        first: "Git history",
+        since: "Sample since",
+        linked: "Linked",
+        total: "Sample size",
+        lead: "Lead account",
+        commits: "Commits",
+        stable: "Non-pre",
+        stableDate: "Non-pre date",
+        group: "Category",
+        type: "Source",
+        price: "Pricing",
+        mac: "Mac build",
+        ai: "AI / agents",
+      };
+      const views = {
+        Overview:
+          "name tree preview pathEdit model start last contributors active date stack license owner",
+        Navigation: "name pathEdit pathView pathKey pathNote tree preview",
+        Maintenance:
+          "name last contributors active share lead linked total since created first commits stars date release stable stableDate",
+        Features:
+          "name stack tree preview pathEdit pathView pathKey price mac ai type group",
+      };
+      const numbers = [
+        "contributors",
+        "active",
+        "share",
+        "stars",
+        "linked",
+        "total",
+        "commits",
+      ];
+      const choices = [
+        ["pathEdit", "Path editing"],
+        ["group", "All categories"],
+        ["type", "All sources"],
+        ["model", "All costs"],
+      ];
+      for (const [id, t] of choices)
+        $("#" + id).innerHTML =
+          '<option value="">' +
+          t +
+          "</option>" +
+          [...new Set(data.map((d) => d[id]))]
+            .sort()
+            .map((v) => "<option>" + esc(v) + "</option>")
+            .join("");
+      $("#sub").textContent =
+        data.length +
+        " entries · " +
+        data.filter((d) => d.repo).length +
+        " public repos · " +
+        today;
+      $("#help div").innerHTML =
+        "<p>Try Strata Files for project folders, NotFinder for Rust or Arbor for Windows-style controls. Check several rows and choose Compare to isolate them. Combine Tree + pane and One click under Path editing to find Explorer-style controls. Choose Navigation to compare click targets. Switch to Maintenance to inspect concentration. Scroll sideways for more columns.</p>" +
+        methods.map((m) => "<p>" + esc(m) + "</p>").join("");
+      function show(open) {
+        document.body.classList.toggle("hide", !open);
+        $("#toggle").setAttribute("aria-pressed", open);
+      }
+      function details(d) {
+        if (!d) {
+          $("#ins").innerHTML = "";
+          show(false);
+          return;
+        }
+        const dl = (items) =>
+          "<dl>" +
+          items
+            .map(
+              ([k, v]) =>
+                "<dt>" +
+                k +
+                "</dt><dd>" +
+                esc(v || v === 0 ? v : "—") +
+                "</dd>",
+            )
+            .join("") +
+          "</dl>";
+        const money = d.model === "Free" ? "Free" : d.price;
+        $("#ins").innerHTML =
+          '<button class="close" onclick="show(false)">Close</button><div class="badge"><svg width="24" height="21"><use href="#folder"/></svg>' +
+          esc(d.group) +
+          "</div><h2>" +
+          esc(d.name) +
+          '</h2><p class="owner">' +
+          esc(d.owner) +
+          " · " +
+          esc(d.type) +
+          "</p><p>" +
+          esc(d.note) +
+          "</p>" +
+          (d.follows
+            ? '<p style="margin-top:10px"><a target="_blank" rel="noopener noreferrer" href="' +
+              esc(d.follows) +
+              '">Selection preview · view code ↗</a></p>'
+            : "") +
+          "<section><h3>Path editing · " +
+          esc(d.pathEdit) +
+          "</h3><p>" +
+          esc(d.pathNote) +
+          '</p><p style="margin-top:7px"><a target="_blank" rel="noopener noreferrer" href="' +
+          esc(d.pathSource) +
+          '">Path controls ↗</a></p></section>' +
+          "<section>" +
+          dl([
+            ["Path shown", d.pathView],
+            ...(d.pathKey ? [["Shortcut", d.pathKey]] : []),
+            ["Folder tree", d.tree],
+            ["Preview", d.preview],
+            ["Mac", d.mac],
+            ["Price", money],
+            ["License", d.license],
+            ...(d.stack !== "Undisclosed" ? [["Stack", d.stack]] : []),
+            ...(d.ai !== "—" ? [["AI / agents", d.ai]] : []),
+          ]) +
+          "</section><section><h3>Project history</h3>" +
+          dl([
+            [d.startBasis, d.start],
+            ...(d.repo
+              ? [
+                  ["Repo created", d.created],
+                  ["Last commit", d.last],
+                  ["Contributors", d.contributors],
+                  ["Stars", d.stars.toLocaleString("en-US")],
+                ]
+              : []),
+            ["Release", [d.release, d.date].filter(Boolean).join(" · ")],
+          ]) +
+          (d.repo
+            ? '<br><div class="key"><strong>' +
+              d.active +
+              " recent authors</strong><span>" +
+              d.linked +
+              "/" +
+              d.total +
+              " linked</span></div>" +
+              (d.share != null
+                ? '<div class="track"><i style="width:' +
+                  d.share +
+                  '%"></i></div><small>' +
+                  esc(d.lead) +
+                  " authored " +
+                  d.share +
+                  "% of linked commits. Sample since " +
+                  d.since +
+                  ".</small>"
+                : "<small>No attributable commits in the sample.</small>")
+            : "<br><small>Public commit and contributor data unavailable.</small>") +
+          (d.fork ? "<br><p>" + esc(d.fork) + "</p>" : "") +
+          '</section><section><h3>Evidence</h3><div class="links">' +
+          d.sources
+            .map(
+              (s) =>
+                '<a target="_blank" rel="noopener noreferrer" href="' +
+                esc(s.url) +
+                '">' +
+                esc(s.label) +
+                "</a>",
+            )
+            .join("") +
+          "</div></section>";
+        $("#ins").scrollTop = 0;
+      }
+      function paint() {
+        const words = $("#q").value.trim().toLowerCase().split(/\s+/);
+        visible = data.filter(
+          (d) =>
+            (!compare || checked.has(d.name)) &&
+            (!fit || d.match) &&
+            choices.every(
+              ([k]) => !$("#" + k).value || d[k] === $("#" + k).value,
+            ) &&
+            words.every((w) =>
+              Object.values(d).join(" ").toLowerCase().includes(w),
+            ),
+        );
+        if (sort)
+          visible.sort((a, b) => {
+            let x = a[sort],
+              y = b[sort];
+            if (x == null || x === "" || x === "—")
+              return y == null || y === "" || y === "—" ? 0 : 1;
+            if (y == null || y === "" || y === "—") return -1;
+            return (
+              direction *
+              (typeof x === "number"
+                ? x - y
+                : x.localeCompare(y, "en", { numeric: true }))
+            );
+          });
+        if (!visible.includes(selected)) {
+          selected = visible[0];
+          details(selected);
+          if (!narrow.matches && selected && $("#toggle").dataset.off !== "yes")
+            show(true);
+        }
+        $("#count").textContent = visible.length + " of " + data.length;
+        $("#pin").disabled = !checked.size;
+        $("#pin").textContent =
+          (compare ? "Show all" : "Compare") + " (" + checked.size + ")";
+        $("#fit").setAttribute("aria-pressed", fit);
+        $("#pin").setAttribute("aria-pressed", compare);
+        $("#empty").hidden = !!visible.length;
+        const cols =
+          views[$("#layout").value]?.split(" ") || Object.keys(fields);
+        $("thead").innerHTML =
+          "<tr>" +
+          cols
+            .map(
+              (k) =>
+                '<th scope="col" class="' +
+                (numbers.includes(k) ? "num" : "") +
+                '" ' +
+                (sort === k
+                  ? 'aria-sort="' +
+                    (direction === 1 ? "ascending" : "descending") +
+                    '"'
+                  : "") +
+                '><button data-sort="' +
+                k +
+                '">' +
+                fields[k] +
+                " <span>" +
+                (sort === k ? (direction === 1 ? "↑" : "↓") : "↕") +
+                "</span></button></th>",
+            )
+            .join("") +
+          "</tr>";
+        $("tbody").innerHTML = visible
+          .map(
+            (d, i) =>
+              '<tr data-i="' +
+              i +
+              '" class="' +
+              (selected === d ? "focus" : "") +
+              '">' +
+              cols
+                .map((k) => {
+                  if (k === "name")
+                    return (
+                      '<td><input aria-label="Compare ' +
+                      esc(d.name) +
+                      '" type="checkbox" ' +
+                      (checked.has(d.name) ? "checked" : "") +
+                      "><button>" +
+                      esc(d.name) +
+                      "</button></td>"
+                    );
+                  const v = d[k],
+                    val =
+                      v == null || v === ""
+                        ? "—"
+                        : typeof v === "number"
+                          ? v.toLocaleString("en-US") +
+                            (k === "share" ? "%" : "")
+                          : v;
+                  return (
+                    '<td class="' +
+                    (numbers.includes(k) ? "num " : "") +
+                    (val === "—" || val === "Unclear"
+                      ? "dim"
+                      : (k === "tree" && v === "Sidebar") ||
+                          (k === "preview" && v === "Pane") ||
+                          (k === "pathEdit" && v === "One click")
+                        ? "pos"
+                        : "") +
+                    '"' +
+                    (k === "pathNote"
+                      ? ' style="min-width:290px;max-width:460px;white-space:normal;line-height:1.4"'
+                      : k === "pathEdit"
+                        ? ' title="' + esc(d.pathNote) + '"'
+                        : k === "model"
+                          ? ' title="' + esc(d.price) + '"'
+                          : "") +
+                    ">" +
+                    esc(val) +
+                    "</td>"
+                  );
+                })
+                .join("") +
+              "</tr>",
+          )
+          .join("");
+      }
+      function fresh() {
+        paint();
+        $("#grid").scrollTo(0, 0);
+      }
+      function clearFilters() {
+        for (let [id] of choices) $("#" + id).value = "";
+        $("#q").value = "";
+        fit = false;
+      }
+      function resetAll() {
+        $("#toggle").dataset.off = "no";
+        clearFilters();
+        sort = "";
+        compare = false;
+        checked.clear();
+        $("#layout").selectedIndex = 0;
+        selected = data[0];
+        details(selected);
+        show(!narrow.matches);
+        fresh();
+      }
+      $("#reset").onclick = resetAll;
+      $("#info").onclick = () => $("#help").showModal();
+      $("#toggle").onclick = () => {
+        if (!selected) return;
+        const open = document.body.classList.contains("hide");
+        $("#toggle").dataset.off = open ? "no" : "yes";
+        show(open);
+      };
+      $("#fit").onclick = () => {
+        fit = !fit;
+        fresh();
+      };
+      $("#pin").onclick = () => {
+        compare = !compare;
+        clearFilters();
+        fresh();
+      };
+      $("#q").oninput = fresh;
+      for (const el of document.querySelectorAll("select"))
+        el.onchange = () => {
+          if (el.id === "layout") sort = "";
+          fresh();
+        };
+      $("thead").onclick = (e) => {
+        const k = e.target.closest("button")?.dataset.sort;
+        if (!k) return;
+        direction =
+          sort === k
+            ? -direction
+            : numbers.includes(k) || ["last", "date", "stableDate"].includes(k)
+              ? -1
+              : 1;
+        sort = k;
+        paint();
+        $("#grid").scrollTop = 0;
+        $('[data-sort="' + k + '"]').focus({ preventScroll: true });
+      };
+      $("tbody").onclick = (e) => {
+        const tr = e.target.closest("tr");
+        if (!tr) return;
+        const r = visible[tr.dataset.i];
+        if (e.target.matches("input")) {
+          if (e.target.checked) checked.add(r.name);
+          else checked.delete(r.name);
+          if (!checked.size) compare = false;
+          paint();
+          return;
+        }
+        selected = r;
+        $(".focus")?.classList.remove("focus");
+        tr.classList.add("focus");
+        details(r);
+        show(true);
+        $("#toggle").dataset.off = "no";
+      };
+      $("#save").onclick = () => {
+        const ks = [
+          ...Object.keys(fields),
+          "note",
+          "fork",
+          "site",
+          "pathSource",
+        ];
+        const txt = [
+          ks.join(","),
+          ...visible.map((r) =>
+            ks
+              .map((k) => '"' + String(r[k] ?? "").replaceAll('"', '""') + '"')
+              .join(","),
+          ),
+        ].join("\r\n");
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(["\ufeff", txt], { type: "text/csv;charset=utf-8" }),
+        );
+        a.download = "mac-file-managers-" + today + ".csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("#help").open && narrow.matches)
+          show(false);
+      });
+      narrow.onchange = () => show(!narrow.matches);
+      resetAll();
+    </script>
+  </body>
+</html>
