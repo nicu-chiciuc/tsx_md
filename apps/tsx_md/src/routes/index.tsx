@@ -1,3 +1,11 @@
+import {
+  IconBrandX,
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconBrandYoutube,
+  IconBrandInstagram,
+  IconBrandTiktok,
+} from "@tabler/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectIcon } from "@/components/ProjectIcon";
 import {
@@ -12,6 +20,35 @@ import { MainNavigationMenu } from "@/my_components/mainNavMenu";
 const inlineLinkClassName =
   "text-gray-900 underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900";
 const contactEmail = "nicuchiciuc@gmail.com";
+
+const socialProfiles = [
+  { label: "X", href: "https://x.com/NicuChiciuc", Icon: IconBrandX },
+  {
+    label: "GitHub",
+    href: "https://github.com/nicu-chiciuc",
+    Icon: IconBrandGithub,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/chiciuc/",
+    Icon: IconBrandLinkedin,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@Nicu-Chiciuc",
+    Icon: IconBrandYoutube,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/nicu.chiciuc/",
+    Icon: IconBrandInstagram,
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@nicu_tsx",
+    Icon: IconBrandTiktok,
+  },
+];
 
 function TrinketList({ items }: { items: readonly TrinketProject[] }) {
   return (
@@ -53,92 +90,38 @@ function IndexPage() {
       <MainNavigationMenu />
 
       <main className="mx-auto w-full max-w-[600px] flex-1 px-5 pt-8 pb-16">
-        <h1 className="sr-only">tsx.md</h1>
-
-        <section className="space-y-2.5 text-[15px] leading-relaxed text-gray-800">
-          <p className="m-0">
-            Hi, I&apos;m Nicu. I&apos;m a software engineer interested in
-            developer tools, infrastructure and creative coding. I&apos;m
-            currently building{" "}
-            <a
-              href="https://samebase.com"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              Samebase
-            </a>
-            .
-          </p>
-          <p className="m-0">
-            If you&apos;re hiring or have an interesting project you&apos;d like
-            me to work on, email me at{" "}
+        <header className="grid items-center gap-y-3 sm:grid-cols-[1fr_auto]">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <h1 className="text-xl font-semibold tracking-tight text-gray-950">
+              Nicu Chiciuc
+            </h1>
+            <span className="text-sm text-gray-500">Software engineer</span>
+          </div>
+          <p className="text-[15px] leading-relaxed text-gray-800 sm:col-span-2">
+            Hiring or have a project in mind?{" "}
             <a href={`mailto:${contactEmail}`} className={inlineLinkClassName}>
               {contactEmail}
             </a>
-            .
           </p>
-          <p className="m-0">
-            You can find me on{" "}
-            <a
-              href="https://x.com/NicuChiciuc"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              x.com/NicuChiciuc
-            </a>
-            ,{" "}
-            <a
-              href="https://github.com/nicu-chiciuc"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              github.com/nicu-chiciuc
-            </a>
-            , or{" "}
-            <a
-              href="https://www.linkedin.com/in/chiciuc/"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              linkedin.com/in/chiciuc
-            </a>
-            .
-          </p>
-          <p className="m-0">
-            I post videos on{" "}
-            <a
-              href="https://www.youtube.com/@Nicu-Chiciuc"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              YouTube
-            </a>
-            ,{" "}
-            <a
-              href="https://www.instagram.com/nicu.chiciuc/"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              Instagram
-            </a>
-            , and{" "}
-            <a
-              href="https://www.tiktok.com/@nicu_tsx"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              TikTok
-            </a>
-            .
-          </p>
-        </section>
+          <nav
+            aria-label="Social profiles"
+            className="-mx-2 flex items-center gap-1 text-gray-600 sm:col-start-2 sm:row-start-1"
+          >
+            {socialProfiles.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                title={label}
+                rel="noopener noreferrer"
+                target="_blank"
+                className="flex size-10 items-center justify-center rounded-md hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-2 sm:size-9"
+              >
+                <Icon aria-hidden="true" size={20} stroke={1.8} />
+              </a>
+            ))}
+          </nav>
+        </header>
 
         <section className="mt-10">
           <h2 className="m-0 mb-3.5 text-[13px] font-semibold tracking-[0.01em] text-gray-900">

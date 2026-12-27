@@ -85,6 +85,9 @@ importers:
       '@samebase/logo-model':
         specifier: 0.2.0
         version: 0.2.0(react@19.2.6)
+      '@tabler/icons-react':
+        specifier: 3.62.0
+        version: 3.62.0(react@19.2.6)
       '@tanstack/react-router':
         specifier: 1.170.41
         version: 1.170.41(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -1369,6 +1372,14 @@ packages:
     resolution: {integrity: sha512-fBGUxsq8qqvcE+SFD4N3abdbquL9rDG/+BgUWHkMLSfLxOqVoJHVSFr26NvDdKf+l8E4Tyqruy07j6P1bDApyg==}
     peerDependencies:
       react: '>=19.2.0 <20'
+
+  '@tabler/icons-react@3.62.0':
+    resolution: {integrity: sha512-dUnf3UBlla14pFLC6m+Z7ar3ybIRV0bS3XQVmtTORXX63vR5LF2Dy4146ONomirARg+A9ejUUwotosfs/kCczg==}
+    peerDependencies:
+      react: '>= 16'
+
+  '@tabler/icons@3.62.0':
+    resolution: {integrity: sha512-GAnd989Zdn/Vsdddi2qTyMYrAjCcdkU2+Wmct2YCU4VOJEbYO0f4jbK2GnuQLsCFCezcTV/IHe3o8WteVNgSSg==}
 
   '@tailwindcss/node@4.3.0':
     resolution: {integrity: sha512-aFb4gUhFOgdh9AXo4IzBEOzBkkAxm9VigwDJnMIYv3lcfXCJVesNfbEaBl4BNgVRyid92AmdviqwBUBRKSeY3g==}
@@ -4138,6 +4149,13 @@ snapshots:
     dependencies:
       react: 19.2.6
       typegpu: 0.12.7
+
+  '@tabler/icons-react@3.62.0(react@19.2.6)':
+    dependencies:
+      '@tabler/icons': 3.62.0
+      react: 19.2.6
+
+  '@tabler/icons@3.62.0': {}
 
   '@tailwindcss/node@4.3.0':
     dependencies:
