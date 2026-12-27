@@ -1,5 +1,4 @@
 import {
-  IconBrandX,
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandYoutube,
@@ -21,7 +20,6 @@ const inlineLinkClassName =
 const contactEmail = "nicuchiciuc@gmail.com";
 
 const socialProfiles = [
-  { label: "X", href: "https://x.com/NicuChiciuc", Icon: IconBrandX },
   {
     label: "GitHub",
     href: "https://github.com/nicu-chiciuc",
@@ -96,12 +94,25 @@ function IndexPage() {
             </h1>
             <span className="text-sm text-gray-500">Software engineer</span>
           </div>
-          <p className="text-[15px] leading-relaxed text-gray-800 sm:col-span-2">
-            Hiring or have a project in mind?{" "}
-            <a href={`mailto:${contactEmail}`} className={inlineLinkClassName}>
-              {contactEmail}
+          <div className="space-y-1 text-[15px] leading-relaxed text-gray-800 sm:col-span-2">
+            <a
+              href="https://x.com/NicuChiciuc"
+              rel="noopener noreferrer"
+              target="_blank"
+              className={`inline-block ${inlineLinkClassName}`}
+            >
+              I&apos;m most active on X.
             </a>
-          </p>
+            <p>
+              Hiring or have a project in mind?{" "}
+              <a
+                href={`mailto:${contactEmail}`}
+                className={inlineLinkClassName}
+              >
+                {contactEmail}
+              </a>
+            </p>
+          </div>
           <nav
             aria-label="Social profiles"
             className="-mx-2 flex items-center gap-1 text-gray-600 sm:col-start-2 sm:row-start-1"
