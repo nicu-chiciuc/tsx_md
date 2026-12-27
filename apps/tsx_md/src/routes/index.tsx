@@ -11,6 +11,7 @@ import { MainNavigationMenu } from "@/my_components/mainNavMenu";
 
 const inlineLinkClassName =
   "text-gray-900 underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900";
+const contactEmail = "nicuchiciuc@gmail.com";
 
 function TrinketList({ items }: { items: readonly TrinketProject[] }) {
   return (
@@ -56,23 +57,24 @@ function IndexPage() {
 
         <section className="space-y-2.5 text-[15px] leading-relaxed text-gray-800">
           <p className="m-0">
-            Hi, my name is Nicu. I&apos;m building{" "}
+            Hi, I&apos;m Nicu. I&apos;m a software engineer interested in
+            developer tools, infrastructure and creative coding. I&apos;m
+            currently building{" "}
             <a
               href="https://samebase.com"
               rel="noopener noreferrer"
               target="_blank"
               className={inlineLinkClassName}
             >
-              samebase.com
+              Samebase
             </a>
-            , an opinionated way to use{" "}
-            <a
-              href="https://alchemy.run"
-              rel="noopener noreferrer"
-              target="_blank"
-              className={inlineLinkClassName}
-            >
-              Alchemy
+            .
+          </p>
+          <p className="m-0">
+            If you&apos;re hiring or have an interesting project you&apos;d like
+            me to work on, email me at{" "}
+            <a href={`mailto:${contactEmail}`} className={inlineLinkClassName}>
+              {contactEmail}
             </a>
             .
           </p>
