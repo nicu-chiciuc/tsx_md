@@ -9,9 +9,8 @@ import {
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectIcon } from "@/components/ProjectIcon";
 import {
-  APPS,
+  PROJECT_GROUPS,
   PRE_AI_TRINKETS,
-  TRINKETS,
   type TrinketProject,
 } from "@/lib/projects";
 import { GithubCorner } from "@/my_components/githubCorner/githubForkIcon";
@@ -123,48 +122,46 @@ function IndexPage() {
           </nav>
         </header>
 
-        <section className="mt-10">
-          <h2 className="m-0 mb-3.5 text-[13px] font-semibold tracking-[0.01em] text-gray-900">
-            Apps
-          </h2>
-          <ul className="m-0 flex list-none flex-col gap-4 p-0">
-            {APPS.map((app) => (
-              <li key={app.name} className="flex items-start gap-3">
-                <span className="mt-[3px] flex shrink-0 items-center">
-                  <ProjectIcon icon={app.icon} size={20} />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
-                    <a
-                      href={app.url}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      className={`font-semibold ${inlineLinkClassName}`}
-                    >
-                      {app.name}
-                    </a>
-                    <span className="text-[13px] text-gray-500">
-                      {app.host}
-                    </span>
+        {PROJECT_GROUPS.map(({ title, items }) => (
+          <section key={title} className="mt-9">
+            <h2 className="m-0 mb-3.5 text-[13px] font-semibold tracking-[0.01em] text-gray-900">
+              {title}
+            </h2>
+            <ul className="m-0 flex list-none flex-col gap-4 p-0">
+              {items.map((project) => (
+                <li key={project.name} className="flex items-start gap-3">
+                  <span className="mt-[3px] flex shrink-0 items-center">
+                    <ProjectIcon
+                      glyph={project.glyph}
+                      icon={project.icon}
+                      size={20}
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
+                      <a
+                        href={project.url}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        className={`font-semibold ${inlineLinkClassName}`}
+                      >
+                        {project.name}
+                      </a>
+                      {project.host && (
+                        <span className="text-[13px] text-gray-500">
+                          {project.host}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
+                      {project.description}
+                    </p>
                   </div>
-                  <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
-                    {app.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-10">
-          <h2 className="m-0 text-[13px] font-semibold tracking-[0.01em] text-gray-900">
-            Trinkets
-          </h2>
-          <p className="mt-1 mb-3.5 text-[13px] text-gray-500">
-            Small apps and experiments built recently with coding agents.
-          </p>
-          <TrinketList items={TRINKETS} />
-        </section>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
         <section className="mt-10">
           <h2 className="m-0 text-[13px] font-semibold tracking-[0.01em] text-gray-900">

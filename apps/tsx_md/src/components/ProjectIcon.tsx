@@ -9,6 +9,18 @@ interface ProjectIconProps {
 
 function GlyphMark({ glyph, size }: { glyph?: ProjectGlyph; size: number }) {
   switch (glyph) {
+    case "piano":
+      return (
+        <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#ff967e" />
+          <path
+            d="M10 27V17m10 10V10m10 17V13"
+            stroke="#090911"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
     case "hurt":
       return (
         <svg

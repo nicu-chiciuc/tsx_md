@@ -4,107 +4,127 @@ export type ProjectGlyph =
   | "gears"
   | "hurt"
   | "impossible"
+  | "piano"
   | "planable"
   | "spiro"
   | "triangles";
 
-export interface AppProject {
-  description: string;
-  host: string;
-  icon: string;
-  name: string;
-  url: string;
-}
-
-export interface TrinketProject {
+export interface Project {
   description: string;
   glyph?: ProjectGlyph;
+  host?: string;
   icon?: string;
   name: string;
   url: string;
+}
+
+export interface TrinketProject extends Project {
   year: number;
 }
 
-export const APPS: readonly AppProject[] = [
+export const PROJECT_GROUPS: readonly {
+  title: string;
+  items: readonly Project[];
+}[] = [
   {
-    description:
-      "Dashboard for Alchemy stacks across Convex and Cloudflare, with PR previews and an OpenID identity hub.",
-    host: "samebase.com",
-    icon: "https://samebase.com/favicon-32.png",
-    name: "Samebase",
-    url: "https://samebase.com",
+    title: "Tools",
+    items: [
+      {
+        description:
+          "Dashboard for Alchemy stacks across Convex and Cloudflare, with PR previews and an OpenID identity hub.",
+        host: "samebase.com",
+        icon: "https://samebase.com/favicon-32.png",
+        name: "Samebase",
+        url: "https://samebase.com",
+      },
+      {
+        description:
+          "Legislation of the Republic of Moldova (110k+ acts), with cross-links and fast search.",
+        host: "legix.md",
+        icon: "https://legix.md/favicon-32.png",
+        name: "Legix",
+        url: "https://legix.md",
+      },
+      {
+        description:
+          "Browser game testing, product reviews, and agent task comparisons.",
+        host: "scout.samebase.com",
+        icon: "https://scout.samebase.com/scout-mark.png",
+        name: "TrailScout",
+        url: "https://scout.samebase.com",
+      },
+    ],
   },
   {
-    description:
-      "Legislation of the Republic of Moldova (110k+ acts), with cross-links and fast search.",
-    host: "legix.md",
-    icon: "https://legix.md/favicon-32.png",
-    name: "Legix",
-    url: "https://legix.md",
+    title: "Experiments",
+    items: [
+      {
+        description:
+          "Open a MIDI file and watch the pianist use his toes for notes his hands can’t reach.",
+        glyph: "piano",
+        host: "piano.tsx.md",
+        name: "Piano Feet",
+        url: "https://piano.tsx.md/",
+      },
+      {
+        description:
+          "Movies, a singing voice and games on an Ableton Push 3 over WebUSB, with a 3D twin of the Push in the browser.",
+        host: "push.tsx.md",
+        icon: "https://push.tsx.md/favicon.svg",
+        name: "Push 3 Twin",
+        url: "https://push.tsx.md",
+      },
+      {
+        description: "An interactive 3D cover sung by a simulated vocal tract.",
+        glyph: "hurt",
+        name: "Hurt",
+        url: "https://hurt.tsx.md/",
+        host: "hurt.tsx.md",
+      },
+      {
+        description:
+          "Draw a shape, repeat it along each line to make a fractal, and share it with a link.",
+        host: "iterseg.tsx.md",
+        icon: "https://iterseg.tsx.md/favicon.svg",
+        name: "Iterseg",
+        url: "https://iterseg.tsx.md",
+      },
+      {
+        description:
+          "A shared Game of Life written in APL and running on a Durable Object.",
+        glyph: "apl",
+        name: "Built in APL",
+        url: "https://maybeapl.tsx.md",
+        host: "maybeapl.tsx.md",
+      },
+    ],
   },
   {
-    description:
-      "Chess variant inspired by Chess Plus where pieces can merge and split.",
-    host: "chessmerge.com",
-    icon: "https://chessmerge.com/bishop_horse.svg",
-    name: "ChessMerge",
-    url: "https://chessmerge.com",
-  },
-  {
-    description:
-      "A downhill marble racing game on Roblox where you steer your marble through wooden tracks.",
-    host: "tumblepine.com",
-    icon: "https://tumblepine.com/icon.png",
-    name: "Tumblepine",
-    url: "https://tumblepine.com",
-  },
-  {
-    description:
-      "Browser game testing, product reviews, and agent task comparisons.",
-    host: "scout.samebase.com",
-    icon: "https://scout.samebase.com/scout-mark.png",
-    name: "TrailScout",
-    url: "https://scout.samebase.com",
-  },
-  {
-    description:
-      "Movies, a singing voice and games on an Ableton Push 3 over WebUSB, with a 3D twin of the Push in the browser.",
-    host: "push.tsx.md",
-    icon: "https://push.tsx.md/favicon.svg",
-    name: "Push 3 Twin",
-    url: "https://push.tsx.md",
-  },
-  {
-    description:
-      "Draw a shape, repeat it along each line to make a fractal, and share it with a link.",
-    host: "iterseg.tsx.md",
-    icon: "https://iterseg.tsx.md/favicon.svg",
-    name: "Iterseg",
-    url: "https://iterseg.tsx.md",
-  },
-];
-
-export const TRINKETS: readonly TrinketProject[] = [
-  {
-    description: "interactive 3D cover sung by a simulated vocal tract",
-    glyph: "hurt",
-    name: "Hurt",
-    url: "https://hurt.tsx.md/",
-    year: 2026,
-  },
-  {
-    description: "shared Game of Life in APL on a Durable Object",
-    glyph: "apl",
-    name: "Built in APL",
-    url: "https://maybeapl.tsx.md",
-    year: 2026,
-  },
-  {
-    description: "wooden 3D two-player board game",
-    icon: "https://insightful-crow-151.eu-west-1.convex.site/favicon.svg",
-    name: "Score Four",
-    url: "https://insightful-crow-151.eu-west-1.convex.site",
-    year: 2026,
+    title: "Games",
+    items: [
+      {
+        description:
+          "Chess variant inspired by Chess Plus where pieces can merge and split.",
+        host: "chessmerge.com",
+        icon: "https://chessmerge.com/bishop_horse.svg",
+        name: "ChessMerge",
+        url: "https://chessmerge.com",
+      },
+      {
+        description:
+          "A downhill marble racing game on Roblox where you steer your marble through wooden tracks.",
+        host: "tumblepine.com",
+        icon: "https://tumblepine.com/icon.png",
+        name: "Tumblepine",
+        url: "https://tumblepine.com",
+      },
+      {
+        description: "A wooden 3D board game for two players.",
+        icon: "https://insightful-crow-151.eu-west-1.convex.site/favicon.svg",
+        name: "Score Four",
+        url: "https://insightful-crow-151.eu-west-1.convex.site",
+      },
+    ],
   },
 ];
 
