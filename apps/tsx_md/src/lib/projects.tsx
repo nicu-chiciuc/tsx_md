@@ -40,6 +40,26 @@ export const SELECTED_PROJECTS: readonly Project[] = [
     url: "https://samebase.com",
   },
   {
+    description: (
+      <>
+        Open-source OpenID Connect provider implementing the IETF{" "}
+        <a
+          href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900"
+        >
+          OAuth Client ID Metadata Document
+        </a>{" "}
+        draft. Add Google and GitHub sign-in without registering an OAuth app.
+      </>
+    ),
+    host: "login.samebase.com",
+    icon: "https://login.samebase.com/favicon.ico",
+    name: "Samebase Login",
+    url: "https://login.samebase.com",
+  },
+  {
     description:
       "Search over 110,000 Moldovan legal acts, compare versions of a law and follow 2.4 million links between documents.",
     host: "legix.md",
@@ -120,26 +140,6 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
 ];
 
 export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
-  {
-    description: (
-      <>
-        Open-source OpenID Connect provider implementing the IETF{" "}
-        <a
-          href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900"
-        >
-          OAuth Client ID Metadata Document
-        </a>{" "}
-        draft. Add Google and GitHub sign-in without registering an OAuth app.
-      </>
-    ),
-    host: "login.samebase.com",
-    icon: "https://login.samebase.com/favicon.ico",
-    name: "Samebase Login",
-    url: "https://login.samebase.com",
-  },
   {
     description:
       "A curated collection of voxel games, destructible worlds and physics simulations. Watch hundreds of demos from independent developers.",
