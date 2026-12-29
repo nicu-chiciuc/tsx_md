@@ -23,6 +23,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   );
 }
 
+const title = "Nicu Chiciuc — Software Engineer";
+const description =
+  "Nicu Chiciuc’s engineering portfolio, open source contributions and writing. Explore developer tools, interactive 3D experiments and games.";
+
 export const Route = createRootRoute({
   shellComponent: RootDocument,
   head: () => ({
@@ -32,14 +36,11 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      {
-        title: "Typescript-oriented blog of Nicu Chiciuc",
-      },
-      {
-        name: "description",
-        content:
-          "Contains articles and tools related to TypeScript, JSX, and Markdown.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   notFoundComponent: NotFoundPage,

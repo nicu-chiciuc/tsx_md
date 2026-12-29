@@ -2,15 +2,18 @@ import {
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandYoutube,
-  IconBrandInstagram,
-  IconBrandTiktok,
 } from "@tabler/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { ProjectIcon } from "@/components/ProjectIcon";
 import {
-  PROJECT_GROUPS,
-  PRE_AI_TRINKETS,
-  type TrinketProject,
+  TOOLS,
+  CONTRIBUTIONS,
+  EXPERIMENTS,
+  GAMES,
+  EARLIER_WORK,
+  type DatedProject,
+  type Project,
 } from "@/lib/projects";
 import { GithubCorner } from "@/my_components/githubCorner/githubForkIcon";
 import { MainNavigationMenu } from "@/my_components/mainNavMenu";
@@ -30,24 +33,65 @@ const socialProfiles = [
     href: "https://www.linkedin.com/in/chiciuc/",
     Icon: IconBrandLinkedin,
   },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/@Nicu-Chiciuc",
-    Icon: IconBrandYoutube,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/nicu.chiciuc/",
-    Icon: IconBrandInstagram,
-  },
-  {
-    label: "TikTok",
-    href: "https://www.tiktok.com/@nicu_tsx",
-    Icon: IconBrandTiktok,
-  },
 ];
 
-function TrinketList({ items }: { items: readonly TrinketProject[] }) {
+function Section({
+  title,
+  link,
+  children,
+}: {
+  title: string;
+  link?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className="mt-9">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <h2 className="m-0 text-[13px] font-semibold tracking-[0.01em] text-gray-900">
+          {title}
+        </h2>
+        {link}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function ProjectList({ items }: { items: readonly Project[] }) {
+  return (
+    <ul className="m-0 flex list-none flex-col gap-4 p-0">
+      {items.map((project) => (
+        <li key={project.name} className="flex items-start gap-3">
+          <span className="mt-[3px] flex shrink-0 items-center">
+            <ProjectIcon glyph={project.glyph} icon={project.icon} size={20} />
+          </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
+              <a
+                href={project.url}
+                rel="noopener noreferrer"
+                target="_blank"
+                className={`font-semibold ${inlineLinkClassName}`}
+              >
+                {project.name}
+              </a>
+              {project.host && (
+                <span className="text-[13px] text-gray-500">
+                  {project.host}
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
+              {project.description}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DatedProjectList({ items }: { items: readonly DatedProject[] }) {
   return (
     <ul className="m-0 flex list-none flex-col gap-2 p-0">
       {items.map((item) => (
@@ -68,7 +112,7 @@ function TrinketList({ items }: { items: readonly TrinketProject[] }) {
               >
                 {item.name}
               </a>
-              <span className="text-gray-500">: {item.description}</span>
+              <span className="text-gray-500"> — {item.description}</span>
             </span>
           </div>
           <span className="shrink-0 pt-[1px] text-[13px] tabular-nums text-gray-400">
@@ -87,14 +131,14 @@ function IndexPage() {
       <MainNavigationMenu />
 
       <main className="mx-auto w-full max-w-[600px] flex-1 px-5 pt-8 pb-16">
-        <header className="grid items-center gap-y-3 sm:grid-cols-[1fr_auto]">
+        <header className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
             <h1 className="text-xl font-semibold tracking-tight text-gray-950">
               Nicu Chiciuc
             </h1>
             <span className="text-sm text-gray-500">Software engineer</span>
           </div>
-          <div className="space-y-1 text-[15px] leading-relaxed text-gray-800 sm:col-span-2">
+          <div className="col-span-2 space-y-1 text-[15px] leading-relaxed text-gray-800">
             <a
               href="https://x.com/NicuChiciuc"
               rel="noopener noreferrer"
@@ -115,7 +159,7 @@ function IndexPage() {
           </div>
           <nav
             aria-label="Social profiles"
-            className="-mx-2 flex items-center gap-1 text-gray-600 sm:col-start-2 sm:row-start-1"
+            className="-mx-2 col-start-2 row-start-1 flex items-center gap-1 text-gray-600"
           >
             {socialProfiles.map(({ label, href, Icon }) => (
               <a
@@ -133,56 +177,34 @@ function IndexPage() {
           </nav>
         </header>
 
-        {PROJECT_GROUPS.map(({ title, items }) => (
-          <section key={title} className="mt-9">
-            <h2 className="m-0 mb-3.5 text-[13px] font-semibold tracking-[0.01em] text-gray-900">
-              {title}
-            </h2>
-            <ul className="m-0 flex list-none flex-col gap-4 p-0">
-              {items.map((project) => (
-                <li key={project.name} className="flex items-start gap-3">
-                  <span className="mt-[3px] flex shrink-0 items-center">
-                    <ProjectIcon
-                      glyph={project.glyph}
-                      icon={project.icon}
-                      size={20}
-                    />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
-                      <a
-                        href={project.url}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                        className={`font-semibold ${inlineLinkClassName}`}
-                      >
-                        {project.name}
-                      </a>
-                      {project.host && (
-                        <span className="text-[13px] text-gray-500">
-                          {project.host}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
-                      {project.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        <section className="mt-10">
-          <h2 className="m-0 text-[13px] font-semibold tracking-[0.01em] text-gray-900">
-            Pre-AI trinkets
-          </h2>
-          <p className="mt-1 mb-3.5 text-[13px] text-gray-500">
-            Small things I wrote by hand before AI.
-          </p>
-          <TrinketList items={PRE_AI_TRINKETS} />
-        </section>
+        <Section title="Tools">
+          <ProjectList items={TOOLS} />
+        </Section>
+        <Section title="Selected open source contributions">
+          <DatedProjectList items={CONTRIBUTIONS} />
+        </Section>
+        <Section
+          title="Experiments"
+          link={
+            <a
+              href="https://www.youtube.com/@Nicu-Chiciuc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[13px] text-gray-600 hover:text-gray-900 hover:underline underline-offset-[3px]"
+            >
+              <IconBrandYoutube aria-hidden="true" size={17} stroke={1.8} />
+              Demos on YouTube
+            </a>
+          }
+        >
+          <ProjectList items={EXPERIMENTS} />
+        </Section>
+        <Section title="Games">
+          <ProjectList items={GAMES} />
+        </Section>
+        <Section title="Earlier work">
+          <DatedProjectList items={EARLIER_WORK} />
+        </Section>
       </main>
     </div>
   );

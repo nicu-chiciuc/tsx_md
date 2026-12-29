@@ -1,3 +1,4 @@
+import { IconGitPullRequest } from "@tabler/icons-react";
 import { useState } from "react";
 import type { ProjectGlyph } from "@/lib/projects";
 
@@ -9,6 +10,8 @@ interface ProjectIconProps {
 
 function GlyphMark({ glyph, size }: { glyph?: ProjectGlyph; size: number }) {
   switch (glyph) {
+    case "pull-request":
+      return <IconGitPullRequest aria-hidden="true" size={size} stroke={1.7} />;
     case "piano":
       return (
         <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
