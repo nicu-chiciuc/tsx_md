@@ -18,6 +18,7 @@ export interface Project {
   host?: string;
   icon?: string;
   name: string;
+  resource?: { label: string; url: string };
   url: string;
 }
 
@@ -25,50 +26,57 @@ export interface DatedProject extends Project {
   year: number;
 }
 
-export const TOOLS: readonly Project[] = [
+export const SELECTED_PROJECTS: readonly Project[] = [
   {
     description:
-      "See which commit is live and open pull request previews for your Alchemy stacks.",
+      "I built a dashboard for the 15 apps I moved to Alchemy. It shows which commit is live for each app and links to pull request previews.",
     host: "samebase.com",
     icon: "https://samebase.com/favicon-32.png",
     name: "Samebase",
+    resource: {
+      label: "Source code",
+      url: "https://github.com/samebase/samebase",
+    },
     url: "https://samebase.com",
   },
   {
-    description: (
-      <>
-        Open-source OpenID Connect provider implementing the IETF{" "}
-        <a
-          href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900"
-        >
-          OAuth Client ID Metadata Document
-        </a>{" "}
-        draft. Add Google and GitHub sign-in without registering an OAuth app.
-      </>
-    ),
-    host: "login.samebase.com",
-    icon: "https://login.samebase.com/favicon.ico",
-    name: "Samebase Login",
-    url: "https://login.samebase.com",
-  },
-  {
     description:
-      "Legislation of the Republic of Moldova (110k+ acts), with cross-links and fast search.",
+      "Search over 110,000 Moldovan legal acts, compare versions of a law and follow 2.4 million links between documents.",
     host: "legix.md",
     icon: "https://legix.md/favicon-32.png",
     name: "Legix",
+    resource: {
+      label: "Raw data",
+      url: "https://github.com/nicu-chiciuc/raw-legis-md",
+    },
     url: "https://legix.md",
   },
+];
+
+export const EXPERIENCE = [
   {
-    description:
-      "Browser game testing, product reviews, and agent task comparisons.",
-    host: "scout.samebase.com",
-    icon: "https://scout.samebase.com/scout-mark.png",
-    name: "TrailScout",
-    url: "https://scout.samebase.com",
+    company: "ClassDojo",
+    years: "2024–2025",
+    summary:
+      "I worked on signup across web, iOS and Android so parents and kids could join without a school invitation.",
+  },
+  {
+    company: "Robolex",
+    years: "2023–2024",
+    summary:
+      "I co-founded Robolex and built the workflow that turned scanned invoices into draft legal claims.",
+  },
+  {
+    company: "Gorgias",
+    years: "2021–2023",
+    summary:
+      "I worked on the live chat widget for Shopify stores and built article navigation for the Help Center.",
+  },
+  {
+    company: "Planable",
+    years: "2018–2021",
+    summary:
+      "I built an Instagram Stories editor that showed edits while videos were still uploading. I also led the move to TypeScript and mentored three engineers.",
   },
 ];
 
@@ -111,7 +119,35 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
   },
 ];
 
-export const EXPERIMENTS: readonly Project[] = [
+export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
+  {
+    description: (
+      <>
+        Open-source OpenID Connect provider implementing the IETF{" "}
+        <a
+          href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900"
+        >
+          OAuth Client ID Metadata Document
+        </a>{" "}
+        draft. Add Google and GitHub sign-in without registering an OAuth app.
+      </>
+    ),
+    host: "login.samebase.com",
+    icon: "https://login.samebase.com/favicon.ico",
+    name: "Samebase Login",
+    url: "https://login.samebase.com",
+  },
+  {
+    description:
+      "AI agents that test websites in real browsers. Inspect their actions, screenshots and session replays.",
+    host: "scout.samebase.com",
+    icon: "https://scout.samebase.com/scout-mark.png",
+    name: "TrailScout",
+    url: "https://scout.samebase.com",
+  },
   {
     description:
       "A real-time 3D MIDI visualizer that plans finger and toe movements using dynamic programming and inverse kinematics.",
@@ -151,9 +187,6 @@ export const EXPERIMENTS: readonly Project[] = [
     url: "https://maybeapl.tsx.md",
     host: "maybeapl.tsx.md",
   },
-];
-
-export const GAMES: readonly Project[] = [
   {
     description:
       "Chess variant inspired by Chess Plus where pieces can merge and split.",

@@ -7,10 +7,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ProjectIcon } from "@/components/ProjectIcon";
 import {
-  TOOLS,
+  SELECTED_PROJECTS,
+  EXPERIENCE,
   CONTRIBUTIONS,
-  EXPERIMENTS,
-  GAMES,
+  TOOLS_AND_EXPERIMENTS,
   EARLIER_WORK,
   type DatedProject,
   type Project,
@@ -57,21 +57,31 @@ function Section({
   );
 }
 
-function ProjectList({ items }: { items: readonly Project[] }) {
+function ProjectList({
+  items,
+  featured = false,
+}: {
+  items: readonly Project[];
+  featured?: boolean;
+}) {
   return (
     <ul className="m-0 flex list-none flex-col gap-4 p-0">
       {items.map((project) => (
         <li key={project.name} className="flex items-start gap-3">
           <span className="mt-[3px] flex shrink-0 items-center">
-            <ProjectIcon glyph={project.glyph} icon={project.icon} size={20} />
+            <ProjectIcon
+              glyph={project.glyph}
+              icon={project.icon}
+              size={featured ? 24 : 20}
+            />
           </span>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2">
               <a
                 href={project.url}
                 rel="noopener noreferrer"
                 target="_blank"
-                className={`font-semibold ${inlineLinkClassName}`}
+                className={`font-semibold ${featured ? "text-[17px]" : "text-[15px]"} ${inlineLinkClassName}`}
               >
                 {project.name}
               </a>
@@ -79,6 +89,17 @@ function ProjectList({ items }: { items: readonly Project[] }) {
                 <span className="text-[13px] text-gray-500">
                   {project.host}
                 </span>
+              )}
+              {project.resource && (
+                <a
+                  href={project.resource.url}
+                  aria-label={`${project.name} ${project.resource.label.toLowerCase()}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-auto text-[13px] text-gray-600 underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900"
+                >
+                  {project.resource.label}
+                </a>
               )}
             </div>
             <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
@@ -177,14 +198,33 @@ function IndexPage() {
           </nav>
         </header>
 
-        <Section title="Tools">
-          <ProjectList items={TOOLS} />
+        <Section title="Selected projects">
+          <ProjectList items={SELECTED_PROJECTS} featured />
         </Section>
-        <Section title="Selected open source contributions">
+        <Section title="Professional experience">
+          <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+            {EXPERIENCE.map(({ company, years, summary }) => (
+              <li key={company}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-[15px] font-semibold text-gray-900">
+                    {company}
+                  </h3>
+                  <span className="text-[13px] tabular-nums text-gray-500">
+                    {years}
+                  </span>
+                </div>
+                <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
+                  {summary}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+        <Section title="Open source">
           <DatedProjectList items={CONTRIBUTIONS} />
         </Section>
         <Section
-          title="Experiments"
+          title="Tools and experiments"
           link={
             <a
               href="https://www.youtube.com/@Nicu-Chiciuc"
@@ -197,13 +237,14 @@ function IndexPage() {
             </a>
           }
         >
-          <ProjectList items={EXPERIMENTS} />
-        </Section>
-        <Section title="Games">
-          <ProjectList items={GAMES} />
+          <ProjectList items={TOOLS_AND_EXPERIMENTS} />
         </Section>
         <Section title="Earlier work">
           <DatedProjectList items={EARLIER_WORK} />
+          <p className="mt-5 text-[14px] leading-snug text-gray-600">
+            In 2011, I represented Moldova at the International Olympiad in
+            Informatics.
+          </p>
         </Section>
       </main>
     </div>
