@@ -142,6 +142,14 @@ export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
   },
   {
     description:
+      "A curated collection of voxel games, destructible worlds and physics simulations. Watch hundreds of demos from independent developers.",
+    host: "voxel.tsx.md",
+    icon: "https://voxel.tsx.md/cube.svg",
+    name: "Voxel Builders",
+    url: "https://voxel.tsx.md/",
+  },
+  {
+    description:
       "AI agents that test websites in real browsers. Inspect their actions, screenshots and session replays.",
     host: "scout.samebase.com",
     icon: "https://scout.samebase.com/scout-mark.png",
