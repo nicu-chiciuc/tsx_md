@@ -10,7 +10,7 @@ import { ProjectIcon } from "@/components/ProjectIcon";
 import {
   SELECTED_PROJECTS,
   EXPERIENCE,
-  EARLIER_ROLES,
+  EARLIER_EXPERIENCE,
   CONTRIBUTIONS,
   TOOLS_AND_EXPERIMENTS,
   EARLIER_WORK,
@@ -150,15 +150,13 @@ function DatedProjectList({ items }: { items: readonly DatedProject[] }) {
   );
 }
 
-function RoleList({ roles }: { roles: typeof EXPERIENCE }) {
+function ExperienceList({ items }: { items: typeof EXPERIENCE }) {
   return (
     <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-      {roles.map(({ company, years, summary }) => (
-        <li key={company}>
+      {items.map(({ title, years, summary }) => (
+        <li key={title}>
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-[15px] font-semibold text-gray-900">
-              {company}
-            </h3>
+            <h3 className="text-[15px] font-semibold text-gray-900">{title}</h3>
             <span className="shrink-0 text-[13px] tabular-nums text-gray-500">
               {years}
             </span>
@@ -244,22 +242,22 @@ function IndexPage() {
             </a>
           }
         >
-          <RoleList roles={EXPERIENCE} />
+          <ExperienceList items={EXPERIENCE} />
           <details className="group mt-1.5">
             <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-gray-600 hover:text-gray-900 [&::-webkit-details-marker]:hidden">
-              <span className="inline-flex items-center gap-1 text-[14px] font-medium">
-                Earlier roles
+              <span className="inline-flex items-center gap-1 text-[14px] font-medium max-[360px]:text-[13px]">
+                Earlier roles &amp; Olympiads
                 <IconChevronDown
                   aria-hidden="true"
                   size={15}
                   className="group-open:rotate-180"
                 />
               </span>
-              <span className="text-[13px] tabular-nums text-gray-500">
-                2013–2018
+              <span className="shrink-0 text-[13px] tabular-nums text-gray-500">
+                2011–2018
               </span>
             </summary>
-            <RoleList roles={EARLIER_ROLES} />
+            <ExperienceList items={EARLIER_EXPERIENCE} />
           </details>
         </Section>
         <Section title="Open source">
@@ -283,10 +281,6 @@ function IndexPage() {
         </Section>
         <Section title="Earlier work">
           <DatedProjectList items={EARLIER_WORK} />
-          <p className="mt-5 text-[14px] leading-snug text-gray-600">
-            In 2011, I represented Moldova at the International Olympiad in
-            Informatics.
-          </p>
         </Section>
       </main>
     </div>

@@ -75,53 +75,59 @@ export const SELECTED_PROJECTS: readonly Project[] = [
 
 export const EXPERIENCE = [
   {
-    company: "ClassDojo",
+    title: "ClassDojo",
     years: "2024–2025",
     summary:
       "I worked on signup across web, iOS and Android so parents and kids could join without a school invitation.",
   },
   {
-    company: "Robolex",
+    title: "Robolex",
     years: "2023–2024",
     summary:
       "I co-founded Robolex and built the workflow that turned scanned invoices into draft legal claims.",
   },
   {
-    company: "Gorgias",
+    title: "Gorgias",
     years: "2021–2023",
     summary:
       "I worked on the live chat widget for Shopify stores and built article navigation for the Help Center.",
   },
   {
-    company: "Planable",
+    title: "Planable",
     years: "2018–2021",
     summary:
       "I built an Instagram Stories editor that showed edits while videos were still uploading. I also led the move to TypeScript and mentored three engineers.",
   },
 ];
 
-export const EARLIER_ROLES = [
+export const EARLIER_EXPERIENCE = [
   {
-    company: "Stefanini",
+    title: "Stefanini",
     years: "2017–2018",
     summary:
       "I built Angular interfaces and D3 visualizations for a .NET system that handled refinancing.",
   },
   {
-    company: "Spark Research Labs",
+    title: "Spark Research Labs",
     years: "2016",
     summary:
       "I was the main frontend developer, working with AngularJS and D3.",
   },
   {
-    company: "Bully! Entertainment",
+    title: "Bully! Entertainment",
     years: "2015",
     summary: "I worked on virtual reality projects during a summer internship.",
   },
   {
-    company: "National Center of Space Technologies",
+    title: "National Center of Space Technologies",
     years: "2013–2014",
     summary: "I visualized data from sensors connected to an Arduino.",
+  },
+  {
+    title: "Informatics Olympiads",
+    years: "2011–2013",
+    summary:
+      "In 2011, I represented Moldova at the International Olympiad in Informatics and won silver at the Junior Balkan Olympiad. I took first place at Moldova’s national Olympiad in 2011 and 2013.",
   },
 ];
 
