@@ -100,6 +100,31 @@ export const EXPERIENCE = [
   },
 ];
 
+export const EARLIER_ROLES = [
+  {
+    company: "Stefanini",
+    years: "2017–2018",
+    summary:
+      "I built Angular interfaces and D3 visualizations for a .NET system that handled refinancing.",
+  },
+  {
+    company: "Spark Research Labs",
+    years: "2016",
+    summary:
+      "I was the main frontend developer, working with AngularJS and D3.",
+  },
+  {
+    company: "Bully! Entertainment",
+    years: "2015",
+    summary: "I worked on virtual reality projects during a summer internship.",
+  },
+  {
+    company: "National Center of Space Technologies",
+    years: "2013–2014",
+    summary: "I visualized data from sensors connected to an Arduino.",
+  },
+];
+
 export const CONTRIBUTIONS: readonly DatedProject[] = [
   {
     glyph: "pull-request",

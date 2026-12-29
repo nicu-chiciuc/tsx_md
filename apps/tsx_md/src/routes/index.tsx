@@ -2,6 +2,7 @@ import {
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandYoutube,
+  IconChevronDown,
 } from "@tabler/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -9,6 +10,7 @@ import { ProjectIcon } from "@/components/ProjectIcon";
 import {
   SELECTED_PROJECTS,
   EXPERIENCE,
+  EARLIER_ROLES,
   CONTRIBUTIONS,
   TOOLS_AND_EXPERIMENTS,
   EARLIER_WORK,
@@ -20,6 +22,9 @@ import { MainNavigationMenu } from "@/my_components/mainNavMenu";
 
 const inlineLinkClassName =
   "text-gray-900 underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900";
+const sectionLinkClassName =
+  "inline-flex items-center gap-1.5 text-[13px] text-gray-600 hover:text-gray-900 hover:underline underline-offset-[3px]";
+const linkedinUrl = "https://www.linkedin.com/in/chiciuc/";
 const contactEmail = "nicuchiciuc@gmail.com";
 
 const socialProfiles = [
@@ -30,7 +35,7 @@ const socialProfiles = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/chiciuc/",
+    href: linkedinUrl,
     Icon: IconBrandLinkedin,
   },
 ];
@@ -145,6 +150,28 @@ function DatedProjectList({ items }: { items: readonly DatedProject[] }) {
   );
 }
 
+function RoleList({ roles }: { roles: typeof EXPERIENCE }) {
+  return (
+    <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+      {roles.map(({ company, years, summary }) => (
+        <li key={company}>
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="text-[15px] font-semibold text-gray-900">
+              {company}
+            </h3>
+            <span className="shrink-0 text-[13px] tabular-nums text-gray-500">
+              {years}
+            </span>
+          </div>
+          <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
+            {summary}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function IndexPage() {
   return (
     <div className="relative flex flex-1 flex-col bg-white">
@@ -201,24 +228,39 @@ function IndexPage() {
         <Section title="Selected projects">
           <ProjectList items={SELECTED_PROJECTS} featured />
         </Section>
-        <Section title="Professional experience">
-          <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-            {EXPERIENCE.map(({ company, years, summary }) => (
-              <li key={company}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-[15px] font-semibold text-gray-900">
-                    {company}
-                  </h3>
-                  <span className="text-[13px] tabular-nums text-gray-500">
-                    {years}
-                  </span>
-                </div>
-                <p className="mt-0.5 mb-0 text-[14px] leading-snug text-gray-600">
-                  {summary}
-                </p>
-              </li>
-            ))}
-          </ul>
+        <Section
+          title="Professional experience"
+          link={
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={sectionLinkClassName}
+            >
+              <IconBrandLinkedin aria-hidden="true" size={17} stroke={1.8} />
+              <span>
+                <span className="max-[360px]:hidden">More on </span>LinkedIn
+              </span>
+            </a>
+          }
+        >
+          <RoleList roles={EXPERIENCE} />
+          <details className="group mt-1.5">
+            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-gray-600 hover:text-gray-900 [&::-webkit-details-marker]:hidden">
+              <span className="inline-flex items-center gap-1 text-[14px] font-medium">
+                Earlier roles
+                <IconChevronDown
+                  aria-hidden="true"
+                  size={15}
+                  className="group-open:rotate-180"
+                />
+              </span>
+              <span className="text-[13px] tabular-nums text-gray-500">
+                2013–2018
+              </span>
+            </summary>
+            <RoleList roles={EARLIER_ROLES} />
+          </details>
         </Section>
         <Section title="Open source">
           <DatedProjectList items={CONTRIBUTIONS} />
@@ -230,7 +272,7 @@ function IndexPage() {
               href="https://www.youtube.com/@Nicu-Chiciuc"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[13px] text-gray-600 hover:text-gray-900 hover:underline underline-offset-[3px]"
+              className={sectionLinkClassName}
             >
               <IconBrandYoutube aria-hidden="true" size={17} stroke={1.8} />
               Demos on YouTube
