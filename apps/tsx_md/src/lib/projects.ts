@@ -31,11 +31,19 @@ export const PROJECT_GROUPS: readonly {
     items: [
       {
         description:
-          "Dashboard for Alchemy stacks across Convex and Cloudflare, with PR previews and an OpenID identity hub.",
+          "See which commit is live and open pull request previews for your Alchemy stacks.",
         host: "samebase.com",
         icon: "https://samebase.com/favicon-32.png",
         name: "Samebase",
         url: "https://samebase.com",
+      },
+      {
+        description:
+          "Add Google and GitHub sign-in without creating an OAuth app or managing client secrets.",
+        host: "login.samebase.com",
+        icon: "https://login.samebase.com/favicon.ico",
+        name: "Samebase Login",
+        url: "https://login.samebase.com",
       },
       {
         description:
