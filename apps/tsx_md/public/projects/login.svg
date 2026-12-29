@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140">
+  <defs>
+    <path id="key" fill-rule="evenodd" d="M-59-15h9v-9h29v9h9v8h70v25H46V7H34v8H23V7h-35v8h-9v9h-29v-9h-9zm17 8V7h14V-7z"/>
+  </defs>
+  <use href="#key" transform="matrix(.94 -.53 .94 .53 80 84)" fill="#f6deaa"/>
+  <g transform="translate(80 61)">
+    <g transform="matrix(.94 -.53 .94 .53 0 0)">
+      <use href="#key" y="10" x="-10" fill="#b55812"/>
+      <path fill="#dd7b0c" d="M-59-15v30h9v9l-10 10v-9h-9V-5zM-21 24v-9l-10 10v9zM-12 15V7l-10 10v8zM-28 7V-7l-10 10v14zM23 7v8L13 25v-8zM46 7v11L36 28V17z"/>
+      <path fill="#a54912" d="M-59 15h9l-10 10h-9zM-50 24h29l-10 10h-29zM-21 15h9l-10 10h-9zM-12 7h35L13 17h-35zM34 7h12L36 17H24zM23 15h11L24 25H13zM46 18h12L48 28H36zM-42-7h14L-38 3h-14z"/>
+      <use href="#key" fill="#ffcb52" stroke="#ffdc86" stroke-width="1"/>
+      <path d="M-4-2h53" stroke="#e7951a" stroke-width="3"/>
+      <path d="M-4 0h53" stroke="#ffe7a7" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

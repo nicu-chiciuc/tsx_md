@@ -1,3 +1,8 @@
+import {
+  IconBrandGithub,
+  IconDatabase,
+  IconFileText,
+} from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 export type ProjectGlyph =
@@ -15,10 +20,8 @@ export type ProjectGlyph =
 export interface Project {
   description: ReactNode;
   glyph?: ProjectGlyph;
-  host?: string;
   icon?: string;
   name: string;
-  resource?: { label: string; url: string };
   url: string;
 }
 
@@ -26,50 +29,46 @@ export interface DatedProject extends Project {
   year: number;
 }
 
-export const SELECTED_PROJECTS: readonly Project[] = [
+export const SELECTED_PROJECTS = [
   {
-    description:
-      "I built a dashboard for the 15 apps I moved to Alchemy. It shows which commit is live for each app and links to pull request previews.",
-    host: "samebase.com",
-    icon: "https://samebase.com/favicon-32.png",
     name: "Samebase",
+    url: "https://samebase.com",
+    artwork: "/projects/samebase.svg",
+    background: "bg-[#eaf3ff] text-[#3672ba]",
+    description:
+      "I built a dashboard to track live commits and pull request previews across my 15 Alchemy apps.",
     resource: {
       label: "Source code",
+      icon: IconBrandGithub,
       url: "https://github.com/samebase/samebase",
     },
-    url: "https://samebase.com",
   },
   {
-    description: (
-      <>
-        Open-source OpenID Connect provider implementing the IETF{" "}
-        <a
-          href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-gray-300 underline-offset-[3px] hover:decoration-gray-900"
-        >
-          OAuth Client ID Metadata Document
-        </a>{" "}
-        draft. Add Google and GitHub sign-in without registering an OAuth app.
-      </>
-    ),
-    host: "login.samebase.com",
-    icon: "https://login.samebase.com/favicon.ico",
     name: "Samebase Login",
     url: "https://login.samebase.com",
+    artwork: "/projects/login.svg",
+    background: "bg-[#fff5df] text-[#bc7923]",
+    description:
+      "An open-source OpenID Connect provider. Add Google and GitHub sign-in without registering an OAuth app.",
+    resource: {
+      label: "IETF metadata draft",
+      icon: IconFileText,
+      title: "IETF draft — OAuth Client ID Metadata Document",
+      url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/",
+    },
   },
   {
-    description:
-      "Search over 110,000 Moldovan legal acts, compare versions of a law and follow 2.4 million links between documents.",
-    host: "legix.md",
-    icon: "https://legix.md/favicon-32.png",
     name: "Legix",
+    url: "https://legix.md",
+    artwork: "/projects/legix.svg",
+    background: "bg-[#e2f5f0] text-[#207a6c]",
+    description:
+      "Search 110,000+ Moldovan legal acts, compare versions and follow 2.4 million cross-references.",
     resource: {
       label: "Raw data",
+      icon: IconDatabase,
       url: "https://github.com/nicu-chiciuc/raw-legis-md",
     },
-    url: "https://legix.md",
   },
 ];
 
@@ -78,25 +77,25 @@ export const EXPERIENCE = [
     title: "ClassDojo",
     years: "2024–2025",
     summary:
-      "I worked on signup across web, iOS and Android so parents and kids could join without a school invitation.",
+      "Helped families join without a school invitation on web, iOS and Android.",
   },
   {
     title: "Robolex",
     years: "2023–2024",
     summary:
-      "I co-founded Robolex and built the workflow that turned scanned invoices into draft legal claims.",
+      "Co-founded Robolex and built a tool to turn invoice scans into draft legal claims.",
   },
   {
     title: "Gorgias",
     years: "2021–2023",
     summary:
-      "I worked on the live chat widget for Shopify stores and built article navigation for the Help Center.",
+      "Worked on live chat for Shopify stores and built Help Center navigation.",
   },
   {
     title: "Planable",
     years: "2018–2021",
     summary:
-      "I built an Instagram Stories editor that showed edits while videos were still uploading. I also led the move to TypeScript and mentored three engineers.",
+      "Built the Instagram Stories editor, led the move to TypeScript and mentored three engineers.",
   },
 ];
 
@@ -135,14 +134,14 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
   {
     glyph: "pull-request",
     name: "Alchemy #4244",
-    description: "deploy Convex apps without the Convex CLI",
+    description: "Deploy Convex apps without the Convex CLI",
     url: "https://github.com/alchemy-run/alchemy/pull/4244",
     year: 2026,
   },
   {
     glyph: "pull-request",
     name: "Distilled #2599",
-    description: "the Convex deployment API used by Alchemy",
+    description: "Convex deployment API for Alchemy",
     url: "https://github.com/alchemy-run/distilled/pull/2599",
     year: 2026,
   },
@@ -151,7 +150,7 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
     name: "Darklang #4840",
     description: (
       <>
-        tuple destructuring in <code>let</code> bindings
+        Tuple destructuring in <code>let</code> bindings
       </>
     ),
     url: "https://github.com/darklang/dark/pull/4840",
@@ -162,7 +161,7 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
     name: "p5.js #138",
     description: (
       <>
-        repeatable random sequences with <code>randomSeed()</code>
+        Repeatable random sequences with <code>randomSeed()</code>
       </>
     ),
     url: "https://github.com/processing/p5.js/pull/138",
@@ -172,33 +171,26 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
 
 export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
   {
-    description:
-      "A curated collection of voxel games, destructible worlds and physics simulations. Watch hundreds of demos from independent developers.",
-    host: "voxel.tsx.md",
+    description: "A collection of voxel games and physics demos.",
     icon: "https://voxel.tsx.md/cube.svg",
     name: "Voxel Builders",
     url: "https://voxel.tsx.md/",
   },
   {
-    description:
-      "AI agents that test websites in real browsers. Inspect their actions, screenshots and session replays.",
-    host: "scout.samebase.com",
+    description: "Watch AI agents test websites in real browsers.",
     icon: "https://scout.samebase.com/scout-mark.png",
     name: "TrailScout",
     url: "https://scout.samebase.com",
   },
   {
     description:
-      "A real-time 3D MIDI visualizer that plans finger and toe movements using dynamic programming and inverse kinematics.",
+      "A 3D pianist that uses inverse kinematics to play MIDI with fingers and toes.",
     glyph: "piano",
-    host: "piano.tsx.md",
     name: "Piano Feet",
     url: "https://piano.tsx.md/",
   },
   {
-    description:
-      "Movies, a singing voice and games on an Ableton Push 3 over WebUSB, with a 3D twin of the Push in the browser.",
-    host: "push.tsx.md",
+    description: "A 3D twin of the Ableton Push 3, connected via WebUSB.",
     icon: "https://push.tsx.md/favicon.svg",
     name: "Push 3 Twin",
     url: "https://push.tsx.md",
@@ -208,42 +200,33 @@ export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
     glyph: "hurt",
     name: "Hurt",
     url: "https://hurt.tsx.md/",
-    host: "hurt.tsx.md",
   },
   {
-    description:
-      "Draw a shape, repeat it along each line to make a fractal, and share it with a link.",
-    host: "iterseg.tsx.md",
+    description: "Draw a shape and turn it into a fractal in 2D or 3D.",
     icon: "https://iterseg.tsx.md/favicon.svg",
     name: "Iterseg",
     url: "https://iterseg.tsx.md",
   },
   {
-    description:
-      "A shared Game of Life written in APL and running on a Durable Object.",
+    description: "A shared Game of Life in APL on a Durable Object.",
     glyph: "apl",
     name: "Built in APL",
     url: "https://maybeapl.tsx.md",
-    host: "maybeapl.tsx.md",
   },
   {
-    description:
-      "Chess variant inspired by Chess Plus where pieces can merge and split.",
-    host: "chessmerge.com",
+    description: "Chess with pieces that can merge and split.",
     icon: "https://chessmerge.com/bishop_horse.svg",
     name: "ChessMerge",
     url: "https://chessmerge.com",
   },
   {
-    description:
-      "A downhill marble racing game on Roblox where you steer your marble through wooden tracks.",
-    host: "tumblepine.com",
+    description: "Race marbles down wooden tracks in Roblox.",
     icon: "https://tumblepine.com/icon.png",
     name: "Tumblepine",
     url: "https://tumblepine.com",
   },
   {
-    description: "A wooden 3D board game for two players.",
+    description: "Four in a row on a 3D wooden board.",
     icon: "https://insightful-crow-151.eu-west-1.convex.site/favicon.svg",
     name: "Score Four",
     url: "https://insightful-crow-151.eu-west-1.convex.site",
@@ -252,42 +235,42 @@ export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
 
 export const EARLIER_WORK: readonly DatedProject[] = [
   {
-    description: "interactive SVG geometry study",
+    description: "Interactive SVG geometry study",
     glyph: "planable",
     name: "Planable Logo",
     url: "https://planable-logo.pfp.workers.dev",
     year: 2019,
   },
   {
-    description: "recursive circle canvas, 4 static files",
+    description: "Recursive circles drawn on canvas",
     glyph: "circles",
     name: "Fractal Circles",
     url: "https://fractal-circles.pfp.workers.dev",
     year: 2018,
   },
   {
-    description: "interlocking gears demo in Elm 0.18",
+    description: "Interlocking gears in Elm",
     glyph: "gears",
     name: "Elm Gears",
     url: "https://elm-gears-challenge.pfp.workers.dev",
     year: 2017,
   },
   {
-    description: "Delaunay triangulation & text-to-triangles",
+    description: "Delaunay triangulation for text and images",
     glyph: "triangles",
     name: "Triangle Image",
     url: "https://triangle-image.pfp.workers.dev",
     year: 2017,
   },
   {
-    description: "interactive optical illusion (JSMD #0)",
+    description: "Interactive optical illusion",
     glyph: "impossible",
     name: "Impossible Object",
     url: "https://impossible-object.pfp.workers.dev",
     year: 2017,
   },
   {
-    description: "multi-arm rotating spirograph",
+    description: "A rotating spirograph with multiple arms",
     glyph: "spiro",
     name: "Spiro",
     url: "https://spiro.pfp.workers.dev",

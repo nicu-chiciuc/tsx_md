@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140">
+  <defs>
+    <g id="block" stroke-linejoin="round" stroke-width=".6">
+      <path fill="#3475cb" stroke="#3475cb" d="M-16 0 0 9v18l-16-9z"/>
+      <path fill="#153f92" stroke="#153f92" d="M16 0 0 9v18l16-9z"/>
+      <path fill="#84bbff" stroke="#84bbff" d="M0-9 16 0 0 9-16 0z"/>
+      <path d="M-16 0 0 9 16 0M0 9v18" fill="none" stroke="#f1f8ff" stroke-opacity=".42"/>
+    </g>
+    <g id="corners">
+      <use href="#block" y="-18"/>
+      <use href="#block" x="-32"/>
+      <use href="#block" x="32"/>
+      <use href="#block" y="18"/>
+    </g>
+    <g id="ring">
+      <use href="#block" y="-18"/>
+      <use href="#block" x="-16" y="-9"/>
+      <use href="#block" x="16" y="-9"/>
+      <use href="#block" x="-32"/>
+      <use href="#block" x="32"/>
+      <use href="#block" x="-16" y="9"/>
+      <use href="#block" x="16" y="9"/>
+      <use href="#block" y="18"/>
+    </g>
+  </defs>
+  <path fill="#c2d9f8" d="m80 72 55 31-55 31-55-31z"/>
+  <g transform="translate(80 42)">
+    <use href="#ring" y="36"/>
+    <use href="#corners" y="18"/>
+    <use href="#ring"/>
+  </g>
+</svg>
