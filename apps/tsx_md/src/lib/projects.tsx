@@ -265,7 +265,7 @@ export const EARLIER_WORK: readonly DatedProject[] = [
     description: "A rotating spirograph with multiple arms",
     glyph: "spiro",
     name: "Spiro",
-    url: "https://spiro.pfp.workers.dev",
+    url: "https://spiro.tsx.md",
     year: 2015,
   },
 ];
