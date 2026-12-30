@@ -110,60 +110,59 @@ function Section({
 
 function SelectedProjects() {
   return (
-    <ul className="grid gap-6 md:grid-cols-3 md:gap-6">
+    <ul className="grid gap-3 divide-y divide-slate-200 min-[700px]:grid-cols-3 min-[700px]:gap-6 min-[700px]:divide-y-0">
       {SELECTED_PROJECTS.map(
-        ({ name, url, description, resource, artwork, background }) => {
-          const Icon = resource.icon;
-          return (
-            <li
-              key={name}
-              className="relative grid grid-cols-[clamp(4rem,21vw,8rem)_1fr] grid-rows-[auto_1fr_auto] gap-x-3 sm:gap-x-4 md:flex md:flex-col"
-            >
-              <div
-                aria-hidden="true"
-                className={`relative row-span-3 grid aspect-square w-full place-items-center overflow-hidden rounded-xl md:aspect-[2/1] ${background}`}
+        ({ name, url, description, resource, logo, logoSize }) => (
+          <li
+            key={name}
+            className="relative flex flex-col pb-3 last:pb-0 min-[700px]:pb-0"
+          >
+            <h3 className="text-[17px] font-semibold leading-tight tracking-[-0.03em]">
+              <a
+                href={url}
+                rel="noopener noreferrer"
+                target="_blank"
+                className="flex items-center gap-2.5 after:absolute after:inset-0 hover:underline underline-offset-4"
               >
-                <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(currentColor_0.7px,transparent_0.9px)] [background-size:12px_12px]" />
-                <img
-                  src={artwork}
-                  alt=""
-                  width="160"
-                  height="140"
-                  className="absolute inset-0 m-auto h-[86%] w-full object-contain"
-                />
-              </div>
-              <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.02em] md:mt-3.5">
-                <a
-                  href={url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="inline-flex items-center gap-1.5 after:absolute after:inset-0 hover:underline underline-offset-4 focus-visible:after:outline-2 focus-visible:after:outline-blue-600 focus-visible:after:outline-offset-4 focus-visible:after:rounded-xl"
-                >
+                <span className="flex h-[42px] w-9 shrink-0 items-center justify-center">
+                  <img
+                    src={logo}
+                    alt=""
+                    width={logoSize}
+                    height={logoSize}
+                    className="max-w-none shrink-0"
+                  />
+                </span>
+                <span>
                   {name}
                   <IconArrowUpRight
                     aria-hidden="true"
-                    size={16}
-                    className="text-slate-500"
+                    size={15}
+                    className="ml-1 inline align-middle text-slate-500"
                   />
-                </a>
-              </h3>
-              <p className="mt-1.5 mb-2 flex-1 text-[14px] leading-normal text-slate-600 md:mb-3">
-                {description}
-              </p>
-              <a
-                className={`relative min-h-6 w-fit ${smallLink}`}
-                href={resource.url}
-                title={resource.title}
-                aria-label={`${name} ${resource.title ?? resource.label}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon aria-hidden="true" size={16} stroke={1.8} />
-                {resource.label}
+                </span>
               </a>
-            </li>
-          );
-        },
+            </h3>
+            <p className="mt-1 mb-1.5 ml-[46px] flex-1 text-[14px] leading-normal text-slate-600 min-[700px]:mt-2.5 min-[700px]:mb-3 min-[700px]:ml-0">
+              {description}
+            </p>
+            <a
+              className={`relative ml-[46px] min-h-6 w-fit min-[700px]:ml-0 ${smallLink}`}
+              href={resource.url}
+              title={resource.title}
+              aria-label={`${name} ${resource.title ?? resource.label}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {resource.label}
+              <IconArrowUpRight
+                aria-hidden="true"
+                size={14}
+                className="text-slate-500"
+              />
+            </a>
+          </li>
+        ),
       )}
     </ul>
   );

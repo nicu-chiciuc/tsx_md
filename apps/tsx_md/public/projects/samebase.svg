@@ -1,32 +1,297 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140">
-  <defs>
-    <g id="block" stroke-linejoin="round" stroke-width=".6">
-      <path fill="#3475cb" stroke="#3475cb" d="M-16 0 0 9v18l-16-9z"/>
-      <path fill="#153f92" stroke="#153f92" d="M16 0 0 9v18l16-9z"/>
-      <path fill="#84bbff" stroke="#84bbff" d="M0-9 16 0 0 9-16 0z"/>
-      <path d="M-16 0 0 9 16 0M0 9v18" fill="none" stroke="#f1f8ff" stroke-opacity=".42"/>
-    </g>
-    <g id="corners">
-      <use href="#block" y="-18"/>
-      <use href="#block" x="-32"/>
-      <use href="#block" x="32"/>
-      <use href="#block" y="18"/>
-    </g>
-    <g id="ring">
-      <use href="#block" y="-18"/>
-      <use href="#block" x="-16" y="-9"/>
-      <use href="#block" x="16" y="-9"/>
-      <use href="#block" x="-32"/>
-      <use href="#block" x="32"/>
-      <use href="#block" x="-16" y="9"/>
-      <use href="#block" x="16" y="9"/>
-      <use href="#block" y="18"/>
-    </g>
-  </defs>
-  <path fill="#c2d9f8" d="m80 72 55 31-55 31-55-31z"/>
-  <g transform="translate(80 42)">
-    <use href="#ring" y="36"/>
-    <use href="#corners" y="18"/>
-    <use href="#ring"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+<rect x="0" y="0" width="360" height="360" fill="transparent"/>
+<polygon points="194.580296,171.582062 194.580296,154.746186 180.000000,163.164124 180.000000,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,171.582062 180.000000,180.000000 180.000000,163.164124 165.419704,154.746186" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,180.000000 165.419704,188.417938 180.000000,180.000000 165.419704,171.582062" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,180.000000 194.580296,188.417938 209.160592,180.000000 194.580296,171.582062" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,196.835876 180.000000,180.000000 165.419704,188.417938 165.419704,205.253814" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,196.835876 194.580296,205.253814 194.580296,188.417938 180.000000,180.000000" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,163.164124 180.000000,129.492373 165.419704,137.910311 165.419704,171.582062" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,163.164124 194.580296,171.582062 194.580296,137.910311 180.000000,129.492373" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,188.417938 165.419704,171.582062 136.259112,188.417938 136.259112,205.253814" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,188.417938 223.740888,205.253814 223.740888,188.417938 194.580296,171.582062" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,205.253814 150.839408,213.671751 180.000000,196.835876 165.419704,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,196.835876 209.160592,213.671751 223.740888,205.253814 194.580296,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,121.074435 194.580296,104.238559 180.000000,112.656497 180.000000,129.492373" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,121.074435 180.000000,129.492373 180.000000,112.656497 165.419704,104.238559" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,129.492373 165.419704,137.910311 180.000000,129.492373 165.419704,121.074435" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,129.492373 194.580296,137.910311 209.160592,129.492373 194.580296,121.074435" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,196.835876 238.321184,180.000000 223.740888,188.417938 223.740888,205.253814" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,196.835876 136.259112,205.253814 136.259112,188.417938 121.678816,180.000000" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,205.253814 121.678816,213.671751 136.259112,205.253814 121.678816,196.835876" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,205.253814 238.321184,213.671751 252.901480,205.253814 238.321184,196.835876" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,222.089689 136.259112,205.253814 121.678816,213.671751 121.678816,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,222.089689 223.740888,205.253814 209.160592,213.671751 209.160592,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,222.089689 238.321184,230.507627 238.321184,213.671751 223.740888,205.253814" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,222.089689 150.839408,230.507627 150.839408,213.671751 136.259112,205.253814" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,137.910311 165.419704,121.074435 150.839408,129.492373 150.839408,146.328249" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,137.910311 209.160592,146.328249 209.160592,129.492373 194.580296,121.074435" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,154.746186 150.839408,163.164124 150.839408,112.656497 136.259112,104.238559" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,146.328249 165.419704,154.746186 180.000000,146.328249 165.419704,137.910311" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,146.328249 194.580296,154.746186 209.160592,146.328249 194.580296,137.910311" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,154.746186 223.740888,137.910311 180.000000,163.164124 180.000000,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,180.000000 107.098520,188.417938 150.839408,163.164124 136.259112,154.746186" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,180.000000 194.580296,188.417938 238.321184,163.164124 223.740888,154.746186" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,188.417938 136.259112,171.582062 121.678816,180.000000 121.678816,196.835876" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,188.417938 223.740888,171.582062 209.160592,180.000000 209.160592,196.835876" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,188.417938 238.321184,196.835876 238.321184,180.000000 223.740888,171.582062" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,188.417938 150.839408,196.835876 150.839408,180.000000 136.259112,171.582062" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,230.507627 194.580296,238.925565 194.580296,188.417938 180.000000,180.000000" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,213.671751 209.160592,196.835876 194.580296,205.253814 194.580296,222.089689" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,213.671751 165.419704,222.089689 165.419704,205.253814 150.839408,196.835876" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,222.089689 150.839408,230.507627 165.419704,222.089689 150.839408,213.671751" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,222.089689 209.160592,230.507627 223.740888,222.089689 209.160592,213.671751" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,230.507627 180.000000,213.671751 136.259112,238.925565 136.259112,255.761441" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,112.656497 180.000000,78.984746 165.419704,87.402683 165.419704,121.074435" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,112.656497 194.580296,121.074435 194.580296,87.402683 180.000000,78.984746" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,137.910311 223.740888,104.238559 209.160592,112.656497 209.160592,146.328249" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,163.164124 180.000000,180.000000 180.000000,163.164124 150.839408,146.328249" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,171.582062 165.419704,188.417938 180.000000,180.000000 150.839408,163.164124" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,171.582062 252.901480,188.417938 267.481777,180.000000 238.321184,163.164124" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,213.671751 180.000000,180.000000 165.419704,188.417938 165.419704,222.089689" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,213.671751 121.678816,196.835876 92.518223,213.671751 92.518223,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,213.671751 267.481777,230.507627 267.481777,213.671751 238.321184,196.835876" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,230.507627 107.098520,238.925565 136.259112,222.089689 121.678816,213.671751" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,222.089689 252.901480,238.925565 267.481777,230.507627 238.321184,213.671751" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,238.925565 223.740888,255.761441 223.740888,238.925565 194.580296,222.089689" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,70.566808 194.580296,53.730932 180.000000,62.148870 180.000000,78.984746" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,70.566808 180.000000,78.984746 180.000000,62.148870 165.419704,53.730932" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,78.984746 165.419704,87.402683 180.000000,78.984746 165.419704,70.566808" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,78.984746 194.580296,87.402683 209.160592,78.984746 194.580296,70.566808" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,222.089689 282.062073,205.253814 267.481777,213.671751 267.481777,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,222.089689 92.518223,230.507627 92.518223,213.671751 77.937927,205.253814" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,230.507627 77.937927,238.925565 92.518223,230.507627 77.937927,222.089689" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,230.507627 282.062073,238.925565 296.642369,230.507627 282.062073,222.089689" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,247.343503 92.518223,230.507627 77.937927,238.925565 77.937927,255.761441" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,247.343503 282.062073,255.761441 282.062073,238.925565 267.481777,230.507627" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,247.343503 267.481777,230.507627 252.901480,238.925565 252.901480,255.761441" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,247.343503 107.098520,255.761441 107.098520,238.925565 92.518223,230.507627" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,129.492373 209.160592,112.656497 194.580296,121.074435 194.580296,137.910311" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,154.746186 180.000000,163.164124 180.000000,146.328249 165.419704,137.910311" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,188.417938 150.839408,196.835876 165.419704,188.417938 150.839408,180.000000" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,188.417938 238.321184,196.835876 252.901480,188.417938 238.321184,180.000000" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,205.253814 165.419704,188.417938 150.839408,196.835876 150.839408,213.671751" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,230.507627 223.740888,238.925565 223.740888,222.089689 209.160592,213.671751" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,129.492373 180.000000,146.328249 180.000000,129.492373 150.839408,112.656497" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,154.746186 194.580296,121.074435 180.000000,129.492373 180.000000,163.164124" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,188.417938 136.259112,205.253814 150.839408,196.835876 121.678816,180.000000" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,188.417938 223.740888,205.253814 238.321184,196.835876 209.160592,180.000000" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,205.253814 223.740888,222.089689 223.740888,205.253814 194.580296,188.417938" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,230.507627 150.839408,196.835876 136.259112,205.253814 136.259112,238.925565" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,62.148870 180.000000,45.312994 165.419704,53.730932 165.419704,70.566808" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,62.148870 194.580296,70.566808 194.580296,53.730932 180.000000,45.312994" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,238.925565 77.937927,222.089689 63.357631,230.507627 63.357631,247.343503" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,238.925565 296.642369,247.343503 296.642369,230.507627 282.062073,222.089689" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,247.343503 77.937927,255.761441 92.518223,247.343503 77.937927,238.925565" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,247.343503 282.062073,255.761441 296.642369,247.343503 282.062073,238.925565" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,87.402683 165.419704,70.566808 136.259112,87.402683 136.259112,104.238559" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,87.402683 223.740888,104.238559 223.740888,87.402683 194.580296,70.566808" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,104.238559 150.839408,112.656497 180.000000,95.820621 165.419704,87.402683" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,95.820621 209.160592,112.656497 223.740888,104.238559 194.580296,87.402683" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,213.671751 282.062073,222.089689 282.062073,188.417938 267.481777,180.000000" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,213.671751 92.518223,180.000000 77.937927,188.417938 77.937927,222.089689" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,213.671751 107.098520,222.089689 107.098520,188.417938 92.518223,180.000000" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,213.671751 267.481777,180.000000 252.901480,188.417938 252.901480,222.089689" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,238.925565 252.901480,222.089689 223.740888,238.925565 223.740888,255.761441" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,238.925565 136.259112,255.761441 136.259112,238.925565 107.098520,222.089689" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,247.343503 121.678816,264.179379 136.259112,255.761441 107.098520,238.925565" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,255.761441 238.321184,264.179379 267.481777,247.343503 252.901480,238.925565" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,95.820621 238.321184,78.984746 223.740888,87.402683 223.740888,104.238559" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,95.820621 136.259112,104.238559 136.259112,87.402683 121.678816,78.984746" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,104.238559 121.678816,112.656497 136.259112,104.238559 121.678816,95.820621" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,104.238559 238.321184,112.656497 252.901480,104.238559 238.321184,95.820621" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,121.074435 136.259112,104.238559 121.678816,112.656497 121.678816,129.492373" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,121.074435 238.321184,129.492373 238.321184,112.656497 223.740888,104.238559" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,121.074435 223.740888,104.238559 209.160592,112.656497 209.160592,129.492373" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,121.074435 150.839408,129.492373 150.839408,112.656497 136.259112,104.238559" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,171.582062 107.098520,154.746186 92.518223,163.164124 92.518223,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,171.582062 267.481777,180.000000 267.481777,163.164124 252.901480,154.746186" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,171.582062 282.062073,154.746186 267.481777,163.164124 267.481777,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,171.582062 92.518223,180.000000 92.518223,163.164124 77.937927,154.746186" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,180.000000 77.937927,188.417938 92.518223,180.000000 77.937927,171.582062" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,180.000000 282.062073,188.417938 296.642369,180.000000 282.062073,171.582062" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,180.000000 107.098520,188.417938 121.678816,180.000000 107.098520,171.582062" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,180.000000 252.901480,188.417938 267.481777,180.000000 252.901480,171.582062" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,247.343503 223.740888,255.761441 223.740888,238.925565 209.160592,230.507627" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,247.343503 150.839408,230.507627 136.259112,238.925565 136.259112,255.761441" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,255.761441 150.839408,264.179379 165.419704,255.761441 150.839408,247.343503" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,255.761441 209.160592,264.179379 223.740888,255.761441 209.160592,247.343503" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,272.597317 238.321184,281.015254 238.321184,264.179379 223.740888,255.761441" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,272.597317 136.259112,255.761441 121.678816,264.179379 121.678816,281.015254" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,272.597317 223.740888,255.761441 209.160592,264.179379 209.160592,281.015254" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,272.597317 150.839408,281.015254 150.839408,264.179379 136.259112,255.761441" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,62.148870 209.160592,78.984746 223.740888,70.566808 194.580296,53.730932" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="296.642369,230.507627 296.642369,196.835876 282.062073,205.253814 282.062073,238.925565" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,255.761441 107.098520,272.597317 107.098520,255.761441 77.937927,238.925565" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="48.777335,104.238559 63.357631,112.656497 194.580296,36.895056 180.000000,28.477118" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,70.566808 165.419704,87.402683 194.580296,70.566808 165.419704,53.730932" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,87.402683 136.259112,70.566808 121.678816,78.984746 121.678816,95.820621" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,87.402683 238.321184,95.820621 238.321184,78.984746 223.740888,70.566808" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,87.402683 150.839408,95.820621 150.839408,78.984746 136.259112,70.566808" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,87.402683 223.740888,70.566808 209.160592,78.984746 209.160592,95.820621" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,112.656497 209.160592,95.820621 194.580296,104.238559 194.580296,121.074435" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,129.492373 194.580296,137.910311 194.580296,87.402683 180.000000,78.984746" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,112.656497 165.419704,121.074435 165.419704,104.238559 150.839408,95.820621" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,121.074435 150.839408,129.492373 165.419704,121.074435 150.839408,112.656497" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,121.074435 209.160592,129.492373 223.740888,121.074435 209.160592,112.656497" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,129.492373 180.000000,112.656497 136.259112,137.910311 136.259112,154.746186" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,188.417938 77.937927,171.582062 63.357631,180.000000 63.357631,196.835876" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,188.417938 296.642369,196.835876 296.642369,180.000000 282.062073,171.582062" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="48.777335,255.761441 63.357631,264.179379 63.357631,112.656497 48.777335,104.238559" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,188.417938 252.901480,171.582062 238.321184,180.000000 238.321184,196.835876" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,205.253814 238.321184,213.671751 238.321184,163.164124 223.740888,154.746186" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,188.417938 121.678816,196.835876 121.678816,180.000000 107.098520,171.582062" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,196.835876 107.098520,205.253814 121.678816,196.835876 107.098520,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,196.835876 252.901480,205.253814 267.481777,196.835876 252.901480,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,196.835876 77.937927,205.253814 92.518223,196.835876 77.937927,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,196.835876 282.062073,205.253814 296.642369,196.835876 282.062073,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,205.253814 136.259112,188.417938 92.518223,213.671751 92.518223,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,230.507627 92.518223,247.343503 92.518223,213.671751 63.357631,196.835876" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,230.507627 107.098520,238.925565 150.839408,213.671751 136.259112,205.253814" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,230.507627 194.580296,238.925565 238.321184,213.671751 223.740888,205.253814" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,238.925565 136.259112,222.089689 121.678816,230.507627 121.678816,247.343503" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,238.925565 238.321184,247.343503 238.321184,230.507627 223.740888,222.089689" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,238.925565 223.740888,222.089689 209.160592,230.507627 209.160592,247.343503" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,238.925565 150.839408,247.343503 150.839408,230.507627 136.259112,222.089689" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,255.761441 282.062073,222.089689 252.901480,238.925565 252.901480,272.597317" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,264.179379 252.901480,272.597317 252.901480,255.761441 238.321184,247.343503" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,264.179379 121.678816,247.343503 107.098520,255.761441 107.098520,272.597317" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,272.597317 121.678816,281.015254 136.259112,272.597317 121.678816,264.179379" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,272.597317 238.321184,281.015254 252.901480,272.597317 238.321184,264.179379" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="311.222665,255.761441 311.222665,238.925565 180.000000,314.687006 180.000000,331.522882" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,45.312994 296.642369,112.656497 311.222665,104.238559 194.580296,36.895056" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,112.656497 180.000000,78.984746 165.419704,87.402683 165.419704,121.074435" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,112.656497 121.678816,95.820621 92.518223,112.656497 92.518223,129.492373" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,112.656497 267.481777,129.492373 267.481777,112.656497 238.321184,95.820621" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,121.074435 252.901480,137.910311 267.481777,129.492373 238.321184,112.656497" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,129.492373 107.098520,137.910311 136.259112,121.074435 121.678816,112.656497" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,137.910311 223.740888,154.746186 223.740888,137.910311 194.580296,121.074435" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,163.164124 92.518223,129.492373 77.937927,137.910311 77.937927,171.582062" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,163.164124 282.062073,171.582062 282.062073,137.910311 267.481777,129.492373" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,163.164124 107.098520,171.582062 107.098520,137.910311 92.518223,129.492373" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,163.164124 267.481777,129.492373 252.901480,137.910311 252.901480,171.582062" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="311.222665,238.925565 311.222665,104.238559 296.642369,112.656497 296.642369,247.343503" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,188.417938 136.259112,154.746186 121.678816,163.164124 121.678816,196.835876" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,213.671751 267.481777,230.507627 267.481777,213.671751 238.321184,196.835876" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,222.089689 165.419704,238.925565 180.000000,230.507627 150.839408,213.671751" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,222.089689 252.901480,238.925565 267.481777,230.507627 238.321184,213.671751" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,264.179379 209.160592,247.343503 180.000000,264.179379 180.000000,281.015254" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,264.179379 180.000000,281.015254 180.000000,264.179379 150.839408,247.343503" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,272.597317 165.419704,289.433192 180.000000,281.015254 150.839408,264.179379" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,281.015254 194.580296,289.433192 223.740888,272.597317 209.160592,264.179379" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,264.179379 180.000000,331.522882 180.000000,314.687006 63.357631,247.343503" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,121.074435 282.062073,104.238559 267.481777,112.656497 267.481777,129.492373" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,121.074435 92.518223,129.492373 92.518223,112.656497 77.937927,104.238559" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,129.492373 77.937927,137.910311 92.518223,129.492373 77.937927,121.074435" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,129.492373 282.062073,137.910311 296.642369,129.492373 282.062073,121.074435" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,297.851130 180.000000,281.015254 165.419704,289.433192 165.419704,306.269068" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,297.851130 194.580296,306.269068 194.580296,289.433192 180.000000,281.015254" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,87.402683 150.839408,95.820621 165.419704,87.402683 150.839408,78.984746" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,104.238559 165.419704,87.402683 150.839408,95.820621 150.839408,112.656497" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,129.492373 223.740888,137.910311 223.740888,121.074435 209.160592,112.656497" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,180.000000 121.678816,163.164124 107.098520,171.582062 107.098520,188.417938" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,205.253814 92.518223,213.671751 92.518223,196.835876 77.937927,188.417938" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,205.253814 267.481777,213.671751 267.481777,196.835876 252.901480,188.417938" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,238.925565 150.839408,247.343503 165.419704,238.925565 150.839408,230.507627" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,238.925565 238.321184,247.343503 252.901480,238.925565 238.321184,230.507627" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,255.761441 252.901480,238.925565 238.321184,247.343503 238.321184,264.179379" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,87.402683 252.901480,104.238559 267.481777,95.820621 238.321184,78.984746" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,104.238559 223.740888,121.074435 223.740888,104.238559 194.580296,87.402683" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,129.492373 150.839408,95.820621 136.259112,104.238559 136.259112,137.910311" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="296.642369,180.000000 296.642369,146.328249 282.062073,154.746186 282.062073,188.417938" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,180.000000 267.481777,196.835876 267.481777,180.000000 238.321184,163.164124" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,205.253814 107.098520,171.582062 92.518223,180.000000 92.518223,213.671751" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,238.925565 136.259112,255.761441 150.839408,247.343503 121.678816,230.507627" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,238.925565 223.740888,255.761441 238.321184,247.343503 209.160592,230.507627" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,281.015254 150.839408,297.851130 150.839408,281.015254 121.678816,264.179379" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,95.820621 121.678816,112.656497 150.839408,95.820621 121.678816,78.984746" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,112.656497 282.062073,121.074435 282.062073,104.238559 267.481777,95.820621" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,112.656497 92.518223,95.820621 77.937927,104.238559 77.937927,121.074435" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,112.656497 267.481777,95.820621 252.901480,104.238559 252.901480,121.074435" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,112.656497 107.098520,121.074435 107.098520,104.238559 92.518223,95.820621" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,137.910311 77.937927,121.074435 63.357631,129.492373 63.357631,146.328249" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,137.910311 296.642369,146.328249 296.642369,129.492373 282.062073,121.074435" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,146.328249 77.937927,154.746186 92.518223,146.328249 77.937927,137.910311" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,146.328249 282.062073,154.746186 296.642369,146.328249 282.062073,137.910311" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,180.000000 92.518223,196.835876 92.518223,163.164124 63.357631,146.328249" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,281.015254 238.321184,247.343503 209.160592,264.179379 209.160592,297.851130" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,289.433192 165.419704,272.597317 150.839408,281.015254 150.839408,297.851130" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,289.433192 209.160592,297.851130 209.160592,281.015254 194.580296,272.597317" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,297.851130 165.419704,306.269068 180.000000,297.851130 165.419704,289.433192" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,297.851130 194.580296,306.269068 209.160592,297.851130 194.580296,289.433192" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,78.984746 267.481777,129.492373 282.062073,121.074435 194.580296,70.566808" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,137.910311 252.901480,121.074435 223.740888,137.910311 223.740888,154.746186" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,137.910311 136.259112,154.746186 136.259112,137.910311 107.098520,121.074435" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,146.328249 121.678816,163.164124 136.259112,154.746186 107.098520,137.910311" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,154.746186 238.321184,163.164124 267.481777,146.328249 252.901480,137.910311" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="282.062073,222.089689 282.062073,121.074435 267.481777,129.492373 267.481777,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,264.179379 180.000000,230.507627 165.419704,238.925565 165.419704,272.597317" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,264.179379 194.580296,272.597317 194.580296,238.925565 180.000000,230.507627" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,247.343503 180.000000,297.851130 180.000000,281.015254 92.518223,230.507627" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,146.328249 150.839408,129.492373 136.259112,137.910311 136.259112,154.746186" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,146.328249 223.740888,154.746186 223.740888,137.910311 209.160592,129.492373" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,154.746186 150.839408,163.164124 165.419704,154.746186 150.839408,146.328249" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,154.746186 209.160592,163.164124 223.740888,154.746186 209.160592,146.328249" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,171.582062 136.259112,154.746186 121.678816,163.164124 121.678816,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,171.582062 223.740888,154.746186 209.160592,163.164124 209.160592,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,171.582062 238.321184,180.000000 238.321184,163.164124 223.740888,154.746186" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,171.582062 150.839408,180.000000 150.839408,163.164124 136.259112,154.746186" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,222.089689 194.580296,205.253814 180.000000,213.671751 180.000000,230.507627" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,222.089689 180.000000,230.507627 180.000000,213.671751 165.419704,205.253814" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,230.507627 165.419704,238.925565 180.000000,230.507627 165.419704,222.089689" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,230.507627 194.580296,238.925565 209.160592,230.507627 194.580296,222.089689" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,112.656497 282.062073,121.074435 296.642369,112.656497 282.062073,104.238559" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="296.642369,129.492373 296.642369,112.656497 282.062073,121.074435 282.062073,137.910311" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,306.269068 180.000000,314.687006 180.000000,297.851130 165.419704,289.433192" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,112.656497 121.678816,129.492373 136.259112,121.074435 107.098520,104.238559" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="77.937927,154.746186 107.098520,171.582062 107.098520,154.746186 77.937927,137.910311" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,281.015254 209.160592,247.343503 194.580296,255.761441 194.580296,289.433192" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,129.492373 194.580296,137.910311 238.321184,112.656497 223.740888,104.238559" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,137.910311 238.321184,146.328249 238.321184,129.492373 223.740888,121.074435" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,137.910311 136.259112,121.074435 121.678816,129.492373 121.678816,146.328249" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,137.910311 223.740888,121.074435 209.160592,129.492373 209.160592,146.328249" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,137.910311 150.839408,146.328249 150.839408,129.492373 136.259112,121.074435" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,163.164124 121.678816,146.328249 107.098520,154.746186 107.098520,171.582062" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,163.164124 252.901480,171.582062 252.901480,154.746186 238.321184,146.328249" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="107.098520,171.582062 121.678816,180.000000 136.259112,171.582062 121.678816,163.164124" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,171.582062 238.321184,180.000000 252.901480,171.582062 238.321184,163.164124" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,180.000000 267.481777,163.164124 223.740888,188.417938 223.740888,205.253814" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,255.761441 150.839408,264.179379 150.839408,213.671751 136.259112,205.253814" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,238.925565 165.419704,222.089689 150.839408,230.507627 150.839408,247.343503" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,238.925565 209.160592,247.343503 209.160592,230.507627 194.580296,222.089689" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,247.343503 165.419704,255.761441 180.000000,247.343503 165.419704,238.925565" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,247.343503 194.580296,255.761441 209.160592,247.343503 194.580296,238.925565" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,121.074435 252.901480,137.910311 267.481777,129.492373 238.321184,112.656497" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="267.481777,163.164124 267.481777,129.492373 252.901480,137.910311 252.901480,171.582062" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,163.164124 209.160592,146.328249 180.000000,163.164124 180.000000,180.000000" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,163.164124 180.000000,180.000000 180.000000,163.164124 150.839408,146.328249" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,171.582062 165.419704,188.417938 180.000000,180.000000 150.839408,163.164124" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,180.000000 194.580296,188.417938 223.740888,171.582062 209.160592,163.164124" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,213.671751 180.000000,180.000000 165.419704,188.417938 165.419704,222.089689" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,213.671751 194.580296,222.089689 194.580296,188.417938 180.000000,180.000000" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,264.179379 180.000000,281.015254 180.000000,264.179379 150.839408,247.343503" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,112.656497 209.160592,163.164124 223.740888,154.746186 136.259112,104.238559" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="92.518223,180.000000 180.000000,230.507627 180.000000,213.671751 92.518223,163.164124" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,255.761441 223.740888,154.746186 209.160592,163.164124 209.160592,264.179379" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="223.740888,137.910311 238.321184,146.328249 252.901480,137.910311 238.321184,129.492373" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="252.901480,154.746186 252.901480,137.910311 238.321184,146.328249 238.321184,163.164124" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,255.761441 180.000000,264.179379 180.000000,247.343503 165.419704,238.925565" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,112.656497 180.000000,180.000000 194.580296,171.582062 77.937927,104.238559" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="136.259112,137.910311 165.419704,154.746186 180.000000,146.328249 150.839408,129.492373" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,137.910311 223.740888,154.746186 238.321184,146.328249 209.160592,129.492373" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="63.357631,129.492373 180.000000,196.835876 180.000000,180.000000 63.357631,112.656497" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="238.321184,180.000000 238.321184,146.328249 223.740888,154.746186 223.740888,188.417938" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="121.678816,180.000000 150.839408,196.835876 150.839408,180.000000 121.678816,163.164124" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,230.507627 209.160592,196.835876 194.580296,205.253814 194.580296,238.925565" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,230.507627 180.000000,247.343503 180.000000,230.507627 150.839408,213.671751" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,306.269068 194.580296,171.582062 180.000000,180.000000 180.000000,314.687006" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,163.164124 180.000000,146.328249 165.419704,154.746186 165.419704,171.582062" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,163.164124 194.580296,171.582062 194.580296,154.746186 180.000000,146.328249" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,188.417938 165.419704,171.582062 150.839408,180.000000 150.839408,196.835876" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="194.580296,188.417938 209.160592,196.835876 209.160592,180.000000 194.580296,171.582062" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,196.835876 194.580296,205.253814 209.160592,196.835876 194.580296,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="150.839408,196.835876 165.419704,205.253814 180.000000,196.835876 165.419704,188.417938" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="180.000000,163.164124 194.580296,171.582062 209.160592,163.164124 194.580296,154.746186" fill="#ffffff" stroke="#ffffff" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="209.160592,180.000000 209.160592,163.164124 194.580296,171.582062 194.580296,188.417938" fill="#394447" stroke="#394447" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
+<polygon points="165.419704,205.253814 180.000000,213.671751 180.000000,196.835876 165.419704,188.417938" fill="#00b8db" stroke="#00b8db" stroke-width="0.14" stroke-linejoin="round" paint-order="stroke fill"/>
 </svg>

@@ -1,8 +1,3 @@
-import {
-  IconBrandGithub,
-  IconDatabase,
-  IconFileText,
-} from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 export type ProjectGlyph =
@@ -33,26 +28,24 @@ export const SELECTED_PROJECTS = [
   {
     name: "Samebase",
     url: "https://samebase.com",
-    artwork: "/projects/samebase.svg",
-    background: "bg-[#eaf3ff] text-[#3672ba]",
+    logo: "/projects/samebase.svg",
+    logoSize: 48,
     description:
       "I built a dashboard to track live commits and pull request previews across my 15 Alchemy apps.",
     resource: {
       label: "Source code",
-      icon: IconBrandGithub,
       url: "https://github.com/samebase/samebase",
     },
   },
   {
     name: "Samebase Login",
     url: "https://login.samebase.com",
-    artwork: "/projects/login.svg",
-    background: "bg-[#fff5df] text-[#bc7923]",
+    logo: "/projects/login.svg",
+    logoSize: 30,
     description:
       "An open-source OpenID Connect provider. Add Google and GitHub sign-in without registering an OAuth app.",
     resource: {
       label: "IETF metadata draft",
-      icon: IconFileText,
       title: "IETF draft — OAuth Client ID Metadata Document",
       url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/",
     },
@@ -60,13 +53,12 @@ export const SELECTED_PROJECTS = [
   {
     name: "Legix",
     url: "https://legix.md",
-    artwork: "/projects/legix.svg",
-    background: "bg-[#e2f5f0] text-[#207a6c]",
+    logo: "/projects/legix.png",
+    logoSize: 44,
     description:
       "Search 110,000+ Moldovan legal acts, compare versions and follow 2.4 million cross-references.",
     resource: {
       label: "Raw data",
-      icon: IconDatabase,
       url: "https://github.com/nicu-chiciuc/raw-legis-md",
     },
   },
