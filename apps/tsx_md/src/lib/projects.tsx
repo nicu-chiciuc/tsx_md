@@ -182,6 +182,13 @@ export const TOOLS_AND_EXPERIMENTS: readonly Project[] = [
     url: "https://piano.tsx.md/",
   },
   {
+    description:
+      "Beat the dust out of a 3D carpet, then zoom in to see individual wool fibers.",
+    icon: "https://carpet.tsx.md/media/rose.png",
+    name: "Moldovan Carpet",
+    url: "https://carpet.tsx.md/",
+  },
+  {
     description: "A 3D twin of the Ableton Push 3, connected via WebUSB.",
     icon: "https://push.tsx.md/favicon.svg",
     name: "Push 3 Twin",
