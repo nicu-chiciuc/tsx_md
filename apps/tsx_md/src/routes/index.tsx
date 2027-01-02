@@ -149,8 +149,7 @@ function SelectedProjects() {
             <a
               className={`relative ml-[46px] min-h-6 w-fit min-[700px]:ml-0 ${smallLink}`}
               href={resource.url}
-              title={resource.title}
-              aria-label={`${name} ${resource.title ?? resource.label}`}
+              aria-label={`${name} ${resource.label}`}
               target="_blank"
               rel="noopener noreferrer"
             >

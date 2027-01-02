@@ -40,14 +40,25 @@ export const SELECTED_PROJECTS = [
   {
     name: "Samebase Login",
     url: "https://login.samebase.com",
-    logo: "/projects/login.svg",
-    logoSize: 30,
-    description:
-      "An open-source OpenID Connect provider. Add Google and GitHub sign-in without registering an OAuth app.",
+    logo: "/projects/samebase.svg",
+    logoSize: 48,
+    description: (
+      <>
+        Open-source OpenID Connect provider implementing the IETF{" "}
+        <a
+          href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative underline decoration-slate-400 underline-offset-2 hover:text-blue-700 hover:decoration-current"
+        >
+          OAuth Client ID Metadata Document
+        </a>{" "}
+        draft.
+      </>
+    ),
     resource: {
-      label: "IETF metadata draft",
-      title: "IETF draft — OAuth Client ID Metadata Document",
-      url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/",
+      label: "Source code",
+      url: "https://github.com/samebase/public-identity-broker",
     },
   },
   {
