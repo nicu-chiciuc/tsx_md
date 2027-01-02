@@ -122,27 +122,34 @@ export const EARLIER_EXPERIENCE = [
   },
 ];
 
-export const CONTRIBUTIONS: readonly DatedProject[] = [
+export const FEATURED_CONTRIBUTIONS: readonly DatedProject[] = [
   {
     glyph: "pull-request",
-    name: "Alchemy #4244",
-    description: "Deploy Convex apps without the Convex CLI",
+    name: "Distilled",
+    description: "Added 189 Convex API operations to the TypeScript SDK",
+    url: "https://github.com/alchemy-run/distilled/pull/4336",
+    year: 2027,
+  },
+  {
+    glyph: "pull-request",
+    name: "Alchemy",
+    description: "Enabled Convex deployments without the Convex CLI",
     url: "https://github.com/alchemy-run/alchemy/pull/4244",
     year: 2026,
   },
   {
     glyph: "pull-request",
-    name: "Distilled #2599",
-    description: "Convex deployment API for Alchemy",
-    url: "https://github.com/alchemy-run/distilled/pull/2599",
+    name: "Chimera",
+    description: "Mapped MIDI pressure to breath and slide to vocal brightness",
+    url: "https://github.com/jamesondh/chimera-vocal-synth/pull/117",
     year: 2026,
   },
   {
     glyph: "pull-request",
-    name: "Darklang #4840",
+    name: "Darklang",
     description: (
       <>
-        Tuple destructuring in <code>let</code> bindings
+        Added tuple destructuring to <code>let</code> bindings
       </>
     ),
     url: "https://github.com/darklang/dark/pull/4840",
@@ -150,10 +157,21 @@ export const CONTRIBUTIONS: readonly DatedProject[] = [
   },
   {
     glyph: "pull-request",
-    name: "p5.js #138",
+    name: "DefinitelyTyped",
     description: (
       <>
-        Repeatable random sequences with <code>randomSeed()</code>
+        Made <code>_id</code> optional when inserting documents in Meteor
+      </>
+    ),
+    url: "https://github.com/DefinitelyTyped/DefinitelyTyped/pull/39933",
+    year: 2019,
+  },
+  {
+    glyph: "pull-request",
+    name: "p5.js",
+    description: (
+      <>
+        Implemented <code>randomSeed()</code> for repeatable random sequences
       </>
     ),
     url: "https://github.com/processing/p5.js/pull/138",

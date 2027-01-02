@@ -12,7 +12,7 @@ import {
   SELECTED_PROJECTS,
   EXPERIENCE,
   EARLIER_EXPERIENCE,
-  CONTRIBUTIONS,
+  FEATURED_CONTRIBUTIONS,
   TOOLS_AND_EXPERIMENTS,
   EARLIER_WORK,
   type DatedProject,
@@ -287,8 +287,22 @@ function IndexPage() {
             <ExperienceList items={EARLIER_EXPERIENCE} />
           </details>
         </Section>
-        <Section title="Open source">
-          <DatedProjectList items={CONTRIBUTIONS} />
+        <Section
+          title="Open source highlights"
+          link={
+            <a
+              href="https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20is%3Apublic%20author%3Anicu-chiciuc%20-user%3Anicu-chiciuc%20-org%3Asamebase%20-org%3Asamebase-archive%20-org%3Arobolex-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={smallLink}
+            >
+              <IconBrandGithub aria-hidden="true" size={17} stroke={1.8} />
+              50+ merged PRs across 20+ repositories
+              <IconArrowUpRight aria-hidden="true" size={14} />
+            </a>
+          }
+        >
+          <DatedProjectList items={FEATURED_CONTRIBUTIONS} />
         </Section>
         <Section
           title="Tools and experiments"
